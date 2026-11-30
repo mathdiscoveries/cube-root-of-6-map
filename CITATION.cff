@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI research systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+title: "The Cube-Root-of-6 Map: Hidden 3n Structure, Cycle Bounds, Odd-Run Density, and Verification through 3,621,000,001 (Lean 4 Formalization)"
+abstract: "Pure-kernel Lean 4.35 + Mathlib formalization for the cube-root-of-6 map T(n) = n/2 (even n), T(n) = round(n * 6^(1/3)) (odd n), exposing 148 compared theorems in Challenge.lean / Solution.lean (194/194 audited public declarations in the companion version 2 archive, zero sorry, zero native_decide, standard axioms only). Proves unconditionally exact integer cube-root rounding (Proposition 1), the hidden 3n three-odd-step identity and finite 3n-channel exit (Theorem 2), elementary descent classes (Proposition 3), the cycle-length lower-bound inequality (Theorem 4), the fixed-length odd-run density law p_{r-3}/4 > 0 via self-contained 2D Weyl equidistribution (Theorem 5), unimodular cycle floors up to L >= 266,345 with unique critical pair (143,069, 123,276), worked orbits, minimality witnesses, five negative controls, and equivalence of Conjecture 9 (Proposition 6), plus pure-kernel induction from the external stopping-time sweep through 3,621,000,001 (Proposition 7). Conjecture 9 remains open. No human mathematician has yet refereed the proof."
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "v2.0.0"
+date-released: "2026-11-30"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/cube-root-of-6-map"
+url: "https://mathdiscoveries.org/results/cube-root-of-6-map"
+keywords:
+  - "Lean 4"
+  - "formalized mathematics"
+  - "Collatz-type maps"
+  - "irrational multipliers"
+  - "Diophantine approximation"
+  - "Weyl equidistribution"
+  - "cycle lower bounds"

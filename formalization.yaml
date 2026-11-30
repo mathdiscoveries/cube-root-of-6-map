@@ -1,0 +1,757 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Cube-Root-of-6 Map: Hidden 3n Structure, Cycle Bounds, Odd-Run Density, and Verification through 3,621,000,001"
+  description: >-
+    Pure-kernel Lean 4.35 + Mathlib formalization for the cube-root-of-6 map T(n) = n/2 (even n), T(n) = round(n * 6^(1/3)) (odd n), member (6^(1/3), 1/2) of the Mignosi-Brocco-Althofer-Zipproth Collatz family. Proves unconditionally with zero sorry, zero native_decide, and standard axioms only: (1) exact integer cube-root rounding (2m - 1)^3 < 48 n^3 < (2m + 1)^3; (2) three consecutive odd steps give T^3(n) = 6n + d (d in {-3..3}), T^4(n) = 3n at d = 0, and j consecutive 3n passes force |e(n)| < 1/(2 * 3^(j-1)); (3) two- and four-step descents; (4) the cycle lower bound in |a ln(6^(1/3)) - b ln 2|; (5) fixed-r odd-run density p_{r-3}/4 > 0 via self-contained 2D Weyl equidistribution on T^2; (6) unimodular cycle floors (L < 266,345 implies m < 3,620,904,122, unique critical pair (143,069, 123,276)), worked orbits, minimality, five negative controls, and equivalence of the open convergence conjecture with cycle-freeness plus bounded orbits; plus (7) Lean induction deriving L >= 266,345 from the external sweep through 3,621,000,001 (148 compared theorems). Unrefereed. https://mathdiscoveries.org/results/cube-root-of-6-map
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11B83", "11J70", "11K06", "37P99", "68V20"]
+
+sources:
+  - title: "The Cube-Root-of-6 Map: Hidden 3n Structure, Cycle Bounds, Odd-Run Density, and Verification through 3,621,000,001"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/cube-root-of-6-map"
+    type: paper
+    location: "https://mathdiscoveries.org/results/cube-root-of-6-map"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion version 2 preprint. Pure-kernel Lean 4.35 + Mathlib proves 6/8 main results
+      unconditionally (Propositions 1, 3, 6 and Theorems 2, 4, 5) and proves Proposition 7
+      (1/8 main results) conditionally from the atomic external stopping-time sweep predicate
+      through 3,621,000,001 (7/8 Lean-backed main results; 0/8 written-only; 148 compared
+      theorems in this repository; 194/194 audited public theorems and lemmas in the companion
+      verification archive). Proposition 8 reports exact live Python replay of long record
+      orbits, the 60,569-block census, and the 2..100,000 base sweep. Conjecture 9 (global
+      convergence to 1 -> 2 -> 1) remains explicitly open. Generated and checked by AI research
+      systems built and directed by Tyler B. Hughes. No human mathematician has yet refereed
+      the proof.
+  - title: "Analysis of a Collatz Game and Other Variants of the 3n+1 Problem"
+    authors:
+      - "Ingo Althofer"
+      - "Michael Hartisch"
+      - "Thomas Zipproth"
+    id: "https://doi.org/10.1007/978-3-031-54968-7_11"
+    type: paper
+    location: "Lecture Notes in Computer Science (2024), 123-132"
+    relationship: background
+    note: >-
+      Accompanies Althofer and Zipproth (August 2025 open note on the (x, y) irrational-multiplier
+      Collatz family of which this map is member (6^(1/3), 1/2); LNCS chapter unread [to check]).
+  - title: "On a Generalization of the 3x+1 Problem"
+    authors:
+      - "F. Mignosi"
+    id: "https://doi.org/10.1006/jnth.1995.1125"
+    type: paper
+    location: "J. Number Theory 55 (1995), no. 1, 28-45"
+    relationship: background
+    note: >-
+      Studies ceil(beta * n) on odd integers and proves density-one descent for transcendental
+      beta and even-denominator rationals (abstract/review inspected [to check]).
+  - title: "A Note on Mignosi's Generalization of the (3x+1)-Problem"
+    authors:
+      - "S. Brocco"
+    id: "https://doi.org/10.1006/jnth.1995.1063"
+    type: paper
+    location: "J. Number Theory 52 (1995), no. 2, 173-178"
+    relationship: background
+    note: >-
+      Constructs counterexamples to Mignosi's conjecture for Pisot and Salem multipliers
+      (6^(1/3) is neither; abstract/review inspected [to check]).
+  - title: "Uber die Gleichverteilung von Zahlen mod. Eins"
+    authors:
+      - "Hermann Weyl"
+    id: "https://doi.org/10.1007/BF01475864"
+    type: paper
+    location: "Mathematische Annalen 77 (1916), no. 3, 313-352"
+    relationship: background
+    note: >-
+      Classical Weyl equidistribution criterion; 2-dimensional torus equidistribution on
+      UnitAddTorus (Fin 2) is proved directly over Mathlib in WeylTorus.lean (full text unread [to check]).
+  - title: "The 3x+1 Problem and its Generalizations"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "https://doi.org/10.1080/00029890.1985.11971528"
+    type: paper
+    location: "Amer. Math. Monthly 92 (1985), no. 1, 3-23"
+    relationship: background
+    note: >-
+      Classical survey of the 3x+1 problem and its generalizations (abstract/review inspected [to check]).
+  - title: "The 3x+1 problem: An annotated bibliography (1963-1999)"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "https://arxiv.org/abs/math/0309224"
+    type: paper
+    location: "arXiv:math/0309224 (2003)"
+    relationship: background
+    note: >-
+      Searched in full for prior-work verification (summarizes Mignosi 1995 and Brocco 1995).
+  - title: "The 3x+1 Problem: An Annotated Bibliography, II (2000-2009)"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "https://arxiv.org/abs/math/0608208"
+    type: paper
+    location: "arXiv:math/0608208 (2006)"
+    relationship: background
+    note: >-
+      Searched in full for prior-work verification.
+
+status:
+  scope: >-
+    All 148 compared theorems in comparator.json (and all CubeRoot6Map modules in this repository)
+    compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero native_decide,
+    and only standard axioms [propext, Classical.choice, Quot.sound]; all 194/194 public
+    theorems and lemmas of the companion manuscript snapshot are axiom-audited in the downloadable
+    verification archive at mathdiscoveries.org. sorry_count does not count the sorry bodies of
+    the statements in Challenge.lean, which Solution.lean proves. Propositions 1, 3, 6 and
+    Theorems 2, 4, 5 are proved unconditionally in pure-kernel Lean 4; Proposition 7 derives
+    convergence for n <= 3,621,000,001 and cycle floor L >= 266,345 from the single atomic
+    external stopping-time sweep hypothesis on odd 3 <= n <= 3,621,000,001. Conjecture 9
+    (global convergence to 1 -> 2 -> 1) remains explicitly open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI research systems produced the proofs, pure-kernel Lean 4.35 formalization (including self-contained 2D Weyl equidistribution over Mathlib and unimodular cycle floors), and external computational sweeps; an independent blind read-only cross-family OpenAI Codex audit verified statement fidelity across all 7 Lean-backed main results, the abstract inventory, and the 194-declaration axiom transcript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization proving all structural results, 2D Weyl equidistribution, unimodular cycle floors, worked witnesses, and negative controls unconditionally, and isolating the multi-billion-step sweep as one explicit hypothesis."
+  spend_usd: "not tracked"
+  notes: "AI research systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: >-
+    (1) Proposition 7 (paper_prop7_committed_sweep / cycle_length_ge_266345_of_sweep) is proved
+    in Lean 4 conditionally on the atomic external stopping-time sweep predicate for odd
+    3 <= n <= 3,621,000,001 (stratified externally across live exact Python replay <= 100,000,
+    dual C/GMP sweeps <= 10^9 + 1, a single independent C/GMP sweep <= 2*10^9 + 1, and an
+    audited single C/GMP sweep <= 3,621,000,001 with 1.3572% independent window checks);
+    (2) Proposition 8 (long record trajectories for 15, 49,775, 2,915,156,363, and
+    13,885,776,609,203,266,287, the 60,569-block census on odd starts 3..20,001, and the
+    2..100,000 base sweep) is verified by exact integer Python replay rather than inside Lean 4;
+    (3) Conjecture 9 (global convergence, cycles >= 266,345, infinite odd runs, and limiting
+    odd-step drift) remains explicitly open.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems directed by Tyler B. Hughes"
+  notes: >-
+    All 7/7 Lean-backed main results (6 unconditional pure-kernel + 1 Lean + external sweep
+    certificate) and the full abstract inventory passed an independent blind read-only
+    cross-family OpenAI Codex statement-fidelity audit against the formalization, plus axiom
+    verification across all 148 compared theorems in Palomar CI and all 194/194 public theorems
+    and lemmas in the companion verification archive. No human mathematician has yet refereed
+    the proof.
+
+alignment:
+  namespace: "CubeRoot6MapChallenge"
+  statements:
+    - source: "icbrt_le"
+      lean: "CubeRoot6MapChallenge.icbrt_le"
+      module: "Solution"
+      status: proved
+    - source: "lt_succ_icbrt"
+      lean: "CubeRoot6MapChallenge.lt_succ_icbrt"
+      module: "Solution"
+      status: proved
+    - source: "icbrt_eq_iff"
+      lean: "CubeRoot6MapChallenge.icbrt_eq_iff"
+      module: "Solution"
+      status: proved
+    - source: "T_even"
+      lean: "CubeRoot6MapChallenge.T_even"
+      module: "Solution"
+      status: proved
+    - source: "T_odd"
+      lean: "CubeRoot6MapChallenge.T_odd"
+      module: "Solution"
+      status: proved
+    - source: "T_two_mul"
+      lean: "CubeRoot6MapChallenge.T_two_mul"
+      module: "Solution"
+      status: proved
+    - source: "T_one"
+      lean: "CubeRoot6MapChallenge.T_one"
+      module: "Solution"
+      status: proved
+    - source: "T_two"
+      lean: "CubeRoot6MapChallenge.T_two"
+      module: "Solution"
+      status: proved
+    - source: "beta_pos"
+      lean: "CubeRoot6MapChallenge.beta_pos"
+      module: "Solution"
+      status: proved
+    - source: "beta_nonneg"
+      lean: "CubeRoot6MapChallenge.beta_nonneg"
+      module: "Solution"
+      status: proved
+    - source: "beta_cube"
+      lean: "CubeRoot6MapChallenge.beta_cube"
+      module: "Solution"
+      status: proved
+    - source: "one_lt_beta"
+      lean: "CubeRoot6MapChallenge.one_lt_beta"
+      module: "Solution"
+      status: proved
+    - source: "beta_lt_eleven_sixths"
+      lean: "CubeRoot6MapChallenge.beta_lt_eleven_sixths"
+      module: "Solution"
+      status: proved
+    - source: "beta_lt_two"
+      lean: "CubeRoot6MapChallenge.beta_lt_two"
+      module: "Solution"
+      status: proved
+    - source: "linIndep_one_beta_betaSq"
+      lean: "CubeRoot6MapChallenge.linIndep_one_beta_betaSq"
+      module: "Solution"
+      status: proved
+    - source: "irrational_beta"
+      lean: "CubeRoot6MapChallenge.irrational_beta"
+      module: "Solution"
+      status: proved
+    - source: "fortyEight_mul_cube_ne_cube"
+      lean: "CubeRoot6MapChallenge.fortyEight_mul_cube_ne_cube"
+      module: "Solution"
+      status: proved
+    - source: "fortyEight_mul_cube_ne_odd_cube"
+      lean: "CubeRoot6MapChallenge.fortyEight_mul_cube_ne_odd_cube"
+      module: "Solution"
+      status: proved
+    - source: "mul_beta_ne_half_int"
+      lean: "CubeRoot6MapChallenge.mul_beta_ne_half_int"
+      module: "Solution"
+      status: proved
+    - source: "oddStep_eq_iff_cube"
+      lean: "CubeRoot6MapChallenge.oddStep_eq_iff_cube"
+      module: "Solution"
+      status: proved
+    - source: "oddStep_ge_two"
+      lean: "CubeRoot6MapChallenge.oddStep_ge_two"
+      module: "Solution"
+      status: proved
+    - source: "T_odd_eq_iff_cube"
+      lean: "CubeRoot6MapChallenge.T_odd_eq_iff_cube"
+      module: "Solution"
+      status: proved
+    - source: "T_odd_eq_iff_real"
+      lean: "CubeRoot6MapChallenge.T_odd_eq_iff_real"
+      module: "Solution"
+      status: proved
+    - source: "T_odd_eq_round"
+      lean: "CubeRoot6MapChallenge.T_odd_eq_round"
+      module: "Solution"
+      status: proved
+    - source: "T_odd_unique_nearest_int"
+      lean: "CubeRoot6MapChallenge.T_odd_unique_nearest_int"
+      module: "Solution"
+      status: proved
+    - source: "T_pos"
+      lean: "CubeRoot6MapChallenge.T_pos"
+      module: "Solution"
+      status: proved
+    - source: "T_iterate_pos"
+      lean: "CubeRoot6MapChallenge.T_iterate_pos"
+      module: "Solution"
+      status: proved
+    - source: "abs_err_lt_half"
+      lean: "CubeRoot6MapChallenge.abs_err_lt_half"
+      module: "Solution"
+      status: proved
+    - source: "err_ne_zero"
+      lean: "CubeRoot6MapChallenge.err_ne_zero"
+      module: "Solution"
+      status: proved
+    - source: "T_odd_gt_self"
+      lean: "CubeRoot6MapChallenge.T_odd_gt_self"
+      module: "Solution"
+      status: proved
+    - source: "T_iterate_one_even"
+      lean: "CubeRoot6MapChallenge.T_iterate_one_even"
+      module: "Solution"
+      status: proved
+    - source: "T_iterate_one_odd"
+      lean: "CubeRoot6MapChallenge.T_iterate_one_odd"
+      module: "Solution"
+      status: proved
+    - source: "reaches_one_of_stopping_sweep"
+      lean: "CubeRoot6MapChallenge.reaches_one_of_stopping_sweep"
+      module: "Solution"
+      status: proved
+    - source: "reaches_one_of_odd_stopping_sweep"
+      lean: "CubeRoot6MapChallenge.reaches_one_of_odd_stopping_sweep"
+      module: "Solution"
+      status: proved
+    - source: "beta_error_sum_lt"
+      lean: "CubeRoot6MapChallenge.beta_error_sum_lt"
+      module: "Solution"
+      status: proved
+    - source: "three_odd_steps_error_eq"
+      lean: "CubeRoot6MapChallenge.three_odd_steps_error_eq"
+      module: "Solution"
+      status: proved
+    - source: "abs_three_odd_offset_lt_beta_bound"
+      lean: "CubeRoot6MapChallenge.abs_three_odd_offset_lt_beta_bound"
+      module: "Solution"
+      status: proved
+    - source: "three_odd_steps_offset_abs_le_three"
+      lean: "CubeRoot6MapChallenge.three_odd_steps_offset_abs_le_three"
+      module: "Solution"
+      status: proved
+    - source: "three_odd_steps_offset_mem"
+      lean: "CubeRoot6MapChallenge.three_odd_steps_offset_mem"
+      module: "Solution"
+      status: proved
+    - source: "three_odd_steps_d_zero"
+      lean: "CubeRoot6MapChallenge.three_odd_steps_d_zero"
+      module: "Solution"
+      status: proved
+    - source: "three_odd_steps_odd_iff_offset_odd"
+      lean: "CubeRoot6MapChallenge.three_odd_steps_odd_iff_offset_odd"
+      module: "Solution"
+      status: proved
+    - source: "three_odd_steps_offset_eq_round"
+      lean: "CubeRoot6MapChallenge.three_odd_steps_offset_eq_round"
+      module: "Solution"
+      status: proved
+    - source: "IsTriplingBlock_step4"
+      lean: "CubeRoot6MapChallenge.IsTriplingBlock_step4"
+      module: "Solution"
+      status: proved
+    - source: "executesTriplingPasses_orbit"
+      lean: "CubeRoot6MapChallenge.executesTriplingPasses_orbit"
+      module: "Solution"
+      status: proved
+    - source: "executesTriplingPasses_of_orbit"
+      lean: "CubeRoot6MapChallenge.executesTriplingPasses_of_orbit"
+      module: "Solution"
+      status: proved
+    - source: "tripling_passes_scaling"
+      lean: "CubeRoot6MapChallenge.tripling_passes_scaling"
+      module: "Solution"
+      status: proved
+    - source: "tripling_passes_error_bound"
+      lean: "CubeRoot6MapChallenge.tripling_passes_error_bound"
+      module: "Solution"
+      status: proved
+    - source: "tripling_passes_length_bound"
+      lean: "CubeRoot6MapChallenge.tripling_passes_length_bound"
+      module: "Solution"
+      status: proved
+    - source: "no_infinite_3n_channel"
+      lean: "CubeRoot6MapChallenge.no_infinite_3n_channel"
+      module: "Solution"
+      status: proved
+    - source: "no_infinite_3n_channel_orbit"
+      lean: "CubeRoot6MapChallenge.no_infinite_3n_channel_orbit"
+      module: "Solution"
+      status: proved
+    - source: "easy_descent_two_steps"
+      lean: "CubeRoot6MapChallenge.easy_descent_two_steps"
+      module: "Solution"
+      status: proved
+    - source: "easy_descent_four_steps"
+      lean: "CubeRoot6MapChallenge.easy_descent_four_steps"
+      module: "Solution"
+      status: proved
+    - source: "NontrivialCycle_a_add_b"
+      lean: "CubeRoot6MapChallenge.NontrivialCycle_a_add_b"
+      module: "Solution"
+      status: proved
+    - source: "NontrivialCycle_iterate_mod"
+      lean: "CubeRoot6MapChallenge.NontrivialCycle_iterate_mod"
+      module: "Solution"
+      status: proved
+    - source: "NontrivialCycle_min_le_iterate"
+      lean: "CubeRoot6MapChallenge.NontrivialCycle_min_le_iterate"
+      module: "Solution"
+      status: proved
+    - source: "NontrivialCycle_m_odd"
+      lean: "CubeRoot6MapChallenge.NontrivialCycle_m_odd"
+      module: "Solution"
+      status: proved
+    - source: "NontrivialCycle_three_le_m"
+      lean: "CubeRoot6MapChallenge.NontrivialCycle_three_le_m"
+      module: "Solution"
+      status: proved
+    - source: "NontrivialCycle_a_pos"
+      lean: "CubeRoot6MapChallenge.NontrivialCycle_a_pos"
+      module: "Solution"
+      status: proved
+    - source: "NontrivialCycle_b_pos"
+      lean: "CubeRoot6MapChallenge.NontrivialCycle_b_pos"
+      module: "Solution"
+      status: proved
+    - source: "NontrivialCycle_not_reachesOne"
+      lean: "CubeRoot6MapChallenge.NontrivialCycle_not_reachesOne"
+      module: "Solution"
+      status: proved
+    - source: "NontrivialCycle_sweep_lt_m"
+      lean: "CubeRoot6MapChallenge.NontrivialCycle_sweep_lt_m"
+      module: "Solution"
+      status: proved
+    - source: "six_pow_ne_two_pow"
+      lean: "CubeRoot6MapChallenge.six_pow_ne_two_pow"
+      module: "Solution"
+      status: proved
+    - source: "mul_log_beta_ne_mul_log_two"
+      lean: "CubeRoot6MapChallenge.mul_log_beta_ne_mul_log_two"
+      module: "Solution"
+      status: proved
+    - source: "abs_log_one_add_lt"
+      lean: "CubeRoot6MapChallenge.abs_log_one_add_lt"
+      module: "Solution"
+      status: proved
+    - source: "cycle_log_sum_identity"
+      lean: "CubeRoot6MapChallenge.cycle_log_sum_identity"
+      module: "Solution"
+      status: proved
+    - source: "cycle_abs_log_diff_lt"
+      lean: "CubeRoot6MapChallenge.cycle_abs_log_diff_lt"
+      module: "Solution"
+      status: proved
+    - source: "cycle_min_lt_bound"
+      lean: "CubeRoot6MapChallenge.cycle_min_lt_bound"
+      module: "Solution"
+      status: proved
+    - source: "cycle_diff_lt_of_sweep"
+      lean: "CubeRoot6MapChallenge.cycle_diff_lt_of_sweep"
+      module: "Solution"
+      status: proved
+    - source: "inv_one_sub_exp_neg_le"
+      lean: "CubeRoot6MapChallenge.inv_one_sub_exp_neg_le"
+      module: "Solution"
+      status: proved
+    - source: "exp_neg_le_quadratic"
+      lean: "CubeRoot6MapChallenge.exp_neg_le_quadratic"
+      module: "Solution"
+      status: proved
+    - source: "cycle_non_nearest_bound"
+      lean: "CubeRoot6MapChallenge.cycle_non_nearest_bound"
+      module: "Solution"
+      status: proved
+    - source: "log_one_add_div_one_sub_bounds"
+      lean: "CubeRoot6MapChallenge.log_one_add_div_one_sub_bounds"
+      module: "Solution"
+      status: proved
+    - source: "log_two_bounds"
+      lean: "CubeRoot6MapChallenge.log_two_bounds"
+      module: "Solution"
+      status: proved
+    - source: "log_three_bounds"
+      lean: "CubeRoot6MapChallenge.log_three_bounds"
+      module: "Solution"
+      status: proved
+    - source: "log_beta_eq"
+      lean: "CubeRoot6MapChallenge.log_beta_eq"
+      module: "Solution"
+      status: proved
+    - source: "log_beta_bounds"
+      lean: "CubeRoot6MapChallenge.log_beta_bounds"
+      module: "Solution"
+      status: proved
+    - source: "beta_tight_bounds"
+      lean: "CubeRoot6MapChallenge.beta_tight_bounds"
+      module: "Solution"
+      status: proved
+    - source: "unimodular_linear_form_lower_bound"
+      lean: "CubeRoot6MapChallenge.unimodular_linear_form_lower_bound"
+      module: "Solution"
+      status: proved
+    - source: "cycle_min_lt_of_ratio_ge"
+      lean: "CubeRoot6MapChallenge.cycle_min_lt_of_ratio_ge"
+      module: "Solution"
+      status: proved
+    - source: "cycle_min_lt_of_length_le_20"
+      lean: "CubeRoot6MapChallenge.cycle_min_lt_of_length_le_20"
+      module: "Solution"
+      status: proved
+    - source: "cycle_min_le_88_of_length_le_20"
+      lean: "CubeRoot6MapChallenge.cycle_min_le_88_of_length_le_20"
+      module: "Solution"
+      status: proved
+    - source: "cycle_min_lt_of_length_le_400"
+      lean: "CubeRoot6MapChallenge.cycle_min_lt_of_length_le_400"
+      module: "Solution"
+      status: proved
+    - source: "cycle_min_lt_of_length_le_3000"
+      lean: "CubeRoot6MapChallenge.cycle_min_lt_of_length_le_3000"
+      module: "Solution"
+      status: proved
+    - source: "cycle_min_lt_of_length_lt_88369"
+      lean: "CubeRoot6MapChallenge.cycle_min_lt_of_length_lt_88369"
+      module: "Solution"
+      status: proved
+    - source: "cycle_length_ge_88369_of_min_gt"
+      lean: "CubeRoot6MapChallenge.cycle_length_ge_88369_of_min_gt"
+      module: "Solution"
+      status: proved
+    - source: "cycle_min_lt_of_length_lt_266345"
+      lean: "CubeRoot6MapChallenge.cycle_min_lt_of_length_lt_266345"
+      module: "Solution"
+      status: proved
+    - source: "cycle_length_ge_266345_of_min_gt"
+      lean: "CubeRoot6MapChallenge.cycle_length_ge_266345_of_min_gt"
+      module: "Solution"
+      status: proved
+    - source: "cycle_length_ge_266345_of_sweep"
+      lean: "CubeRoot6MapChallenge.cycle_length_ge_266345_of_sweep"
+      module: "Solution"
+      status: proved
+    - source: "cycle_floor_266345_critical_pair"
+      lean: "CubeRoot6MapChallenge.cycle_floor_266345_critical_pair"
+      module: "Solution"
+      status: proved
+    - source: "cycle_bound_free_pair_floor_266345"
+      lean: "CubeRoot6MapChallenge.cycle_bound_free_pair_floor_266345"
+      module: "Solution"
+      status: proved
+    - source: "mutation_control_88369_bracket"
+      lean: "CubeRoot6MapChallenge.mutation_control_88369_bracket"
+      module: "Solution"
+      status: proved
+    - source: "cubeRoot6Conjecture_iff_no_nontrivial_cycle_and_bounded"
+      lean: "CubeRoot6MapChallenge.cubeRoot6Conjecture_iff_no_nontrivial_cycle_and_bounded"
+      module: "Solution"
+      status: proved
+    - source: "weyl_mFourier"
+      lean: "CubeRoot6MapChallenge.weyl_mFourier"
+      module: "Solution"
+      status: proved
+    - source: "weyl_continuous_complex"
+      lean: "CubeRoot6MapChallenge.weyl_continuous_complex"
+      module: "Solution"
+      status: proved
+    - source: "weyl_continuous_real"
+      lean: "CubeRoot6MapChallenge.weyl_continuous_real"
+      module: "Solution"
+      status: proved
+    - source: "weyl_open_nullFrontier_indicator"
+      lean: "CubeRoot6MapChallenge.weyl_open_nullFrontier_indicator"
+      module: "Solution"
+      status: proved
+    - source: "weyl_open_nullFrontier"
+      lean: "CubeRoot6MapChallenge.weyl_open_nullFrontier"
+      module: "Solution"
+      status: proved
+    - source: "oddDigitInt_odd"
+      lean: "CubeRoot6MapChallenge.oddDigitInt_odd"
+      module: "Solution"
+      status: proved
+    - source: "oddDigitInt_injective"
+      lean: "CubeRoot6MapChallenge.oddDigitInt_injective"
+      module: "Solution"
+      status: proved
+    - source: "cellErr_three_step_identity"
+      lean: "CubeRoot6MapChallenge.cellErr_three_step_identity"
+      module: "Solution"
+      status: proved
+    - source: "cellErr_affine"
+      lean: "CubeRoot6MapChallenge.cellErr_affine"
+      module: "Solution"
+      status: proved
+    - source: "cellSet_subset_openErrSquare"
+      lean: "CubeRoot6MapChallenge.cellSet_subset_openErrSquare"
+      module: "Solution"
+      status: proved
+    - source: "oddRunRegion_subset_openErrSquare"
+      lean: "CubeRoot6MapChallenge.oddRunRegion_subset_openErrSquare"
+      module: "Solution"
+      status: proved
+    - source: "cellSet_eq_three_strips"
+      lean: "CubeRoot6MapChallenge.cellSet_eq_three_strips"
+      module: "Solution"
+      status: proved
+    - source: "cellSet_isOpen"
+      lean: "CubeRoot6MapChallenge.cellSet_isOpen"
+      module: "Solution"
+      status: proved
+    - source: "cellSet_convex"
+      lean: "CubeRoot6MapChallenge.cellSet_convex"
+      module: "Solution"
+      status: proved
+    - source: "oddRunRegion_isOpen"
+      lean: "CubeRoot6MapChallenge.oddRunRegion_isOpen"
+      module: "Solution"
+      status: proved
+    - source: "cellSet_pairwiseDisjoint"
+      lean: "CubeRoot6MapChallenge.cellSet_pairwiseDisjoint"
+      module: "Solution"
+      status: proved
+    - source: "oddRunRegion_zero"
+      lean: "CubeRoot6MapChallenge.oddRunRegion_zero"
+      module: "Solution"
+      status: proved
+    - source: "oddRunArea_zero"
+      lean: "CubeRoot6MapChallenge.oddRunArea_zero"
+      module: "Solution"
+      status: proved
+    - source: "oddRunArea_eq_sum_cells"
+      lean: "CubeRoot6MapChallenge.oddRunArea_eq_sum_cells"
+      module: "Solution"
+      status: proved
+    - source: "volume_frontier_cellSet"
+      lean: "CubeRoot6MapChallenge.volume_frontier_cellSet"
+      module: "Solution"
+      status: proved
+    - source: "volume_frontier_oddRunRegion"
+      lean: "CubeRoot6MapChallenge.volume_frontier_oddRunRegion"
+      module: "Solution"
+      status: proved
+    - source: "torusEmbed_continuous"
+      lean: "CubeRoot6MapChallenge.torusEmbed_continuous"
+      module: "Solution"
+      status: proved
+    - source: "torusEmbed_isOpenMap"
+      lean: "CubeRoot6MapChallenge.torusEmbed_isOpenMap"
+      module: "Solution"
+      status: proved
+    - source: "torusEmbed_injOn_closedErrSquare"
+      lean: "CubeRoot6MapChallenge.torusEmbed_injOn_closedErrSquare"
+      module: "Solution"
+      status: proved
+    - source: "torusMeasure_torusEmbed_image"
+      lean: "CubeRoot6MapChallenge.torusMeasure_torusEmbed_image"
+      module: "Solution"
+      status: proved
+    - source: "torusMeasure_frontier_torusEmbed_oddRunRegion"
+      lean: "CubeRoot6MapChallenge.torusMeasure_frontier_torusEmbed_oddRunRegion"
+      module: "Solution"
+      status: proved
+    - source: "kroneckerPt_odd_zero"
+      lean: "CubeRoot6MapChallenge.kroneckerPt_odd_zero"
+      module: "Solution"
+      status: proved
+    - source: "kroneckerPt_odd_one"
+      lean: "CubeRoot6MapChallenge.kroneckerPt_odd_one"
+      module: "Solution"
+      status: proved
+    - source: "hasOddRun_iff_err_mem_oddRunRegion"
+      lean: "CubeRoot6MapChallenge.hasOddRun_iff_err_mem_oddRunRegion"
+      module: "Solution"
+      status: proved
+    - source: "hasOddRun_iff_mem_torusEmbed"
+      lean: "CubeRoot6MapChallenge.hasOddRun_iff_mem_torusEmbed"
+      module: "Solution"
+      status: proved
+    - source: "odd_run_density_law"
+      lean: "CubeRoot6MapChallenge.odd_run_density_law"
+      module: "Solution"
+      status: proved
+    - source: "odd_run_density_three"
+      lean: "CubeRoot6MapChallenge.odd_run_density_three"
+      module: "Solution"
+      status: proved
+    - source: "oddRunArea_pos"
+      lean: "CubeRoot6MapChallenge.oddRunArea_pos"
+      module: "Solution"
+      status: proved
+    - source: "T_odd_eq_of_cube"
+      lean: "CubeRoot6MapChallenge.T_odd_eq_of_cube"
+      module: "Solution"
+      status: proved
+    - source: "T_table_1_to_20"
+      lean: "CubeRoot6MapChallenge.T_table_1_to_20"
+      module: "Solution"
+      status: proved
+    - source: "orbit_start_3"
+      lean: "CubeRoot6MapChallenge.orbit_start_3"
+      module: "Solution"
+      status: proved
+    - source: "orbit_start_15_prefix"
+      lean: "CubeRoot6MapChallenge.orbit_start_15_prefix"
+      module: "Solution"
+      status: proved
+    - source: "orbit_start_27_tripling"
+      lean: "CubeRoot6MapChallenge.orbit_start_27_tripling"
+      module: "Solution"
+      status: proved
+    - source: "orbit_start_51_pos_one"
+      lean: "CubeRoot6MapChallenge.orbit_start_51_pos_one"
+      module: "Solution"
+      status: proved
+    - source: "orbit_start_93_double_tripling"
+      lean: "CubeRoot6MapChallenge.orbit_start_93_double_tripling"
+      module: "Solution"
+      status: proved
+    - source: "smallest_neg_one_block_15"
+      lean: "CubeRoot6MapChallenge.smallest_neg_one_block_15"
+      module: "Solution"
+      status: proved
+    - source: "smallest_triplingBlock_27"
+      lean: "CubeRoot6MapChallenge.smallest_triplingBlock_27"
+      module: "Solution"
+      status: proved
+    - source: "smallest_pos_one_block_51"
+      lean: "CubeRoot6MapChallenge.smallest_pos_one_block_51"
+      module: "Solution"
+      status: proved
+    - source: "smallest_double_triplingPass_93"
+      lean: "CubeRoot6MapChallenge.smallest_double_triplingPass_93"
+      module: "Solution"
+      status: proved
+    - source: "mutation_control_1_floor_cycles"
+      lean: "CubeRoot6MapChallenge.mutation_control_1_floor_cycles"
+      module: "Solution"
+      status: proved
+    - source: "floor_cycle_11_least_period_24"
+      lean: "CubeRoot6MapChallenge.floor_cycle_11_least_period_24"
+      module: "Solution"
+      status: proved
+    - source: "mutation_control_2_ceil_cycles"
+      lean: "CubeRoot6MapChallenge.mutation_control_2_ceil_cycles"
+      module: "Solution"
+      status: proved
+    - source: "mutation_control_3_cube_bracket"
+      lean: "CubeRoot6MapChallenge.mutation_control_3_cube_bracket"
+      module: "Solution"
+      status: proved
+    - source: "mutation_control_4_offset_pos_three"
+      lean: "CubeRoot6MapChallenge.mutation_control_4_offset_pos_three"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop1_cube_criterion"
+      lean: "CubeRoot6MapChallenge.paper_prop1_cube_criterion"
+      module: "Solution"
+      status: proved
+    - source: "paper_thm2_hidden_3n"
+      lean: "CubeRoot6MapChallenge.paper_thm2_hidden_3n"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop3_easy_descents"
+      lean: "CubeRoot6MapChallenge.paper_prop3_easy_descents"
+      module: "Solution"
+      status: proved
+    - source: "paper_thm4_cycle_bound"
+      lean: "CubeRoot6MapChallenge.paper_thm4_cycle_bound"
+      module: "Solution"
+      status: proved
+    - source: "paper_thm5_odd_run_density"
+      lean: "CubeRoot6MapChallenge.paper_thm5_odd_run_density"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop6_kernel_checks"
+      lean: "CubeRoot6MapChallenge.paper_prop6_kernel_checks"
+      module: "Solution"
+      status: proved
+    - source: "paper_prop7_committed_sweep"
+      lean: "CubeRoot6MapChallenge.paper_prop7_committed_sweep"
+      module: "Solution"
+      status: proved
