@@ -27,3 +27,13 @@ lake build Challenge Solution
 ```
 
 No human mathematician has yet refereed the proof.
+
+## Prior Work and Antecedents
+
+- **Ingo Althofer, Michael Hartisch, and Thomas Zipproth**, *"Analysis of a Collatz Game and Other Variants of the 3n+1 Problem"* (`https://doi.org/10.1007/978-3-031-54968-7_11`) — Accompanies Althofer and Zipproth (August 2025 open note on the (x, y) irrational-multiplier Collatz family of which this map is member (6^(1/3), 1/2); LNCS chapter unread [to check]).
+- **F. Mignosi**, *"On a Generalization of the 3x+1 Problem"* (`https://doi.org/10.1006/jnth.1995.1125`) — Studies ceil(beta * n) on odd integers and proves density-one descent for transcendental beta and even-denominator rationals (abstract/review inspected [to check]).
+- **S. Brocco**, *"A Note on Mignosi's Generalization of the (3x+1)-Problem"* (`https://doi.org/10.1006/jnth.1995.1063`) — Constructs counterexamples to Mignosi's conjecture for Pisot and Salem multipliers (6^(1/3) is neither; abstract/review inspected [to check]).
+- **Hermann Weyl**, *"Uber die Gleichverteilung von Zahlen mod. Eins"* (`https://doi.org/10.1007/BF01475864`) — Classical Weyl equidistribution criterion; 2-dimensional torus equidistribution on UnitAddTorus (Fin 2) is proved directly over Mathlib in WeylTorus.lean (full text unread [to check]).
+- **Jeffrey C. Lagarias**, *"The 3x+1 Problem and its Generalizations"* (`https://doi.org/10.1080/00029890.1985.11971528`) — Classical survey of the 3x+1 problem and its generalizations (abstract/review inspected [to check]).
+- **Jeffrey C. Lagarias**, *"The 3x+1 problem: An annotated bibliography (1963-1999)"* (`https://arxiv.org/abs/math/0309224`) — Searched in full for prior-work verification (summarizes Mignosi 1995 and Brocco 1995).
+- **Jeffrey C. Lagarias**, *"The 3x+1 Problem: An Annotated Bibliography, II (2000-2009)"* (`https://arxiv.org/abs/math/0608208`) — Searched in full for prior-work verification.
