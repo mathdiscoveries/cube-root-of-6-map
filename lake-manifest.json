@@ -91,6 +91,6 @@
    "inputRev": "v4.35.0",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "deepcollatz",
+ "name": "cube_root_of_6_map",
  "lakeDir": ".lake",
  "fixedToolchain": false}
