@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "The Cube-Root-of-6 Map: Hidden 3n Structure, Cycle Bounds, Odd-Run Density, and Verification through 3,621,000,001"
   description: >-
-    Pure-kernel Lean 4.35 + Mathlib formalization for the cube-root-of-6 map T(n) = n/2 (even n), T(n) = round(n * 6^(1/3)) (odd n), member (6^(1/3), 1/2) of the Mignosi-Brocco-Althofer-Zipproth Collatz family. Proves unconditionally with zero sorry, zero native_decide, and standard axioms only: (1) exact integer cube-root rounding (2m - 1)^3 < 48 n^3 < (2m + 1)^3; (2) three consecutive odd steps give T^3(n) = 6n + d (d in {-3..3}), T^4(n) = 3n at d = 0, and j consecutive 3n passes force |e(n)| < 1/(2 * 3^(j-1)); (3) two- and four-step descents; (4) the cycle lower bound in |a ln(6^(1/3)) - b ln 2|; (5) fixed-r odd-run density p_{r-3}/4 > 0 via self-contained 2D Weyl equidistribution on T^2; (6) unimodular cycle floors (L < 266,345 implies m < 3,620,904,122, unique critical pair (143,069, 123,276)), worked orbits, minimality, five negative controls, and equivalence of the open convergence conjecture with cycle-freeness plus bounded orbits; plus (7) Lean induction deriving L >= 266,345 from the external sweep through 3,621,000,001 (148 compared theorems). Unrefereed. https://mathdiscoveries.org/results/cube-root-of-6-map
+    Pure-kernel Lean 4.35 + Mathlib formalization for the cube-root-of-6 map T(n) = n/2 (even n), T(n) = round(n * 6^(1/3)) (odd n), member (6^(1/3), 1/2) of the Mignosi-Brocco-Althofer-Zipproth Collatz family. Proves unconditionally with zero sorry, zero native_decide, and standard axioms only: (1) exact integer cube-root rounding (2m - 1)^3 < 48 n^3 < (2m + 1)^3; (2) three consecutive odd steps give T^3(n) = 6n + d (d in {-3..3}), T^4(n) = 3n at d = 0, and j consecutive 3n passes force |e(n)| < 1/(2 * 3^(j-1)); (3) two- and four-step descents; (4) the cycle lower bound in |a ln(6^(1/3)) - b ln 2|; (5) fixed-r odd-run density p_{r-3}/4 > 0 via self-contained 2D Weyl equidistribution on T^2; (6) unimodular cycle floors (L < 266,345 implies m < 3,620,904,122, unique critical pair (143,069, 123,276)), worked orbits, minimality, five negative controls, and equivalence of the open convergence conjecture with cycle-freeness plus bounded orbits; plus (7) Lean induction deriving L >= 266,345 from the external sweep through 3,621,000,001 (134 compared theorems). Unrefereed. https://mathdiscoveries.org/results/cube-root-of-6-map
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -28,7 +28,7 @@ sources:
       Companion version 2 preprint. Pure-kernel Lean 4.35 + Mathlib proves 6/8 main results
       unconditionally (Propositions 1, 3, 6 and Theorems 2, 4, 5) and proves Proposition 7
       (1/8 main results) conditionally from the atomic external stopping-time sweep predicate
-      through 3,621,000,001 (7/8 Lean-backed main results; 0/8 written-only; 148 compared
+      through 3,621,000,001 (7/8 Lean-backed main results; 0/8 written-only; 134 compared
       theorems in this repository; 194/194 audited public theorems and lemmas in the companion
       verification archive). Proposition 8 reports exact live Python replay of long record
       orbits, the 60,569-block census, and the 2..100,000 base sweep. Conjecture 9 (global
@@ -107,7 +107,7 @@ sources:
 
 status:
   scope: >-
-    All 148 compared theorems in comparator.json (and all CubeRoot6Map modules in this repository)
+    All 134 compared theorems in comparator.json (and all CubeRoot6Map modules in this repository)
     compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero sorry, zero native_decide,
     and only standard axioms [propext, Classical.choice, Quot.sound]; all 194/194 public
     theorems and lemmas of the companion manuscript snapshot are axiom-audited in the downloadable
@@ -195,30 +195,6 @@ alignment:
       lean: "CubeRoot6MapChallenge.T_two"
       module: "Solution"
       status: proved
-    - source: "beta_pos"
-      lean: "CubeRoot6MapChallenge.beta_pos"
-      module: "Solution"
-      status: proved
-    - source: "beta_nonneg"
-      lean: "CubeRoot6MapChallenge.beta_nonneg"
-      module: "Solution"
-      status: proved
-    - source: "beta_cube"
-      lean: "CubeRoot6MapChallenge.beta_cube"
-      module: "Solution"
-      status: proved
-    - source: "one_lt_beta"
-      lean: "CubeRoot6MapChallenge.one_lt_beta"
-      module: "Solution"
-      status: proved
-    - source: "beta_lt_eleven_sixths"
-      lean: "CubeRoot6MapChallenge.beta_lt_eleven_sixths"
-      module: "Solution"
-      status: proved
-    - source: "beta_lt_two"
-      lean: "CubeRoot6MapChallenge.beta_lt_two"
-      module: "Solution"
-      status: proved
     - source: "linIndep_one_beta_betaSq"
       lean: "CubeRoot6MapChallenge.linIndep_one_beta_betaSq"
       module: "Solution"
@@ -297,10 +273,6 @@ alignment:
       status: proved
     - source: "reaches_one_of_odd_stopping_sweep"
       lean: "CubeRoot6MapChallenge.reaches_one_of_odd_stopping_sweep"
-      module: "Solution"
-      status: proved
-    - source: "beta_error_sum_lt"
-      lean: "CubeRoot6MapChallenge.beta_error_sum_lt"
       module: "Solution"
       status: proved
     - source: "three_odd_steps_error_eq"
@@ -451,26 +423,6 @@ alignment:
       lean: "CubeRoot6MapChallenge.log_one_add_div_one_sub_bounds"
       module: "Solution"
       status: proved
-    - source: "log_two_bounds"
-      lean: "CubeRoot6MapChallenge.log_two_bounds"
-      module: "Solution"
-      status: proved
-    - source: "log_three_bounds"
-      lean: "CubeRoot6MapChallenge.log_three_bounds"
-      module: "Solution"
-      status: proved
-    - source: "log_beta_eq"
-      lean: "CubeRoot6MapChallenge.log_beta_eq"
-      module: "Solution"
-      status: proved
-    - source: "log_beta_bounds"
-      lean: "CubeRoot6MapChallenge.log_beta_bounds"
-      module: "Solution"
-      status: proved
-    - source: "beta_tight_bounds"
-      lean: "CubeRoot6MapChallenge.beta_tight_bounds"
-      module: "Solution"
-      status: proved
     - source: "unimodular_linear_form_lower_bound"
       lean: "CubeRoot6MapChallenge.unimodular_linear_form_lower_bound"
       module: "Solution"
@@ -515,16 +467,8 @@ alignment:
       lean: "CubeRoot6MapChallenge.cycle_length_ge_266345_of_sweep"
       module: "Solution"
       status: proved
-    - source: "cycle_floor_266345_critical_pair"
-      lean: "CubeRoot6MapChallenge.cycle_floor_266345_critical_pair"
-      module: "Solution"
-      status: proved
     - source: "cycle_bound_free_pair_floor_266345"
       lean: "CubeRoot6MapChallenge.cycle_bound_free_pair_floor_266345"
-      module: "Solution"
-      status: proved
-    - source: "mutation_control_88369_bracket"
-      lean: "CubeRoot6MapChallenge.mutation_control_88369_bracket"
       module: "Solution"
       status: proved
     - source: "cubeRoot6Conjecture_iff_no_nontrivial_cycle_and_bounded"

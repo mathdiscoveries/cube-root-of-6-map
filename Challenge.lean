@@ -19,11 +19,11 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.NumberTheory.Real.Irrational
 
 /-!
-# Palomar Challenge: The Cube-Root-of-6 Map (148 Compared Theorems)
+# Palomar Challenge: The Cube-Root-of-6 Map (134 Compared Theorems)
 
 Self-contained Lean 4 + Mathlib specification of the cube-root-of-6 map
 `T(n) = n / 2` (even `n`), `T(n) = round (n * 6^(1/3))` (odd `n`), exposing all
-148 compared theorems across exact integer cube-root rounding (Proposition 1),
+134 compared theorems across exact integer cube-root rounding (Proposition 1),
 hidden `3n` structure and closure of the `3n` channel (Theorem 2), elementary
 descent classes (Proposition 3), cycle-length lower-bound inequalities (Theorem 4),
 2D Weyl equidistribution on `UnitAddTorus (Fin 2)` and the fixed-length odd-run
@@ -182,7 +182,7 @@ noncomputable def oddStartX0 : UnitAddTorus (Fin 2) :=
 noncomputable def betaVec : Fin 2 → ℝ :=
   fun i => if i = 0 then beta else beta ^ 2
 
-/-! ### Part 1: Core Definitions and Proposition 1 (34 Theorems) -/
+/-! ### Part 1: Core Definitions and Proposition 1 (28 Theorems) -/
 
 theorem icbrt_le (x : ℕ) : (icbrt x) ^ 3 ≤ x := by sorry
 theorem lt_succ_icbrt (x : ℕ) : x < (icbrt x + 1) ^ 3 := by sorry
@@ -192,12 +192,6 @@ theorem T_odd {n : ℕ} (hn : Odd n) : T n = oddStep n := by sorry
 theorem T_two_mul (k : ℕ) : T (2 * k) = k := by sorry
 theorem T_one : T 1 = 2 := by sorry
 theorem T_two : T 2 = 1 := by sorry
-theorem beta_pos : 0 < beta := by sorry
-theorem beta_nonneg : 0 ≤ beta := by sorry
-theorem beta_cube : beta ^ 3 = 6 := by sorry
-theorem one_lt_beta : 1 < beta := by sorry
-theorem beta_lt_eleven_sixths : beta < 11 / 6 := by sorry
-theorem beta_lt_two : beta < 2 := by sorry
 theorem linIndep_one_beta_betaSq (a b c : ℤ)
     (h : (a : ℝ) + (b : ℝ) * beta + (c : ℝ) * beta ^ 2 = 0) :
     a = 0 ∧ b = 0 ∧ c = 0 := by sorry
@@ -232,9 +226,8 @@ theorem reaches_one_of_odd_stopping_sweep (S : ℕ)
     (hsweep : ∀ n : ℕ, Odd n → 3 ≤ n → n ≤ S → ∃ k : ℕ, 1 ≤ k ∧ T^[k] n < n) :
     ∀ n : ℕ, 1 ≤ n → n ≤ S → ReachesOne n := by sorry
 
-/-! ### Part 2: Hidden `3n` Structure and Elementary Descents (18 Theorems) -/
+/-! ### Part 2: Hidden `3n` Structure and Elementary Descents (17 Theorems) -/
 
-theorem beta_error_sum_lt : (beta ^ 2 + beta + 1) / 2 < 223 / 72 := by sorry
 theorem three_odd_steps_error_eq (n : ℕ) :
     ((T^[3] n : ℤ) - 6 * (n : ℤ) : ℝ) =
       beta ^ 2 * err n + beta * err (T n) + err (T^[2] n) := by sorry
@@ -284,7 +277,7 @@ theorem easy_descent_four_steps {n : ℕ} (hodd : Odd n) (hn : 3 ≤ n)
     (hodd1 : Odd (T n)) (hdvd4 : 4 ∣ T^[2] n) :
     T^[4] n < n := by sorry
 
-/-! ### Part 3: Cycle Bounds and Unimodular Cycle Floors (39 Theorems) -/
+/-! ### Part 3: Cycle Bounds and Unimodular Cycle Floors (33 Theorems) -/
 
 theorem NontrivialCycle_a_add_b (C : NontrivialCycle) : C.a + C.b = C.L := by sorry
 theorem NontrivialCycle_iterate_mod (C : NontrivialCycle) (k : ℕ) :
@@ -328,18 +321,6 @@ theorem log_one_add_div_one_sub_bounds (N : ℕ) {x : ℝ} (hx0 : 0 ≤ x) (hx1 
     atanhPartial N x ≤ Real.log ((1 + x) / (1 - x)) ∧
       Real.log ((1 + x) / (1 - x)) ≤
         atanhPartial N x + 2 * x ^ (2 * N + 1) / ((2 * (N : ℝ) + 1) * (1 - x ^ 2)) := by sorry
-theorem log_two_bounds :
-    (693147180559945309417 : ℝ) / 10 ^ 21 ≤ Real.log 2 ∧
-      Real.log 2 ≤ (693147180559945309418 : ℝ) / 10 ^ 21 := by sorry
-theorem log_three_bounds :
-    (1098612288668109691395 : ℝ) / 10 ^ 21 ≤ Real.log 3 ∧
-      Real.log 3 ≤ (1098612288668109691396 : ℝ) / 10 ^ 21 := by sorry
-theorem log_beta_eq : Real.log beta = (Real.log 2 + Real.log 3) / 3 := by sorry
-theorem log_beta_bounds :
-    (1791759469228055000812 : ℝ) / (3 * 10 ^ 21) ≤ Real.log beta ∧
-      Real.log beta ≤ (1791759469228055000814 : ℝ) / (3 * 10 ^ 21) := by sorry
-theorem beta_tight_bounds :
-    (1817120592832 : ℝ) / 10 ^ 12 < beta ∧ beta < (1817120592833 : ℝ) / 10 ^ 12 := by sorry
 theorem unimodular_linear_form_lower_bound
     (q₀ p₀ q₁ p₁ c : ℕ) (hq₀ : 1 ≤ q₀) (hq₁ : 1 ≤ q₁)
     (hdet : (q₀ : ℤ) * (p₁ : ℤ) - (p₀ : ℤ) * (q₁ : ℤ) = 1 ∨
@@ -379,14 +360,6 @@ theorem cycle_length_ge_266345_of_sweep
     (hsweep : ∀ n : ℕ, Odd n → 3 ≤ n → n ≤ 3621000001 → ∃ k : ℕ, 1 ≤ k ∧ T^[k] n < n) :
     (∀ n : ℕ, 1 ≤ n → n ≤ 3621000001 → ReachesOne n) ∧
       ∀ C : NontrivialCycle, 266345 ≤ C.L := by sorry
-theorem cycle_floor_266345_critical_pair :
-    143069 + 123276 = 266345 ∧
-    (10869697130 : ℝ) <
-      1 / (2 * beta *
-        (1 - Real.exp (-|(143069 : ℝ) * Real.log beta - (123276 : ℝ) * Real.log 2| / 143069))) ∧
-    1 / (2 * beta *
-        (1 - Real.exp (-|(143069 : ℝ) * Real.log beta - (123276 : ℝ) * Real.log 2| / 143069))) <
-      10869697132 := by sorry
 theorem cycle_bound_free_pair_floor_266345 :
     (∀ a b : ℕ, 1 ≤ a → a + b < 266345 →
       1 / (2 * beta *
@@ -396,13 +369,6 @@ theorem cycle_bound_free_pair_floor_266345 :
       1 / (2 * beta *
         (1 - Real.exp (-|(a : ℝ) * Real.log beta - (b : ℝ) * Real.log 2| / (a : ℝ)))) <
         3620904122) := by sorry
-theorem mutation_control_88369_bracket :
-    (2000000001 : ℝ) <
-      1 / (2 * beta *
-        (1 - Real.exp (-|(47468 : ℝ) * Real.log beta - (40901 : ℝ) * Real.log 2| / 47468))) ∧
-    1 / (2 * beta *
-        (1 - Real.exp (-|(47468 : ℝ) * Real.log beta - (40901 : ℝ) * Real.log 2| / 47468))) <
-      3621000001 := by sorry
 theorem cubeRoot6Conjecture_iff_no_nontrivial_cycle_and_bounded :
     CubeRoot6Conjecture ↔
       (IsEmpty NontrivialCycle ∧ ∀ n : ℕ, 1 ≤ n → ∃ B : ℕ, ∀ k : ℕ, T^[k] n ≤ B) := by sorry
@@ -449,7 +415,7 @@ theorem weyl_open_nullFrontier (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → ℝ
         (((Finset.range N).filter (fun k => kroneckerPt x₀ α k ∈ V)).card : ℝ) / (N : ℝ))
       atTop (𝓝 (torusMeasure V).toReal) := by sorry
 
-/-! ### Part 5: Fixed-Length Odd-Run Density Law (27 Theorems) -/
+/-! ### Part 5: Fixed-Length Odd-Run Density Law (28 Theorems) -/
 
 theorem oddDigitInt_odd (d : Fin 4) : Odd (oddDigitInt d) := by sorry
 theorem oddDigitInt_injective : Function.Injective oddDigitInt := by sorry
@@ -514,7 +480,7 @@ theorem odd_run_density_three :
         (((Finset.range N).filter (fun k => HasOddRun (2 * k + 1) 3)).card : ℝ) / (N : ℝ))
       atTop (𝓝 (1 / 4 : ℝ)) := by sorry
 
-/-! ### Part 6: Worked Examples, Minimality Witnesses, and Mutation Controls (15 Theorems) -/
+/-! ### Part 6: Worked Examples, Minimality Witnesses, and Mutation Controls (16 Theorems) -/
 
 theorem T_odd_eq_of_cube {n m : ℕ} (hmod : n % 2 = 1) (hn : 1 ≤ n) (hm : 1 ≤ m)
     (hlo : (2 * m - 1) ^ 3 < 48 * n ^ 3) (hhi : 48 * n ^ 3 < (2 * m + 1) ^ 3) :

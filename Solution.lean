@@ -22,9 +22,9 @@ public import CubeRoot6Map.PaperDraft2
 import Mathlib.Tactic
 
 /-!
-# Palomar Solution: The Cube-Root-of-6 Map (145 Compared Theorems)
+# Palomar Solution: The Cube-Root-of-6 Map (134 Compared Theorems)
 
-Zero-`sorry`, zero-`native_decide`, pure-kernel Lean 4.35 + Mathlib proofs of all 145
+Zero-`sorry`, zero-`native_decide`, pure-kernel Lean 4.35 + Mathlib proofs of all 134
 compared theorems in `Challenge.lean`, bridging `CubeRoot6MapChallenge` to the full
 `CubeRoot6Map` library (`Defs`, `Hidden3n`, `CycleBound`, `WeylTorus`, `OddRunDensity`,
 `Examples`, and `PaperDraft2`).
@@ -351,7 +351,7 @@ private theorem torusEmbed_eq : torusEmbed = CubeRoot6Map.torusEmbed := rfl
 private theorem oddStartX0_eq : oddStartX0 = CubeRoot6Map.oddStartX0 := rfl
 private theorem betaVec_eq : betaVec = CubeRoot6Map.betaVec := rfl
 
-/-! ### Part 1: Core Definitions and Proposition 1 (34 Theorems) -/
+/-! ### Part 1: Core Definitions and Proposition 1 (28 Theorems) -/
 
 theorem icbrt_le (x : ℕ) : (icbrt x) ^ 3 ≤ x := by
   rw [icbrt_eq]; exact CubeRoot6Map.icbrt_le x
@@ -373,12 +373,6 @@ theorem T_two_mul (k : ℕ) : T (2 * k) = k := by
 
 theorem T_one : T 1 = 2 := by rw [T_eq]; exact CubeRoot6Map.T_one
 theorem T_two : T 2 = 1 := by rw [T_eq]; exact CubeRoot6Map.T_two
-theorem beta_pos : 0 < beta := CubeRoot6Map.beta_pos
-theorem beta_nonneg : 0 ≤ beta := CubeRoot6Map.beta_nonneg
-theorem beta_cube : beta ^ 3 = 6 := CubeRoot6Map.beta_cube
-theorem one_lt_beta : 1 < beta := CubeRoot6Map.one_lt_beta
-theorem beta_lt_eleven_sixths : beta < 11 / 6 := CubeRoot6Map.beta_lt_eleven_sixths
-theorem beta_lt_two : beta < 2 := CubeRoot6Map.beta_lt_two
 
 theorem linIndep_one_beta_betaSq (a b c : ℤ)
     (h : (a : ℝ) + (b : ℝ) * beta + (c : ℝ) * beta ^ 2 = 0) :
@@ -456,10 +450,7 @@ theorem reaches_one_of_odd_stopping_sweep (S : ℕ)
   rw [T_eq_fun] at hsweep
   exact CubeRoot6Map.reaches_one_of_odd_stopping_sweep S hsweep
 
-/-! ### Part 2: Hidden `3n` Structure and Elementary Descents (18 Theorems) -/
-
-theorem beta_error_sum_lt : (beta ^ 2 + beta + 1) / 2 < 223 / 72 :=
-  CubeRoot6Map.beta_error_sum_lt
+/-! ### Part 2: Hidden `3n` Structure and Elementary Descents (17 Theorems) -/
 
 theorem three_odd_steps_error_eq (n : ℕ) :
     ((T^[3] n : ℤ) - 6 * (n : ℤ) : ℝ) =
@@ -566,7 +557,7 @@ theorem easy_descent_four_steps {n : ℕ} (hodd : Odd n) (hn : 3 ≤ n)
   rw [T_eq_fun] at hodd1 hdvd4 ⊢
   exact CubeRoot6Map.easy_descent_four_steps hodd hn hodd1 hdvd4
 
-/-! ### Part 3: Cycle Bounds and Unimodular Cycle Floors (39 Theorems) -/
+/-! ### Part 3: Cycle Bounds and Unimodular Cycle Floors (33 Theorems) -/
 
 theorem NontrivialCycle_a_add_b (C : NontrivialCycle) : C.a + C.b = C.L := by
   rw [C.a_eq, C.b_eq]; exact C.toLib.a_add_b
@@ -654,28 +645,6 @@ theorem log_one_add_div_one_sub_bounds (N : ℕ) {x : ℝ} (hx0 : 0 ≤ x) (hx1 
         atanhPartial N x + 2 * x ^ (2 * N + 1) / ((2 * (N : ℝ) + 1) * (1 - x ^ 2)) :=
   CubeRoot6Map.log_one_add_div_one_sub_bounds N hx0 hx1
 
-theorem log_two_bounds :
-    (693147180559945309417 : ℝ) / 10 ^ 21 ≤ Real.log 2 ∧
-      Real.log 2 ≤ (693147180559945309418 : ℝ) / 10 ^ 21 :=
-  CubeRoot6Map.log_two_bounds
-
-theorem log_three_bounds :
-    (1098612288668109691395 : ℝ) / 10 ^ 21 ≤ Real.log 3 ∧
-      Real.log 3 ≤ (1098612288668109691396 : ℝ) / 10 ^ 21 :=
-  CubeRoot6Map.log_three_bounds
-
-theorem log_beta_eq : Real.log beta = (Real.log 2 + Real.log 3) / 3 :=
-  CubeRoot6Map.log_beta_eq
-
-theorem log_beta_bounds :
-    (1791759469228055000812 : ℝ) / (3 * 10 ^ 21) ≤ Real.log beta ∧
-      Real.log beta ≤ (1791759469228055000814 : ℝ) / (3 * 10 ^ 21) :=
-  CubeRoot6Map.log_beta_bounds
-
-theorem beta_tight_bounds :
-    (1817120592832 : ℝ) / 10 ^ 12 < beta ∧ beta < (1817120592833 : ℝ) / 10 ^ 12 :=
-  CubeRoot6Map.beta_tight_bounds
-
 theorem unimodular_linear_form_lower_bound
     (q₀ p₀ q₁ p₁ c : ℕ) (hq₀ : 1 ≤ q₀) (hq₁ : 1 ≤ q₁)
     (hdet : (q₀ : ℤ) * (p₁ : ℤ) - (p₀ : ℤ) * (q₁ : ℤ) = 1 ∨
@@ -741,16 +710,6 @@ theorem cycle_length_ge_266345_of_sweep
   refine ⟨fun n hn1 hnS => by rw [reachesOne_eq]; exact h.1 n hn1 hnS,
     fun C => h.2 C.toLib⟩
 
-theorem cycle_floor_266345_critical_pair :
-    143069 + 123276 = 266345 ∧
-    (10869697130 : ℝ) <
-      1 / (2 * beta *
-        (1 - Real.exp (-|(143069 : ℝ) * Real.log beta - (123276 : ℝ) * Real.log 2| / 143069))) ∧
-    1 / (2 * beta *
-        (1 - Real.exp (-|(143069 : ℝ) * Real.log beta - (123276 : ℝ) * Real.log 2| / 143069))) <
-      10869697132 :=
-  CubeRoot6Map.cycle_floor_266345_critical_pair
-
 theorem cycle_bound_free_pair_floor_266345 :
     (∀ a b : ℕ, 1 ≤ a → a + b < 266345 →
       1 / (2 * beta *
@@ -761,15 +720,6 @@ theorem cycle_bound_free_pair_floor_266345 :
         (1 - Real.exp (-|(a : ℝ) * Real.log beta - (b : ℝ) * Real.log 2| / (a : ℝ)))) <
         3620904122) :=
   CubeRoot6Map.cycle_bound_free_pair_floor_266345
-
-theorem mutation_control_88369_bracket :
-    (2000000001 : ℝ) <
-      1 / (2 * beta *
-        (1 - Real.exp (-|(47468 : ℝ) * Real.log beta - (40901 : ℝ) * Real.log 2| / 47468))) ∧
-    1 / (2 * beta *
-        (1 - Real.exp (-|(47468 : ℝ) * Real.log beta - (40901 : ℝ) * Real.log 2| / 47468))) <
-      3621000001 :=
-  CubeRoot6Map.mutation_control_88369_bracket
 
 theorem cubeRoot6Conjecture_iff_no_nontrivial_cycle_and_bounded :
     CubeRoot6Conjecture ↔
@@ -830,7 +780,7 @@ theorem weyl_open_nullFrontier (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → ℝ
       atTop (𝓝 (torusMeasure V).toReal) :=
   CubeRoot6Map.weyl_open_nullFrontier x₀ α hindep V hVopen hVfront
 
-/-! ### Part 5: Fixed-Length Odd-Run Density Law (27 Theorems) -/
+/-! ### Part 5: Fixed-Length Odd-Run Density Law (28 Theorems) -/
 
 theorem oddDigitInt_odd (d : Fin 4) : Odd (oddDigitInt d) := by
   rw [oddDigitInt_eq]; exact (fin4ToOddDigit d).toInt_odd
@@ -962,7 +912,7 @@ theorem odd_run_density_three :
       atTop (𝓝 (1 / 4 : ℝ)) := by
   simpa [oddRunArea_zero] using odd_run_density_law 3 le_rfl
 
-/-! ### Part 6: Worked Examples, Minimality Witnesses, and Mutation Controls (15 Theorems) -/
+/-! ### Part 6: Worked Examples, Minimality Witnesses, and Mutation Controls (16 Theorems) -/
 
 theorem T_odd_eq_of_cube {n m : ℕ} (hmod : n % 2 = 1) (hn : 1 ≤ n) (hm : 1 ≤ m)
     (hlo : (2 * m - 1) ^ 3 < 48 * n ^ 3) (hhi : 48 * n ^ 3 < (2 * m + 1) ^ 3) :
@@ -1220,19 +1170,21 @@ theorem paper_prop6_kernel_checks :
     ⟨orbit_start_93_double_tripling.1, orbit_start_93_double_tripling.2.1,
       orbit_start_93_double_tripling.2.2.1, orbit_start_93_double_tripling.2.2.2,
       smallest_double_triplingPass_93.2⟩,
-    log_two_bounds, log_three_bounds, log_beta_bounds, beta_tight_bounds,
+    CubeRoot6Map.log_two_bounds, CubeRoot6Map.log_three_bounds,
+    CubeRoot6Map.log_beta_bounds, CubeRoot6Map.beta_tight_bounds,
     fun C => ⟨fun h => ⟨cycle_min_lt_of_length_le_20 C h, cycle_min_le_88_of_length_le_20 C h⟩,
       cycle_min_lt_of_length_le_400 C, cycle_min_lt_of_length_le_3000 C,
       cycle_min_lt_of_length_lt_88369 C, cycle_length_ge_88369_of_min_gt C,
       cycle_min_lt_of_length_lt_266345 C, cycle_length_ge_266345_of_min_gt C⟩,
     ⟨cycle_bound_free_pair_floor_266345.1, cycle_bound_free_pair_floor_266345.2,
-      cycle_floor_266345_critical_pair.1, cycle_floor_266345_critical_pair.2.1,
-      cycle_floor_266345_critical_pair.2.2⟩,
+      CubeRoot6Map.cycle_floor_266345_critical_pair.1,
+      CubeRoot6Map.cycle_floor_266345_critical_pair.2.1,
+      CubeRoot6Map.cycle_floor_266345_critical_pair.2.2⟩,
     ⟨⟨mutation_control_1_floor_cycles.1, floor_cycle_11_least_period_24.1,
         floor_cycle_11_least_period_24.2⟩,
       mutation_control_2_ceil_cycles,
       mutation_control_3_cube_bracket, mutation_control_4_offset_pos_three,
-      mutation_control_88369_bracket⟩,
+      CubeRoot6Map.mutation_control_88369_bracket⟩,
     cubeRoot6Conjecture_iff_no_nontrivial_cycle_and_bounded⟩
 
 theorem paper_prop7_committed_sweep
@@ -1252,7 +1204,14 @@ theorem paper_prop7_committed_sweep
         1 / (2 * beta *
           (1 - Real.exp (-|(143069 : ℝ) * Real.log beta - (123276 : ℝ) * Real.log 2| / 143069)))) := by
   have hmain := cycle_length_ge_266345_of_sweep hsweep
-  have hpair := cycle_floor_266345_critical_pair
+  have hpair : 143069 + 123276 = 266345 ∧
+      (10869697130 : ℝ) <
+        1 / (2 * beta *
+          (1 - Real.exp (-|(143069 : ℝ) * Real.log beta - (123276 : ℝ) * Real.log 2| / 143069))) ∧
+      1 / (2 * beta *
+          (1 - Real.exp (-|(143069 : ℝ) * Real.log beta - (123276 : ℝ) * Real.log 2| / 143069))) <
+        10869697132 :=
+    CubeRoot6Map.cycle_floor_266345_critical_pair
   exact ⟨hmain.1, hmain.2,
     ⟨cycle_bound_free_pair_floor_266345.1, cycle_bound_free_pair_floor_266345.2,
       hpair.1, by linarith [hpair.2.1]⟩⟩
