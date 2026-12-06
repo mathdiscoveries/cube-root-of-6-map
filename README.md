@@ -24,7 +24,10 @@ Pure-kernel Lean 4.35 + Mathlib formalization for the cube-root-of-6 map $T(n) =
 
 ```sh
 lake build Challenge Solution
+lake build CubeRoot6Map.VerifyDraft2
 ```
+
+The second command prints `#print axioms` for all 194 public declarations of the `CubeRoot6Map` library, each depending only on `propext`, `Classical.choice`, and `Quot.sound`.
 
 No human mathematician has yet refereed the proof.
 
