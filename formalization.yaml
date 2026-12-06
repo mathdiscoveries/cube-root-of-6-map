@@ -126,7 +126,7 @@ automation:
     - method: agent
       models: []
       framework: "AI research systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI research systems produced the proofs, pure-kernel Lean 4.35 formalization (including self-contained 2D Weyl equidistribution over Mathlib and unimodular cycle floors), and external computational sweeps; an independent blind read-only cross-family OpenAI Codex audit verified statement fidelity across all 7 Lean-backed main results, the abstract inventory, and the 194-declaration axiom transcript."
+      tool_setup: "Human author role: the human author selected the problem, built and operated the research workflow, and curated this release. Automated stages: AI systems carried out the mathematical discovery, proof drafting, pure-kernel Lean 4 formalization (including self-contained 2D Weyl equidistribution over Mathlib and the unimodular cycle floors), and the external computational sweeps, and an automated statement-fidelity audit compared the 7 main-result Lean statements against the companion paper. Mechanical checking: the Lean 4 kernel through lake build of Challenge, Solution, and the CubeRoot6Map library, CubeRoot6Map/VerifyDraft2.lean (#print axioms over 194/194 public declarations), the comparator configuration in comparator.json, and exact-integer Python replay for the computational claims. Specific AI model identities and versions are not recorded in this package (models: [])."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -151,14 +151,21 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems directed by Tyler B. Hughes"
+    - "AI systems (automated statement-fidelity review)"
   notes: >-
-    All 7/7 Lean-backed main results (6 unconditional pure-kernel + 1 Lean + external sweep
-    certificate) and the full abstract inventory passed an independent blind read-only
-    cross-family OpenAI Codex statement-fidelity audit against the formalization, plus axiom
-    verification across all 148 compared theorems in Palomar CI and all 194/194 public theorems
-    and lemmas in the companion verification archive. No human mathematician has yet refereed
-    the proof.
+    An automated statement-fidelity audit, recorded with the companion paper manuscript,
+    examined the 7 formal theorem statements of the Lean-backed main results
+    (paper_prop1_cube_criterion, paper_thm2_hidden_3n, paper_prop3_easy_descents,
+    paper_thm4_cycle_bound, paper_thm5_odd_run_density, paper_prop6_kernel_checks, and
+    paper_prop7_committed_sweep, restated in Challenge.lean and proved in Solution.lean from
+    the CubeRoot6Map library), the shared definitions they use (beta, icbrt, oddStep, T, err,
+    NontrivialCycle, HasOddRun, oddRunArea), and their domain guards (odd n >= 1, m >= 1,
+    r >= 3, and the single external sweep hypothesis of Proposition 7). It compared each
+    formal statement against the informal mathematical statement in the paper and graded all
+    7 as exact; it also compared the claims of the paper abstract against these statements.
+    Mechanical checks on this package are lake build of Challenge, Solution, and
+    CubeRoot6Map/VerifyDraft2.lean with zero sorry, zero native_decide, and the standard
+    axioms only. No human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "CubeRoot6MapChallenge"
