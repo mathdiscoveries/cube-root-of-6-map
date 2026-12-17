@@ -5,7 +5,12 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import CubeRoot6Map
+public import CubeRoot6Map.Defs
+public import CubeRoot6Map.Hidden3n
+public import CubeRoot6Map.CycleBound
+public import CubeRoot6Map.WeylTorus
+public import CubeRoot6Map.OddRunDensity
+public import CubeRoot6Map.Examples
 
 import Mathlib.Tactic
 
@@ -698,6 +703,15 @@ theorem paper_prop6_kernel_checks :
       mutation_control_88369_bracket⟩,
     cubeRoot6Conjecture_iff_no_nontrivial_cycle_and_bounded⟩
 
+/-- Open cycle-freeness conjecture: `T` admits no nontrivial periodic orbit outside `{1, 2}`. -/
+def NoNontrivialCycle : Prop :=
+  IsEmpty NontrivialCycle
+
+/-- Atomic external compute-scale sweep hypothesis: every odd integer `3 ≤ n ≤ 3,621,000,001`
+drops strictly below itself in finitely many steps of `T`. -/
+def OddSweepUpTo3621000001 : Prop :=
+  ∀ n : ℕ, Odd n → 3 ≤ n → n ≤ 3621000001 → ∃ k : ℕ, 1 ≤ k ∧ T^[k] n < n
+
 /-- **Draft 2 Proposition 7 (`prop:committed-sweep`, pure-kernel deduction from atomic external
 odd stopping-time sweep certificate):**
 Given ONLY the atomic external certificate that every odd integer `3 ≤ n ≤ 3,621,000,001` drops
@@ -707,7 +721,7 @@ length `L ≥ 266,345`, together with the unconditional free-integer exclusion o
 `(a, b)` with `a ≥ 1` and `a + b < 266,345` or `a + b = 266,345 ∧ (a, b) ≠ (143,069, 123,276)`
 and the strict survivor witness for `(143,069, 123,276)` (`B > 3,621,000,001`). -/
 theorem paper_prop7_committed_sweep
-    (hsweep : ∀ n : ℕ, Odd n → 3 ≤ n → n ≤ 3621000001 → ∃ k : ℕ, 1 ≤ k ∧ T^[k] n < n) :
+    (hsweep : OddSweepUpTo3621000001) :
     (∀ n : ℕ, 1 ≤ n → n ≤ 3621000001 → ReachesOne n) ∧
     (∀ C : NontrivialCycle, 266345 ≤ C.L) ∧
     ((∀ a b : ℕ, 1 ≤ a → a + b < 266345 →

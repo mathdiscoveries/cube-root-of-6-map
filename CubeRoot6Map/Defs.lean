@@ -15,7 +15,7 @@ import Mathlib.Tactic
 /-!
 # Core Definitions and Exact Integer Cube Criterion for `CubeRoot6Map`
 
-Formalizes the cube-root-of-6 map (`cube-root-of-6-map`, R3-7-1):
+Formalizes the cube-root-of-6 map (`cube-root-of-6-map`):
 
 * `T n = n / 2` for even `n`,
 * `T n = round (n * 6^(1/3))` for odd `n`, defined in exact integer arithmetic via

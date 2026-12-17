@@ -11,3 +11,4 @@ public import CubeRoot6Map.CycleBound
 public import CubeRoot6Map.WeylTorus
 public import CubeRoot6Map.OddRunDensity
 public import CubeRoot6Map.Examples
+public import CubeRoot6Map.PaperDraft2

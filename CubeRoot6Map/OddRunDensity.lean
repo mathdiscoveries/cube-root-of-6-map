@@ -103,7 +103,12 @@ theorem exists_of_odd_abs_le_three {d : ℤ} (hodd : Odd d) (habs : |d| ≤ 3) :
 
 instance : Fintype OddDigit where
   elems := {neg3, neg1, pos1, pos3}
-  complete x := by cases x <;> simp
+  complete := fun x => match x with
+    | neg3 => Finset.mem_insert_self neg3 _
+    | neg1 => Finset.mem_insert_of_mem (Finset.mem_insert_self neg1 _)
+    | pos1 => Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_self pos1 _))
+    | pos3 => Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
+      (Finset.mem_insert_of_mem (Finset.mem_singleton_self pos3)))
 
 end OddDigit
 

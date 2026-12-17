@@ -1,0 +1,3225 @@
+{
+  "status": "PASS",
+  "verify_file": "CubeRoot6Map/VerifyDraft2.lean",
+  "print_axioms_statements": 194,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CubeRoot6Map.NontrivialCycle.evenIndices",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CubeRoot6Map.NontrivialCycle.oddIndices",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 66,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.T",
+      "snippet": "if n % 2 = 0 then n / 2 else oddStep n",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CubeRoot6Map.T",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 74,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.T_ceil",
+      "snippet": "if n % 2 = 0 then n / 2 else icbrt (6 * n ^ 3) + 1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CubeRoot6Map.T_ceil",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 70,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.T_floor",
+      "snippet": "if n % 2 = 0 then n / 2 else icbrt (6 * n ^ 3)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CubeRoot6Map.T_floor",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 77,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.beta",
+      "snippet": "noncomputable def beta : ℝ := (6 : ℝ) ^ ((1 : ℝ) / 3)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 171,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubeRoot6Map.cellErr",
+      "snippet": "| 2 => wordDigit w 0 - beta ^ 2 * e₀ - beta * e₁",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 176,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.cellSet",
+      "snippet": "{p : ℝ × ℝ | ∀ m : ℕ, m < t + 2 → |cellErr w p.1 p.2 m| < 1 / 2}",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CubeRoot6Map.decidableHasOddRun",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 81,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubeRoot6Map.err",
+      "snippet": "(T n : ℝ) - beta * (n : ℝ)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 47,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.icbrtSearch",
+      "snippet": "let mid := (lo + hi) / 2",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 54,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubeRoot6Map.icbrtSearch",
+      "snippet": "termination_by hi - lo",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.icbrtSearch.eq_def",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 184,
+      "kind": "junk_value_api",
+      "declaration": "CubeRoot6Map.oddRunArea",
+      "api": ".toReal",
+      "snippet": "(volume (oddRunRegion t)).toReal",
+      "details": [
+        ".toReal",
+        "ENNReal.toReal"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 62,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.oddStep",
+      "snippet": "(icbrt (48 * n ^ 3) + 1) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 188,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.openErrSquare",
+      "snippet": "Set.Ioo (-(1 / 2) : ℝ) (1 / 2) ×ˢ Set.Ioo (-(1 / 2) : ℝ) (1 / 2)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 203,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.paper_prop1_cube_criterion",
+      "snippet": "(∀ k : ℤ, (n : ℝ) * beta ≠ (k : ℝ) + 1 / 2) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 206,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubeRoot6Map.paper_prop1_cube_criterion",
+      "snippet": "|((T n : ℕ) : ℝ) - (n : ℝ) * beta| < |(k : ℝ) - (n : ℝ) * beta|) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 304,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.paper_prop6_kernel_checks",
+      "snippet": "((693147180559945309417 : ℝ) / 10 ^ 21 ≤ Real.log 2 ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 304,
+      "kind": "junk_value_api",
+      "declaration": "CubeRoot6Map.paper_prop6_kernel_checks",
+      "api": "Real.log",
+      "snippet": "((693147180559945309417 : ℝ) / 10 ^ 21 ≤ Real.log 2 ∧",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 291,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubeRoot6Map.paper_prop6_kernel_checks",
+      "snippet": "(T^[3] 15 : ℤ) - 6 * 15 = -1 ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 354,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.paper_prop7_committed_sweep",
+      "snippet": "1 / (2 * beta *",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 355,
+      "kind": "junk_value_api",
+      "declaration": "CubeRoot6Map.paper_prop7_committed_sweep",
+      "api": "Real.log",
+      "snippet": "(1 - Real.exp (-|(a : ℝ) * Real.log beta - (b : ℝ) * Real.log 2| / (a : ℝ)))) <",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 355,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubeRoot6Map.paper_prop7_committed_sweep",
+      "snippet": "(1 - Real.exp (-|(a : ℝ) * Real.log beta - (b : ℝ) * Real.log 2| / (a : ℝ)))) <",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 224,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.paper_thm2_hidden_3n",
+      "snippet": "|err n| < 1 / (2 * (3 : ℝ) ^ (j - 1)))) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 224,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubeRoot6Map.paper_thm2_hidden_3n",
+      "snippet": "|err n| < 1 / (2 * (3 : ℝ) ^ (j - 1)))) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 241,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.paper_thm4_cycle_bound",
+      "snippet": "1 / (2 * beta *",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 239,
+      "kind": "junk_value_api",
+      "declaration": "CubeRoot6Map.paper_thm4_cycle_bound",
+      "api": "Real.log",
+      "snippet": "(C.a : ℝ) * Real.log beta ≠ (C.b : ℝ) * Real.log 2 ∧",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 242,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubeRoot6Map.paper_thm4_cycle_bound",
+      "snippet": "(1 - Real.exp (-|(C.a : ℝ) * Real.log beta - (C.b : ℝ) * Real.log 2| / (C.a : ℝ)))) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 272,
+      "kind": "division_operator",
+      "declaration": "CubeRoot6Map.paper_thm5_odd_run_density",
+      "snippet": "(((Finset.range N).filter (fun k => HasOddRun (2 * k + 1) r)).card : ℝ) / (N : ℝ))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 257,
+      "kind": "junk_value_api",
+      "declaration": "CubeRoot6Map.paper_thm5_odd_run_density",
+      "api": ".toReal",
+      "snippet": "oddRunArea t = ∑ w : Fin t → OddDigit, (volume (cellSet w)).toReal ∧",
+      "details": [
+        ".toReal",
+        "ENNReal.toReal"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 273,
+      "kind": "nat_truncating_sub",
+      "declaration": "CubeRoot6Map.paper_thm5_odd_run_density",
+      "snippet": "atTop (𝓝 (oddRunArea (r - 3) / 4))) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 7,
+    "exact_lean_claims": 7,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 7,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": [],
+    "nonvacuity_counts": {
+      "witnessed": 2,
+      "conditional-on-open-problem": 1,
+      "unbound": 0,
+      "inapplicable": 4
+    },
+    "conditional_claims": [
+      {
+        "claim_id": "C4",
+        "lean_theorem": "CubeRoot6Map.paper_thm4_cycle_bound",
+        "conditional_witness": "CubeRoot6MapSanity.paper_thm4_cycle_bound_cond",
+        "open_problem": "CubeRoot6Map.NoNontrivialCycle",
+        "kernel_bound": true,
+        "counted": true
+      }
+    ],
+    "open_problems": [
+      "CubeRoot6Map.NoNontrivialCycle"
+    ]
+  },
+  "target": "CubeRoot6Map",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "CubeRoot6Map/Sanity.lean",
+  "source_files": 10,
+  "sources_sha256": "5c1cf58f8b324abb771a7ddbeabd8832175c986596452a4dd38f3a983211ca7d",
+  "per_file_sha256": {
+    "CubeRoot6Map.lean": "ab52b15c587a1b2689826f362fb91994d2ef5224a33be7d002e6695412fb0e77",
+    "CubeRoot6Map/CycleBound.lean": "786b00c4f30b3ddb450b825bcc0842522b71c10b1c562d0612830ed122fb5ad1",
+    "CubeRoot6Map/Defs.lean": "8bbf66c88cd1a4d300f8d88ec3ed8bd85a599a24956a24c23fd8d547fb5cfa9a",
+    "CubeRoot6Map/Examples.lean": "ded153a0f1712b768b6463e641a8b509d728dd195d801a4f5e2e4c59a9a53da0",
+    "CubeRoot6Map/Hidden3n.lean": "e7737e4274c76816ef7dd0d38a4bfa7a6ecf456f56d9b4404caf78671ecc1757",
+    "CubeRoot6Map/OddRunDensity.lean": "2bca22c8a9d11ee1d3ec7695d219d58ac7eb332e7a2fabc429b44bc26c800d39",
+    "CubeRoot6Map/PaperDraft2.lean": "f1882d98cc666fb050b751457c9d6f71836c7d41a029dfde204e7bb399cf32ef",
+    "CubeRoot6Map/Sanity.lean": "dacfdbf4b967fa1a2e149f0ba69d5552298e80bbf39d2570cfd7248459491804",
+    "CubeRoot6Map/VerifyDraft2.lean": "4cf9442376f8002e797f064c92fd0ae1b4a0a04d728a22772872133eb92dc3af",
+    "CubeRoot6Map/WeylTorus.lean": "271b39383fb05c7e213605ca9d1b4ab28b271496193cfeb7e80b1918e0c86e80"
+  },
+  "inputs_sha256": {
+    "CubeRoot6Map/VerifyDraft2.lean": "4cf9442376f8002e797f064c92fd0ae1b4a0a04d728a22772872133eb92dc3af",
+    "CubeRoot6Map.lean": "ab52b15c587a1b2689826f362fb91994d2ef5224a33be7d002e6695412fb0e77",
+    "CubeRoot6Map/CycleBound.lean": "786b00c4f30b3ddb450b825bcc0842522b71c10b1c562d0612830ed122fb5ad1",
+    "CubeRoot6Map/Defs.lean": "8bbf66c88cd1a4d300f8d88ec3ed8bd85a599a24956a24c23fd8d547fb5cfa9a",
+    "CubeRoot6Map/Examples.lean": "ded153a0f1712b768b6463e641a8b509d728dd195d801a4f5e2e4c59a9a53da0",
+    "CubeRoot6Map/Hidden3n.lean": "e7737e4274c76816ef7dd0d38a4bfa7a6ecf456f56d9b4404caf78671ecc1757",
+    "CubeRoot6Map/OddRunDensity.lean": "2bca22c8a9d11ee1d3ec7695d219d58ac7eb332e7a2fabc429b44bc26c800d39",
+    "CubeRoot6Map/PaperDraft2.lean": "f1882d98cc666fb050b751457c9d6f71836c7d41a029dfde204e7bb399cf32ef",
+    "CubeRoot6Map/WeylTorus.lean": "271b39383fb05c7e213605ca9d1b4ab28b271496193cfeb7e80b1918e0c86e80",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "89a396dc0af52cb1b2189563d6d5dde4e2ac1d377ad1d617632355e5268ce1ee"
+  },
+  "per_file_code_signatures": {
+    "CubeRoot6Map.lean": {
+      "code_sha256": "3febda3c7d6f057c079848127d2df440111c8cf2e3f3f45422b18d863eda9e47",
+      "code_lines": 8,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CubeRoot6Map/CycleBound.lean": {
+      "code_sha256": "dd843bdb128dd72292a3a6200527fe7e3390014bd700f95310727f7176439663",
+      "code_lines": 1152,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          181,
+          false,
+          "mod_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "mod_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          449,
+          false,
+          "decl_doc"
+        ],
+        [
+          623,
+          false,
+          "mod_doc"
+        ],
+        [
+          623,
+          false,
+          "decl_doc"
+        ],
+        [
+          778,
+          false,
+          "decl_doc"
+        ],
+        [
+          800,
+          false,
+          "mod_doc"
+        ],
+        [
+          800,
+          false,
+          "decl_doc"
+        ],
+        [
+          841,
+          false,
+          "decl_doc"
+        ],
+        [
+          878,
+          false,
+          "decl_doc"
+        ],
+        [
+          918,
+          false,
+          "decl_doc"
+        ],
+        [
+          966,
+          false,
+          "decl_doc"
+        ],
+        [
+          1014,
+          false,
+          "decl_doc"
+        ],
+        [
+          1021,
+          false,
+          "decl_doc"
+        ],
+        [
+          1061,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CubeRoot6Map/Defs.lean": {
+      "code_sha256": "fd24aaa92183760b582137271e178bc42d041e7974abc8f900af1ed217e05d76",
+      "code_lines": 460,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "mod_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "mod_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "mod_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          413,
+          false,
+          "mod_doc"
+        ],
+        [
+          413,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          446,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CubeRoot6Map/Examples.lean": {
+      "code_sha256": "e05304c2de9f9d14c0ca17f7944b2e5044e3654e943cbc525ce91ae55dbc5a11",
+      "code_lines": 320,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "mod_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "mod_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "mod_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CubeRoot6Map/Hidden3n.lean": {
+      "code_sha256": "be2890bfd136eca6ff716eb0377957eee5daf497e9469a5d2618cca5e2f9bc46",
+      "code_lines": 308,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "mod_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "mod_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CubeRoot6Map/OddRunDensity.lean": {
+      "code_sha256": "57bea48d4660c08a97fbf70483f21fdbcfbe1793b632b31ce571ac8e2d7e9bc3",
+      "code_lines": 1020,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "mod_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          586,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "decl_doc"
+        ],
+        [
+          717,
+          false,
+          "mod_doc"
+        ],
+        [
+          717,
+          false,
+          "decl_doc"
+        ],
+        [
+          719,
+          false,
+          "decl_doc"
+        ],
+        [
+          737,
+          false,
+          "decl_doc"
+        ],
+        [
+          858,
+          false,
+          "decl_doc"
+        ],
+        [
+          969,
+          false,
+          "decl_doc"
+        ],
+        [
+          1013,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CubeRoot6Map/PaperDraft2.lean": {
+      "code_sha256": "615cc93ca561fb8e33535beb8b77aee010553cba1697f09c6afd139fd659254f",
+      "code_lines": 602,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          386,
+          false,
+          "mod_doc"
+        ],
+        [
+          386,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          428,
+          false,
+          "decl_doc"
+        ],
+        [
+          435,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          576,
+          false,
+          "decl_doc"
+        ],
+        [
+          578,
+          false,
+          "decl_doc"
+        ],
+        [
+          580,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CubeRoot6Map/Sanity.lean": {
+      "code_sha256": "cdac7410cc535297e0892c2f7a58ec13ddfe51d95ae72fa613b42c79ba1b3b05",
+      "code_lines": 288,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          87,
+          false,
+          "mod_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CubeRoot6Map/VerifyDraft2.lean": {
+      "code_sha256": "0aadbdd0feced4adb384ea38ade6705104380d308b7059b40211acc2a2eb767e",
+      "code_lines": 196,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CubeRoot6Map/WeylTorus.lean": {
+      "code_sha256": "c56d00fcceacbb77d708fe9d1c909be86b2d8440dc8e407bf3df4d2c8827d482",
+      "code_lines": 515,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          491,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "89a396dc0af52cb1b2189563d6d5dde4e2ac1d377ad1d617632355e5268ce1ee",
+    "lakefile.toml": "ca643c6db46194ffea1ca3b08797ba158c9c6efeaee7428aaf84d94e0158ac37"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "CubeRoot6MapSanity.paper_prop1_cube_criterion_nonvacuous",
+      "CubeRoot6MapSanity.paper_prop3_easy_descents_nonvacuous",
+      "CubeRoot6MapSanity.paper_thm4_cycle_bound_cond",
+      "CubeRoot6MapSanity.icbrtSearch_pos",
+      "CubeRoot6MapSanity.icbrtSearch_neg",
+      "CubeRoot6MapSanity.icbrt_pos",
+      "CubeRoot6MapSanity.icbrt_neg",
+      "CubeRoot6MapSanity.oddStep_pos",
+      "CubeRoot6MapSanity.oddStep_neg",
+      "CubeRoot6MapSanity.T_pos",
+      "CubeRoot6MapSanity.T_neg",
+      "CubeRoot6MapSanity.T_floor_pos",
+      "CubeRoot6MapSanity.T_floor_neg",
+      "CubeRoot6MapSanity.T_ceil_pos",
+      "CubeRoot6MapSanity.T_ceil_neg",
+      "CubeRoot6MapSanity.beta_pos_test",
+      "CubeRoot6MapSanity.beta_neg_test",
+      "CubeRoot6MapSanity.err_pos_test",
+      "CubeRoot6MapSanity.err_neg_test",
+      "CubeRoot6MapSanity.reachesOne_pos",
+      "CubeRoot6MapSanity.reachesOne_neg",
+      "CubeRoot6MapSanity.isTriplingBlock_pos",
+      "CubeRoot6MapSanity.isTriplingBlock_neg",
+      "CubeRoot6MapSanity.executesTriplingPasses_pos",
+      "CubeRoot6MapSanity.executesTriplingPasses_neg",
+      "CubeRoot6MapSanity.nontrivialCycle_indices_pos",
+      "CubeRoot6MapSanity.nontrivialCycle_oddIndices_neg",
+      "CubeRoot6MapSanity.nontrivialCycle_evenIndices_neg",
+      "CubeRoot6MapSanity.nontrivialCycle_ab_pos",
+      "CubeRoot6MapSanity.nontrivialCycle_a_neg",
+      "CubeRoot6MapSanity.nontrivialCycle_b_neg",
+      "CubeRoot6MapSanity.hasOddRun_pos",
+      "CubeRoot6MapSanity.hasOddRun_neg",
+      "CubeRoot6MapSanity.oddDigit_toInt_pos",
+      "CubeRoot6MapSanity.oddDigit_toInt_neg",
+      "CubeRoot6MapSanity.wordDigit_pos",
+      "CubeRoot6MapSanity.wordDigit_neg",
+      "CubeRoot6MapSanity.cellErr_pos",
+      "CubeRoot6MapSanity.cellErr_neg",
+      "CubeRoot6MapSanity.cellSet_pos",
+      "CubeRoot6MapSanity.cellSet_neg",
+      "CubeRoot6MapSanity.oddRunRegion_pos",
+      "CubeRoot6MapSanity.oddRunRegion_neg",
+      "CubeRoot6MapSanity.oddRunArea_pos_test",
+      "CubeRoot6MapSanity.oddRunArea_neg_test",
+      "CubeRoot6MapSanity.openErrSquare_pos",
+      "CubeRoot6MapSanity.openErrSquare_neg"
+    ],
+    "nonvacuous_witnesses": 2,
+    "positive_tests": 26,
+    "negative_tests": 19,
+    "errors": []
+  },
+  "conditional_on_open_problem": {
+    "class": "conditional-on-open-problem",
+    "claims": [
+      {
+        "claim_id": "C4",
+        "lean_theorem": "CubeRoot6Map.paper_thm4_cycle_bound",
+        "conditional_witness": "CubeRoot6MapSanity.paper_thm4_cycle_bound_cond",
+        "open_problem": "CubeRoot6Map.NoNontrivialCycle",
+        "kernel_bound": true
+      }
+    ],
+    "open_problems": [
+      {
+        "lean_def": "CubeRoot6Map.NoNontrivialCycle",
+        "statement": "IsEmpty CubeRoot6Map.NontrivialCycle",
+        "statement_sha256": "403a0d25f0ad548b623b997867830b27d3e7fb155d3e38dc45ff4e3fc7900cda"
+      }
+    ]
+  },
+  "declarations_verified": 194,
+  "axioms_stdout_sha256": "87626a0468d3ac9ef575c5f710644535fbeeda94a07aacb1018242cde7582ea8",
+  "axioms_out": "CubeRoot6Map/axioms.out",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "CubeRoot6Map.icbrt_le": "∀ (x : Nat), instLENat.le (instHPow.hPow (CubeRoot6Map.icbrt x) 3) x",
+      "CubeRoot6Map.lt_succ_icbrt": "∀ (x : Nat), instLTNat.lt x (instHPow.hPow (instHAdd.hAdd (CubeRoot6Map.icbrt x) 1) 3)",
+      "CubeRoot6Map.icbrt_eq_iff": "∀ (x q : Nat),   Iff (Eq (CubeRoot6Map.icbrt x) q)     (And (instLENat.le (instHPow.hPow q 3) x) (instLTNat.lt x (instHPow.hPow (instHAdd.hAdd q 1) 3)))",
+      "CubeRoot6Map.T_even": "∀ {n : Nat}, Even n → Eq (CubeRoot6Map.T n) (instHDiv.hDiv n 2)",
+      "CubeRoot6Map.T_odd": "∀ {n : Nat}, Odd n → Eq (CubeRoot6Map.T n) (CubeRoot6Map.oddStep n)",
+      "CubeRoot6Map.T_two_mul": "∀ (k : Nat), Eq (CubeRoot6Map.T (instHMul.hMul 2 k)) k",
+      "CubeRoot6Map.T_one": "Eq (CubeRoot6Map.T 1) 2",
+      "CubeRoot6Map.T_two": "Eq (CubeRoot6Map.T 2) 1",
+      "CubeRoot6Map.beta_pos": "Real.instLT.lt 0 CubeRoot6Map.beta",
+      "CubeRoot6Map.beta_nonneg": "Real.instLE.le 0 CubeRoot6Map.beta",
+      "CubeRoot6Map.beta_cube": "Eq (instHPow.hPow CubeRoot6Map.beta 3) 6",
+      "CubeRoot6Map.one_lt_beta": "Real.instLT.lt 1 CubeRoot6Map.beta",
+      "CubeRoot6Map.beta_lt_eleven_sixths": "Real.instLT.lt CubeRoot6Map.beta (11 / 6)",
+      "CubeRoot6Map.beta_lt_two": "Real.instLT.lt CubeRoot6Map.beta 2",
+      "CubeRoot6Map.linIndep_one_beta_betaSq": "∀ (a b c : Int),   Eq       (instHAdd.hAdd (instHAdd.hAdd a.cast (instHMul.hMul b.cast CubeRoot6Map.beta))         (instHMul.hMul c.cast (instHPow.hPow CubeRoot6Map.beta 2)))       0 →     And (Eq a 0) (And (Eq b 0) (Eq c 0))",
+      "CubeRoot6Map.irrational_beta": "Irrational CubeRoot6Map.beta",
+      "CubeRoot6Map.fortyEight_mul_cube_ne_cube": "∀ (n q : Nat), instLENat.le 1 n → Ne (instHPow.hPow q 3) (instHMul.hMul 48 (instHPow.hPow n 3))",
+      "CubeRoot6Map.fortyEight_mul_cube_ne_odd_cube": "∀ (n : Nat) (k : Int),   Ne (instHMul.hMul 48 (instHPow.hPow n 3)).cast (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 2 k) 1) 3)",
+      "CubeRoot6Map.mul_beta_ne_half_int": "∀ (n : Nat) (k : Int), Ne (instHMul.hMul n.cast CubeRoot6Map.beta) (instHAdd.hAdd k.cast (1 / 2))",
+      "CubeRoot6Map.oddStep_eq_iff_cube": "∀ {n m : Nat},   instLENat.le 1 n →     instLENat.le 1 m →       Iff (Eq (CubeRoot6Map.oddStep n) m)         (And           (instLTNat.lt (instHPow.hPow (instHSub.hSub (instHMul.hMul 2 m) 1) 3) (instHMul.hMul 48 (instHPow.hPow n 3)))           (instLTNat.lt (instHMul.hMul 48 (instHPow.hPow n 3)) (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 2 m) 1) 3)))",
+      "CubeRoot6Map.oddStep_ge_two": "∀ {n : Nat}, instLENat.le 1 n → instLENat.le 2 (CubeRoot6Map.oddStep n)",
+      "CubeRoot6Map.oddStep_pos": "∀ {n : Nat}, instLENat.le 1 n → instLENat.le 1 (CubeRoot6Map.oddStep n)",
+      "CubeRoot6Map.T_odd_eq_iff_cube": "∀ {n m : Nat},   Odd n →     instLENat.le 1 n →       instLENat.le 1 m →         Iff (Eq (CubeRoot6Map.T n) m)           (And             (instLTNat.lt (instHPow.hPow (instHSub.hSub (instHMul.hMul 2 m) 1) 3)               (instHMul.hMul 48 (instHPow.hPow n 3)))             (instLTNat.lt (instHMul.hMul 48 (instHPow.hPow n 3))               (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 2 m) 1) 3)))",
+      "CubeRoot6Map.T_odd_eq_iff_real": "∀ {n m : Nat},   Odd n →     instLENat.le 1 n →       Iff (Eq (CubeRoot6Map.T n) m)         (Real.instLT.lt (abs (instHSub.hSub m.cast (instHMul.hMul n.cast CubeRoot6Map.beta))) (1 / 2))",
+      "CubeRoot6Map.T_odd_eq_round": "∀ {n : Nat}, Odd n → instLENat.le 1 n → Eq (CubeRoot6Map.T n).cast (round (instHMul.hMul n.cast CubeRoot6Map.beta))",
+      "CubeRoot6Map.T_pos": "∀ {n : Nat}, instLENat.le 1 n → instLENat.le 1 (CubeRoot6Map.T n)",
+      "CubeRoot6Map.T_iterate_pos": "∀ {n : Nat}, instLENat.le 1 n → ∀ (k : Nat), instLENat.le 1 (Nat.iterate CubeRoot6Map.T k n)",
+      "CubeRoot6Map.T_odd_eq_beta_mul_add_err": "∀ (n : Nat), Eq (CubeRoot6Map.T n).cast (instHAdd.hAdd (instHMul.hMul CubeRoot6Map.beta n.cast) (CubeRoot6Map.err n))",
+      "CubeRoot6Map.abs_err_lt_half": "∀ {n : Nat}, Odd n → instLENat.le 1 n → Real.instLT.lt (abs (CubeRoot6Map.err n)) (1 / 2)",
+      "CubeRoot6Map.err_gt_neg_half": "∀ {n : Nat}, Odd n → instLENat.le 1 n → Real.instLT.lt (Real.instNeg.neg (1 / 2)) (CubeRoot6Map.err n)",
+      "CubeRoot6Map.err_lt_half": "∀ {n : Nat}, Odd n → instLENat.le 1 n → Real.instLT.lt (CubeRoot6Map.err n) (1 / 2)",
+      "CubeRoot6Map.err_ne_zero": "∀ {n : Nat}, instLENat.le 1 n → Ne (CubeRoot6Map.err n) 0",
+      "CubeRoot6Map.T_odd_lt_beta_mul_add_half": "∀ {n : Nat},   Odd n →     instLENat.le 1 n →       Real.instLT.lt (CubeRoot6Map.T n).cast (instHAdd.hAdd (instHMul.hMul CubeRoot6Map.beta n.cast) (1 / 2))",
+      "CubeRoot6Map.T_odd_gt_beta_mul_sub_half": "∀ {n : Nat},   Odd n →     instLENat.le 1 n →       Real.instLT.lt (instHSub.hSub (instHMul.hMul CubeRoot6Map.beta n.cast) (1 / 2)) (CubeRoot6Map.T n).cast",
+      "CubeRoot6Map.T_odd_gt_self": "∀ {n : Nat}, Odd n → instLENat.le 1 n → instLTNat.lt n (CubeRoot6Map.T n)",
+      "CubeRoot6Map.reachesOne_one": "CubeRoot6Map.ReachesOne 1",
+      "CubeRoot6Map.reachesOne_two": "CubeRoot6Map.ReachesOne 2",
+      "CubeRoot6Map.reachesOne_of_step": "∀ {n : Nat}, CubeRoot6Map.ReachesOne (CubeRoot6Map.T n) → CubeRoot6Map.ReachesOne n",
+      "CubeRoot6Map.reachesOne_of_iterate": "∀ {n k : Nat}, CubeRoot6Map.ReachesOne (Nat.iterate CubeRoot6Map.T k n) → CubeRoot6Map.ReachesOne n",
+      "CubeRoot6Map.T_iterate_one_even": "∀ (k : Nat), Eq (Nat.iterate CubeRoot6Map.T (instHMul.hMul 2 k) 1) 1",
+      "CubeRoot6Map.T_iterate_one_odd": "∀ (k : Nat), Eq (Nat.iterate CubeRoot6Map.T (instHAdd.hAdd (instHMul.hMul 2 k) 1) 1) 2",
+      "CubeRoot6Map.reaches_one_of_stopping_sweep": "∀ (S : Nat),   (∀ (n : Nat),       instLENat.le 2 n →         instLENat.le n S → Exists fun k => And (instLENat.le 1 k) (instLTNat.lt (Nat.iterate CubeRoot6Map.T k n) n)) →     ∀ (n : Nat), instLENat.le 1 n → instLENat.le n S → CubeRoot6Map.ReachesOne n",
+      "CubeRoot6Map.reaches_one_of_odd_stopping_sweep": "∀ (S : Nat),   (∀ (n : Nat),       Odd n →         instLENat.le 3 n →           instLENat.le n S → Exists fun k => And (instLENat.le 1 k) (instLTNat.lt (Nat.iterate CubeRoot6Map.T k n) n)) →     ∀ (n : Nat), instLENat.le 1 n → instLENat.le n S → CubeRoot6Map.ReachesOne n",
+      "CubeRoot6Map.beta_error_sum_lt": "Real.instLT.lt (instHDiv.hDiv (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow CubeRoot6Map.beta 2) CubeRoot6Map.beta) 1) 2)   (223 / 72)",
+      "CubeRoot6Map.three_odd_steps_error_eq": "∀ (n : Nat),   Eq (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 n).cast.cast (instHMul.hMul 6 n.cast.cast))     (instHAdd.hAdd       (instHAdd.hAdd (instHMul.hMul (instHPow.hPow CubeRoot6Map.beta 2) (CubeRoot6Map.err n))         (instHMul.hMul CubeRoot6Map.beta (CubeRoot6Map.err (CubeRoot6Map.T n))))       (CubeRoot6Map.err (Nat.iterate CubeRoot6Map.T 2 n)))",
+      "CubeRoot6Map.abs_three_odd_offset_lt_beta_bound": "∀ {n : Nat},   instLENat.le 1 n →     Odd n →       Odd (CubeRoot6Map.T n) →         Odd (Nat.iterate CubeRoot6Map.T 2 n) →           Real.instLT.lt (abs (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 n).cast.cast (instHMul.hMul 6 n.cast.cast)))             (instHDiv.hDiv (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow CubeRoot6Map.beta 2) CubeRoot6Map.beta) 1) 2)",
+      "CubeRoot6Map.three_odd_steps_offset_abs_le_three": "∀ {n : Nat},   instLENat.le 1 n →     Odd n →       Odd (CubeRoot6Map.T n) →         Odd (Nat.iterate CubeRoot6Map.T 2 n) →           Int.instLEInt.le (abs (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 n).cast (instHMul.hMul 6 n.cast))) 3",
+      "CubeRoot6Map.three_odd_steps_offset_mem": "∀ {n : Nat},   instLENat.le 1 n →     Odd n →       Odd (CubeRoot6Map.T n) →         Odd (Nat.iterate CubeRoot6Map.T 2 n) →           Exists fun d =>             And               (SetLike.instMembership.mem                 (Finset.instInsert.insert (-3)                   (Finset.instInsert.insert (-2)                     (Finset.instInsert.insert (-1)                       (Finset.instInsert.insert 0                         (Finset.instInsert.insert 1 (Finset.instInsert.insert 2 (Finset.instSingleton.singleton 3)))))))                 d)               (And (Eq (Nat.iterate CubeRoot6Map.T 3 n).cast (instHAdd.hAdd (instHMul.hMul 6 n.cast) d))                 (Eq d.cast                   (instHAdd.hAdd                     (instHAdd.hAdd (instHMul.hMul (instHPow.hPow CubeRoot6Map.beta 2) (CubeRoot6Map.err n))                       (instHMul.hMul CubeRoot6Map.beta (CubeRoot6Map.err (CubeRoot6Map.T n))))                     (CubeRoot6Map.err (Nat.iterate CubeRoot6Map.T 2 n)))))",
+      "CubeRoot6Map.three_odd_steps_d_zero": "∀ {n : Nat},   Odd n →     Eq (Nat.iterate CubeRoot6Map.T 3 n) (instHMul.hMul 6 n) →       And (Even (Nat.iterate CubeRoot6Map.T 3 n))         (And (Eq (Nat.iterate CubeRoot6Map.T 4 n) (instHMul.hMul 3 n)) (Odd (Nat.iterate CubeRoot6Map.T 4 n)))",
+      "CubeRoot6Map.three_odd_steps_odd_iff_offset_odd": "∀ (n : Nat),   Iff (Odd (Nat.iterate CubeRoot6Map.T 3 n))     (Odd (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 n).cast (instHMul.hMul 6 n.cast)))",
+      "CubeRoot6Map.three_odd_steps_offset_eq_round": "∀ {n : Nat},   instLENat.le 1 n →     Odd (Nat.iterate CubeRoot6Map.T 2 n) →       Eq (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 n).cast (instHMul.hMul 6 n.cast))         (round           (instHAdd.hAdd (instHMul.hMul (instHPow.hPow CubeRoot6Map.beta 2) (CubeRoot6Map.err n))             (instHMul.hMul CubeRoot6Map.beta (CubeRoot6Map.err (CubeRoot6Map.T n)))))",
+      "CubeRoot6Map.IsTriplingBlock.step4": "∀ {m : Nat}, CubeRoot6Map.IsTriplingBlock m → Eq (Nat.iterate CubeRoot6Map.T 4 m) (instHMul.hMul 3 m)",
+      "CubeRoot6Map.executesTriplingPasses_orbit": "∀ {n j : Nat},   CubeRoot6Map.ExecutesTriplingPasses n j →     ∀ (r : Nat),       instLENat.le r j → Eq (Nat.iterate CubeRoot6Map.T (instHMul.hMul 4 r) n) (instHMul.hMul (instHPow.hPow 3 r) n)",
+      "CubeRoot6Map.executesTriplingPasses_of_orbit": "∀ {n j : Nat},   (∀ (r : Nat), instLTNat.lt r j → CubeRoot6Map.IsTriplingBlock (Nat.iterate CubeRoot6Map.T (instHMul.hMul 4 r) n)) →     CubeRoot6Map.ExecutesTriplingPasses n j",
+      "CubeRoot6Map.tripling_passes_scaling": "∀ {n j : Nat},   instLENat.le 1 n →     CubeRoot6Map.ExecutesTriplingPasses n j →       ∀ (r : Nat),         instLTNat.lt r j →           And             (Eq (CubeRoot6Map.T (instHMul.hMul (instHPow.hPow 3 r) n))               (instHMul.hMul (instHPow.hPow 3 r) (CubeRoot6Map.T n)))             (And               (Eq (Nat.iterate CubeRoot6Map.T 2 (instHMul.hMul (instHPow.hPow 3 r) n))                 (instHMul.hMul (instHPow.hPow 3 r) (Nat.iterate CubeRoot6Map.T 2 n)))               (And                 (Eq (CubeRoot6Map.err (instHMul.hMul (instHPow.hPow 3 r) n))                   (instHMul.hMul (instHPow.hPow 3 r) (CubeRoot6Map.err n)))                 (And                   (Eq (CubeRoot6Map.err (instHMul.hMul (instHPow.hPow 3 r) (CubeRoot6Map.T n)))                     (instHMul.hMul (instHPow.hPow 3 r) (CubeRoot6Map.err (CubeRoot6Map.T n))))                   (Eq (CubeRoot6Map.err (instHMul.hMul (instHPow.hPow 3 r) (Nat.iterate CubeRoot6Map.T 2 n)))                     (instHMul.hMul (instHPow.hPow 3 r) (CubeRoot6Map.err (Nat.iterate CubeRoot6Map.T 2 n)))))))",
+      "CubeRoot6Map.tripling_passes_error_bound": "∀ {n j : Nat},   instLENat.le 1 n →     instLENat.le 1 j →       CubeRoot6Map.ExecutesTriplingPasses n j →         Real.instLT.lt (abs (CubeRoot6Map.err n))           (instHDiv.hDiv 1 (instHMul.hMul 2 (instHPow.hPow 3 (instHSub.hSub j 1))))",
+      "CubeRoot6Map.tripling_passes_length_bound": "∀ {n j : Nat},   instLENat.le 1 n →     instLENat.le 1 j →       CubeRoot6Map.ExecutesTriplingPasses n j →         Real.instLT.lt (instHPow.hPow 3 (instHSub.hSub j 1))           (instHDiv.hDiv 1 (instHMul.hMul 2 (abs (CubeRoot6Map.err n))))",
+      "CubeRoot6Map.no_infinite_3n_channel": "∀ {n : Nat}, instLENat.le 1 n → Not (∀ (j : Nat), CubeRoot6Map.ExecutesTriplingPasses n j)",
+      "CubeRoot6Map.easy_descent_two_steps": "∀ {n : Nat}, Odd n → instLENat.le 3 n → Even (CubeRoot6Map.T n) → instLTNat.lt (Nat.iterate CubeRoot6Map.T 2 n) n",
+      "CubeRoot6Map.easy_descent_four_steps": "∀ {n : Nat},   Odd n →     instLENat.le 3 n →       Odd (CubeRoot6Map.T n) →         Nat.instDvd.dvd 4 (Nat.iterate CubeRoot6Map.T 2 n) → instLTNat.lt (Nat.iterate CubeRoot6Map.T 4 n) n",
+      "CubeRoot6Map.NontrivialCycle.odd_union_even": "∀ (C : CubeRoot6Map.NontrivialCycle), Eq (Finset.instUnion.union C.oddIndices C.evenIndices) (Finset.range C.L)",
+      "CubeRoot6Map.NontrivialCycle.odd_disjoint_even": "∀ (C : CubeRoot6Map.NontrivialCycle), Disjoint C.oddIndices C.evenIndices",
+      "CubeRoot6Map.NontrivialCycle.a_add_b": "∀ (C : CubeRoot6Map.NontrivialCycle), Eq (instHAdd.hAdd C.a C.b) C.L",
+      "CubeRoot6Map.NontrivialCycle.iterate_mod": "∀ (C : CubeRoot6Map.NontrivialCycle) (k : Nat),   Eq (Nat.iterate CubeRoot6Map.T k C.m) (Nat.iterate CubeRoot6Map.T (instHMod.hMod k C.L) C.m)",
+      "CubeRoot6Map.NontrivialCycle.min_le_iterate": "∀ (C : CubeRoot6Map.NontrivialCycle) (k : Nat), instLENat.le C.m (Nat.iterate CubeRoot6Map.T k C.m)",
+      "CubeRoot6Map.NontrivialCycle.m_odd": "∀ (C : CubeRoot6Map.NontrivialCycle), Odd C.m",
+      "CubeRoot6Map.NontrivialCycle.three_le_m": "∀ (C : CubeRoot6Map.NontrivialCycle), instLENat.le 3 C.m",
+      "CubeRoot6Map.NontrivialCycle.a_pos": "∀ (C : CubeRoot6Map.NontrivialCycle), instLENat.le 1 C.a",
+      "CubeRoot6Map.NontrivialCycle.b_pos": "∀ (C : CubeRoot6Map.NontrivialCycle), instLENat.le 1 C.b",
+      "CubeRoot6Map.NontrivialCycle.not_reachesOne": "∀ (C : CubeRoot6Map.NontrivialCycle), Not (CubeRoot6Map.ReachesOne C.m)",
+      "CubeRoot6Map.NontrivialCycle.sweep_lt_m": "∀ (C : CubeRoot6Map.NontrivialCycle) (S : Nat),   (∀ (n : Nat), instLENat.le 1 n → instLENat.le n S → CubeRoot6Map.ReachesOne n) → instLTNat.lt S C.m",
+      "CubeRoot6Map.six_pow_ne_two_pow": "∀ {a b : Nat}, instLENat.le 1 a → Ne (instHPow.hPow 6 a) (instHPow.hPow 2 (instHMul.hMul 3 b))",
+      "CubeRoot6Map.mul_log_beta_ne_mul_log_two": "∀ {a b : Nat},   instLENat.le 1 a → Ne (instHMul.hMul a.cast (Real.log CubeRoot6Map.beta)) (instHMul.hMul b.cast (Real.log 2))",
+      "CubeRoot6Map.abs_log_one_add_lt": "∀ {t δ : Real},   Real.instLT.lt δ 1 →     Real.instLT.lt (abs t) δ →       Real.instLT.lt (abs (Real.log (instHAdd.hAdd 1 t))) (Real.instNeg.neg (Real.log (instHSub.hSub 1 δ)))",
+      "CubeRoot6Map.cycle_log_sum_identity": "∀ (C : CubeRoot6Map.NontrivialCycle),   Eq (instHSub.hSub (instHMul.hMul C.b.cast (Real.log 2)) (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta)))     (C.oddIndices.sum fun i =>       Real.log         (instHAdd.hAdd 1           (instHDiv.hDiv (CubeRoot6Map.err (Nat.iterate CubeRoot6Map.T i C.m))             (instHMul.hMul CubeRoot6Map.beta (Nat.iterate CubeRoot6Map.T i C.m).cast))))",
+      "CubeRoot6Map.cycle_abs_log_diff_lt": "∀ (C : CubeRoot6Map.NontrivialCycle),   Real.instLT.lt     (abs (instHSub.hSub (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta)) (instHMul.hMul C.b.cast (Real.log 2))))     (instHMul.hMul (Real.instNeg.neg C.a.cast)       (Real.log (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta) C.m.cast)))))",
+      "CubeRoot6Map.cycle_min_lt_bound": "∀ (C : CubeRoot6Map.NontrivialCycle),   Real.instLT.lt C.m.cast     (instHDiv.hDiv 1       (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)         (instHSub.hSub 1           (Real.exp             (instHDiv.hDiv               (Real.instNeg.neg                 (abs                   (instHSub.hSub (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta))                     (instHMul.hMul C.b.cast (Real.log 2)))))               C.a.cast)))))",
+      "CubeRoot6Map.cycle_diff_lt_of_sweep": "∀ (C : CubeRoot6Map.NontrivialCycle) (S : Nat),   instLENat.le 1 S →     (∀ (n : Nat), instLENat.le 1 n → instLENat.le n S → CubeRoot6Map.ReachesOne n) →       And (instLTNat.lt S C.m)         (Real.instLT.lt           (abs             (instHSub.hSub (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta)) (instHMul.hMul C.b.cast (Real.log 2))))           (instHMul.hMul (Real.instNeg.neg C.a.cast)             (Real.log (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta) S.cast))))))",
+      "CubeRoot6Map.inv_one_sub_exp_neg_le": "∀ {u : Real},   Real.instLT.lt 0 u →     Real.instLE.le (instHDiv.hDiv 1 (instHSub.hSub 1 (Real.exp (Real.instNeg.neg u))))       (instHAdd.hAdd (instHDiv.hDiv 1 u) 1)",
+      "CubeRoot6Map.exp_neg_le_quadratic": "∀ {u : Real},   Real.instLE.le 0 u →     Real.instLE.le (Real.exp (Real.instNeg.neg u))       (instHAdd.hAdd (instHSub.hSub 1 u) (instHDiv.hDiv (instHPow.hPow u 2) 2))",
+      "CubeRoot6Map.cycle_non_nearest_bound": "∀ (C : CubeRoot6Map.NontrivialCycle),   Real.instLE.le (instHDiv.hDiv (Real.log 2) 2)       (abs         (instHSub.hSub (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta)) (instHMul.hMul C.b.cast (Real.log 2)))) →     Real.instLT.lt C.m.cast       (instHAdd.hAdd (instHDiv.hDiv C.a.cast (instHMul.hMul CubeRoot6Map.beta (Real.log 2)))         (instHDiv.hDiv 1 (instHMul.hMul 2 CubeRoot6Map.beta)))",
+      "CubeRoot6Map.log_one_add_div_one_sub_bounds": "∀ (N : Nat) {x : Real},   Real.instLE.le 0 x →     Real.instLT.lt x 1 →       And         (Real.instLE.le (CubeRoot6Map.atanhPartial N x)           (Real.log (instHDiv.hDiv (instHAdd.hAdd 1 x) (instHSub.hSub 1 x))))         (Real.instLE.le (Real.log (instHDiv.hDiv (instHAdd.hAdd 1 x) (instHSub.hSub 1 x)))           (instHAdd.hAdd (CubeRoot6Map.atanhPartial N x)             (instHDiv.hDiv (instHMul.hMul 2 (instHPow.hPow x (instHAdd.hAdd (instHMul.hMul 2 N) 1)))               (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 N.cast) 1) (instHSub.hSub 1 (instHPow.hPow x 2))))))",
+      "CubeRoot6Map.log_two_bounds": "And (Real.instLE.le (instHDiv.hDiv 693147180559945309417 (instHPow.hPow 10 21)) (Real.log 2))   (Real.instLE.le (Real.log 2) (instHDiv.hDiv 693147180559945309418 (instHPow.hPow 10 21)))",
+      "CubeRoot6Map.log_three_bounds": "And (Real.instLE.le (instHDiv.hDiv 1098612288668109691395 (instHPow.hPow 10 21)) (Real.log 3))   (Real.instLE.le (Real.log 3) (instHDiv.hDiv 1098612288668109691396 (instHPow.hPow 10 21)))",
+      "CubeRoot6Map.log_beta_eq": "Eq (Real.log CubeRoot6Map.beta) (instHDiv.hDiv (instHAdd.hAdd (Real.log 2) (Real.log 3)) 3)",
+      "CubeRoot6Map.log_beta_bounds": "And   (Real.instLE.le (instHDiv.hDiv 1791759469228055000812 (instHMul.hMul 3 (instHPow.hPow 10 21)))     (Real.log CubeRoot6Map.beta))   (Real.instLE.le (Real.log CubeRoot6Map.beta)     (instHDiv.hDiv 1791759469228055000814 (instHMul.hMul 3 (instHPow.hPow 10 21))))",
+      "CubeRoot6Map.beta_tight_bounds": "And (Real.instLT.lt (instHDiv.hDiv 1817120592832 (instHPow.hPow 10 12)) CubeRoot6Map.beta)   (Real.instLT.lt CubeRoot6Map.beta (instHDiv.hDiv 1817120592833 (instHPow.hPow 10 12)))",
+      "CubeRoot6Map.unimodular_linear_form_lower_bound": "∀ (q₀ p₀ q₁ p₁ c : Nat),   instLENat.le 1 q₀ →     instLENat.le 1 q₁ →       Or (Eq (instHSub.hSub (instHMul.hMul q₀.cast p₁.cast) (instHMul.hMul p₀.cast q₁.cast)) 1)           (Eq (instHSub.hSub (instHMul.hMul q₀.cast p₁.cast) (instHMul.hMul p₀.cast q₁.cast)) (-1)) →         Real.instLT.lt             (instHMul.hMul               (instHSub.hSub (instHMul.hMul q₀.cast (Real.log CubeRoot6Map.beta)) (instHMul.hMul p₀.cast (Real.log 2)))               (instHSub.hSub (instHMul.hMul q₁.cast (Real.log CubeRoot6Map.beta)) (instHMul.hMul p₁.cast (Real.log 2))))             0 →           Real.instLT.lt               (instHMul.hMul c.cast                 (abs                   (instHSub.hSub (instHMul.hMul q₁.cast (Real.log CubeRoot6Map.beta))                     (instHMul.hMul p₁.cast (Real.log 2)))))               (abs                 (instHSub.hSub (instHMul.hMul q₀.cast (Real.log CubeRoot6Map.beta))                   (instHMul.hMul p₀.cast (Real.log 2)))) →             ∀ (a b : Nat),               instLENat.le 1 a →                 instLTNat.lt (instHAdd.hAdd a b)                     (instHAdd.hAdd (instHAdd.hAdd q₀ p₀) (instHMul.hMul (instHAdd.hAdd c 1) (instHAdd.hAdd q₁ p₁))) →                   Real.instLE.le                     (Real.instMin.min                       (instHDiv.hDiv                         (abs                           (instHSub.hSub (instHMul.hMul q₀.cast (Real.log CubeRoot6Map.beta))                             (instHMul.hMul p₀.cast (Real.log 2))))                         q₀.cast)                       (Real.instMin.min                         (instHDiv.hDiv                           (abs                             (instHSub.hSub (instHMul.hMul q₁.cast (Real.log CubeRoot6Map.beta))                               (instHMul.hMul p₁.cast (Real.log 2))))                           q₁.cast)                         (instHDiv.hDiv                           (instHSub.hSub                             (abs                               (instHSub.hSub (instHMul.hMul q₀.cast (Real.log CubeRoot6Map.beta))                                 (instHMul.hMul p₀.cast (Real.log 2))))                             (instHMul.hMul c.cast                               (abs                                 (instHSub.hSub (instHMul.hMul q₁.cast (Real.log CubeRoot6Map.beta))                                   (instHMul.hMul p₁.cast (Real.log 2))))))                           (instHAdd.hAdd q₀.cast (instHMul.hMul c.cast q₁.cast)))))                     (instHDiv.hDiv                       (abs                         (instHSub.hSub (instHMul.hMul a.cast (Real.log CubeRoot6Map.beta))                           (instHMul.hMul b.cast (Real.log 2))))                       a.cast)",
+      "CubeRoot6Map.cycle_min_lt_of_ratio_ge": "∀ (C : CubeRoot6Map.NontrivialCycle) {u₀ : Real},   Real.instLT.lt 0 u₀ →     Real.instLT.lt u₀ 2 →       Real.instLE.le u₀           (instHDiv.hDiv             (abs               (instHSub.hSub (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta))                 (instHMul.hMul C.b.cast (Real.log 2))))             C.a.cast) →         Real.instLT.lt C.m.cast           (instHDiv.hDiv 1             (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)               (instHMul.hMul u₀ (instHSub.hSub 1 (instHDiv.hDiv u₀ 2)))))",
+      "CubeRoot6Map.cycle_min_lt_of_length_le_20": "∀ (C : CubeRoot6Map.NontrivialCycle), instLENat.le C.L 20 → Real.instLT.lt C.m.cast (8814 / 100)",
+      "CubeRoot6Map.cycle_min_le_88_of_length_le_20": "∀ (C : CubeRoot6Map.NontrivialCycle), instLENat.le C.L 20 → instLENat.le C.m 88",
+      "CubeRoot6Map.cycle_min_lt_of_length_le_400": "∀ (C : CubeRoot6Map.NontrivialCycle), instLENat.le C.L 400 → Real.instLT.lt C.m.cast (2095214 / 100)",
+      "CubeRoot6Map.cycle_min_lt_of_length_le_3000": "∀ (C : CubeRoot6Map.NontrivialCycle), instLENat.le C.L 3000 → Real.instLT.lt C.m.cast (1257488479 / 100)",
+      "CubeRoot6Map.cycle_min_lt_of_length_lt_88369": "∀ (C : CubeRoot6Map.NontrivialCycle), instLTNat.lt C.L 88369 → Real.instLT.lt C.m.cast 708000000",
+      "CubeRoot6Map.cycle_length_ge_88369_of_min_gt": "∀ (C : CubeRoot6Map.NontrivialCycle), instLTNat.lt 2000000001 C.m → instLENat.le 88369 C.L",
+      "CubeRoot6Map.cycle_min_lt_of_length_lt_266345": "∀ (C : CubeRoot6Map.NontrivialCycle), instLTNat.lt C.L 266345 → Real.instLT.lt C.m.cast 3620904122",
+      "CubeRoot6Map.cycle_length_ge_266345_of_min_gt": "∀ (C : CubeRoot6Map.NontrivialCycle), instLTNat.lt 3621000001 C.m → instLENat.le 266345 C.L",
+      "CubeRoot6Map.cycle_length_ge_266345_of_sweep": "(∀ (n : Nat),     Odd n →       instLENat.le 3 n →         instLENat.le n 3621000001 →           Exists fun k => And (instLENat.le 1 k) (instLTNat.lt (Nat.iterate CubeRoot6Map.T k n) n)) →   And (∀ (n : Nat), instLENat.le 1 n → instLENat.le n 3621000001 → CubeRoot6Map.ReachesOne n)     (∀ (C : CubeRoot6Map.NontrivialCycle), instLENat.le 266345 C.L)",
+      "CubeRoot6Map.mutation_control_88369_bracket": "And   (Real.instLT.lt 2000000001     (instHDiv.hDiv 1       (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)         (instHSub.hSub 1           (Real.exp             (instHDiv.hDiv               (Real.instNeg.neg                 (abs                   (instHSub.hSub (instHMul.hMul 47468 (Real.log CubeRoot6Map.beta))                     (instHMul.hMul 40901 (Real.log 2)))))               47468))))))   (Real.instLT.lt     (instHDiv.hDiv 1       (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)         (instHSub.hSub 1           (Real.exp             (instHDiv.hDiv               (Real.instNeg.neg                 (abs                   (instHSub.hSub (instHMul.hMul 47468 (Real.log CubeRoot6Map.beta))                     (instHMul.hMul 40901 (Real.log 2)))))               47468)))))     3621000001)",
+      "CubeRoot6Map.cubeRoot6Conjecture_iff_no_nontrivial_cycle_and_bounded": "Iff CubeRoot6Map.CubeRoot6Conjecture   (And (IsEmpty CubeRoot6Map.NontrivialCycle)     (∀ (n : Nat), instLENat.le 1 n → Exists fun B => ∀ (k : Nat), instLENat.le (Nat.iterate CubeRoot6Map.T k n) B))",
+      "CubeRoot6Map.weyl_mFourier": "∀ (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → Real),   (∀ (a b c : Int),       Eq (instHAdd.hAdd (instHAdd.hAdd a.cast (instHMul.hMul b.cast (α 0))) (instHMul.hMul c.cast (α 1))) 0 →         And (Eq a 0) (And (Eq b 0) (Eq c 0))) →     ∀ (h : Fin 2 → Int),       Filter.Tendsto         (fun N =>           instHMul.hMul (Complex.instInv.inv N.cast)             ((Finset.range N).sum fun k =>               ContinuousMap.instFunLike.coe (UnitAddTorus.mFourier h) (CubeRoot6Map.kroneckerPt x₀ α k)))         Filter.atTop         (nhds           (MeasureTheory.integral CubeRoot6Map.torusMeasure fun x =>             ContinuousMap.instFunLike.coe (UnitAddTorus.mFourier h) x))",
+      "CubeRoot6Map.weyl_continuous_complex": "∀ (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → Real),   (∀ (a b c : Int),       Eq (instHAdd.hAdd (instHAdd.hAdd a.cast (instHMul.hMul b.cast (α 0))) (instHMul.hMul c.cast (α 1))) 0 →         And (Eq a 0) (And (Eq b 0) (Eq c 0))) →     ∀ (f : ContinuousMap (UnitAddTorus (Fin 2)) Complex),       Filter.Tendsto         (fun N =>           instHMul.hMul (Complex.instInv.inv N.cast)             ((Finset.range N).sum fun k => ContinuousMap.instFunLike.coe f (CubeRoot6Map.kroneckerPt x₀ α k)))         Filter.atTop         (nhds (MeasureTheory.integral CubeRoot6Map.torusMeasure fun x => ContinuousMap.instFunLike.coe f x))",
+      "CubeRoot6Map.weyl_continuous_real": "∀ (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → Real),   (∀ (a b c : Int),       Eq (instHAdd.hAdd (instHAdd.hAdd a.cast (instHMul.hMul b.cast (α 0))) (instHMul.hMul c.cast (α 1))) 0 →         And (Eq a 0) (And (Eq b 0) (Eq c 0))) →     ∀ (f : ContinuousMap (UnitAddTorus (Fin 2)) Real),       Filter.Tendsto         (fun N =>           instHMul.hMul (Real.instInv.inv N.cast)             ((Finset.range N).sum fun k => ContinuousMap.instFunLike.coe f (CubeRoot6Map.kroneckerPt x₀ α k)))         Filter.atTop         (nhds (MeasureTheory.integral CubeRoot6Map.torusMeasure fun x => ContinuousMap.instFunLike.coe f x))",
+      "CubeRoot6Map.weyl_open_nullFrontier_indicator": "∀ (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → Real),   (∀ (a b c : Int),       Eq (instHAdd.hAdd (instHAdd.hAdd a.cast (instHMul.hMul b.cast (α 0))) (instHMul.hMul c.cast (α 1))) 0 →         And (Eq a 0) (And (Eq b 0) (Eq c 0))) →     ∀ (V : Set (UnitAddTorus (Fin 2))),       IsOpen V →         Eq (MeasureTheory.Measure.instFunLike.coe CubeRoot6Map.torusMeasure (frontier V)) 0 →           Filter.Tendsto             (fun N =>               instHMul.hMul (Real.instInv.inv N.cast)                 ((Finset.range N).sum fun k => V.indicator (fun x => 1) (CubeRoot6Map.kroneckerPt x₀ α k)))             Filter.atTop (nhds (MeasureTheory.Measure.instFunLike.coe CubeRoot6Map.torusMeasure V).toReal)",
+      "CubeRoot6Map.weyl_open_nullFrontier": "∀ (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → Real),   (∀ (a b c : Int),       Eq (instHAdd.hAdd (instHAdd.hAdd a.cast (instHMul.hMul b.cast (α 0))) (instHMul.hMul c.cast (α 1))) 0 →         And (Eq a 0) (And (Eq b 0) (Eq c 0))) →     ∀ (V : Set (UnitAddTorus (Fin 2))) [inst : DecidablePred fun x => Set.instMembership.mem V x],       IsOpen V →         Eq (MeasureTheory.Measure.instFunLike.coe CubeRoot6Map.torusMeasure (frontier V)) 0 →           Filter.Tendsto             (fun N =>               instHDiv.hDiv                 (Finset.filter (fun k => Set.instMembership.mem V (CubeRoot6Map.kroneckerPt x₀ α k))                       (Finset.range N)).card.cast                 N.cast)             Filter.atTop (nhds (MeasureTheory.Measure.instFunLike.coe CubeRoot6Map.torusMeasure V).toReal)",
+      "CubeRoot6Map.OddDigit.toInt_odd": "∀ (d : CubeRoot6Map.OddDigit), Odd d.toInt",
+      "CubeRoot6Map.OddDigit.toInt_injective": "Function.Injective CubeRoot6Map.OddDigit.toInt",
+      "CubeRoot6Map.OddDigit.exists_of_odd_abs_le_three": "∀ {d : Int}, Odd d → Int.instLEInt.le (abs d) 3 → Exists fun x => Eq x.toInt d",
+      "CubeRoot6Map.cellErr_three_step_identity": "∀ {t : Nat} (w : Fin t → CubeRoot6Map.OddDigit) (e₀ e₁ : Real) (m : Nat),   Eq     (instHAdd.hAdd       (instHAdd.hAdd (instHMul.hMul (instHPow.hPow CubeRoot6Map.beta 2) (CubeRoot6Map.cellErr w e₀ e₁ m))         (instHMul.hMul CubeRoot6Map.beta (CubeRoot6Map.cellErr w e₀ e₁ (instHAdd.hAdd m 1))))       (CubeRoot6Map.cellErr w e₀ e₁ (instHAdd.hAdd m 2)))     (CubeRoot6Map.wordDigit w m)",
+      "CubeRoot6Map.cellErr_affine": "∀ {t : Nat} (w : Fin t → CubeRoot6Map.OddDigit) (e₀ e₁ : Real) (m : Nat),   Eq (CubeRoot6Map.cellErr w e₀ e₁ m) (instHAdd.hAdd (CubeRoot6Map.cellLin m e₀ e₁) (CubeRoot6Map.cellErr w 0 0 m))",
+      "CubeRoot6Map.cellSet_subset_openErrSquare": "∀ {t : Nat} (w : Fin t → CubeRoot6Map.OddDigit), Set.instLE.le (CubeRoot6Map.cellSet w) CubeRoot6Map.openErrSquare",
+      "CubeRoot6Map.oddRunRegion_subset_openErrSquare": "∀ (t : Nat), Set.instLE.le (CubeRoot6Map.oddRunRegion t) CubeRoot6Map.openErrSquare",
+      "CubeRoot6Map.cellSet_eq_three_strips": "∀ {t : Nat} (w : Fin t → CubeRoot6Map.OddDigit),   Exists fun a₀ =>     Exists fun b₀ =>       Exists fun a₁ =>         Exists fun b₁ =>           Exists fun a₂ =>             Exists fun b₂ =>               Eq (CubeRoot6Map.cellSet w)                 (Set.ofPred fun p =>                   And (Real.instLT.lt a₀ p.fst)                     (And (Real.instLT.lt p.fst b₀)                       (And (Real.instLT.lt a₁ p.snd)                         (And (Real.instLT.lt p.snd b₁)                           (And                             (Real.instLT.lt a₂                               (instHAdd.hAdd (instHMul.hMul (instHPow.hPow CubeRoot6Map.beta 2) p.fst)                                 (instHMul.hMul CubeRoot6Map.beta p.snd)))                             (Real.instLT.lt                               (instHAdd.hAdd (instHMul.hMul (instHPow.hPow CubeRoot6Map.beta 2) p.fst)                                 (instHMul.hMul CubeRoot6Map.beta p.snd))                               b₂))))))",
+      "CubeRoot6Map.cellSet_isOpen": "∀ {t : Nat} (w : Fin t → CubeRoot6Map.OddDigit), IsOpen (CubeRoot6Map.cellSet w)",
+      "CubeRoot6Map.cellSet_convex": "∀ {t : Nat} (w : Fin t → CubeRoot6Map.OddDigit), Convex Real (CubeRoot6Map.cellSet w)",
+      "CubeRoot6Map.oddRunRegion_isOpen": "∀ (t : Nat), IsOpen (CubeRoot6Map.oddRunRegion t)",
+      "CubeRoot6Map.cellSet_pairwiseDisjoint": "∀ (t : Nat), Pairwise (Function.onFun Disjoint CubeRoot6Map.cellSet)",
+      "CubeRoot6Map.oddRunRegion_zero": "Eq (CubeRoot6Map.oddRunRegion 0) CubeRoot6Map.openErrSquare",
+      "CubeRoot6Map.oddRunArea_zero": "Eq (CubeRoot6Map.oddRunArea 0) 1",
+      "CubeRoot6Map.oddRunArea_eq_sum_cells": "∀ (t : Nat),   Eq (CubeRoot6Map.oddRunArea t)     (Finset.univ.sum fun w =>       (MeasureTheory.Measure.instFunLike.coe MeasureTheory.Measure.prod.measureSpace.volume           (CubeRoot6Map.cellSet w)).toReal)",
+      "CubeRoot6Map.volume_frontier_cellSet": "∀ {t : Nat} (w : Fin t → CubeRoot6Map.OddDigit),   Eq     (MeasureTheory.Measure.instFunLike.coe MeasureTheory.Measure.prod.measureSpace.volume       (frontier (CubeRoot6Map.cellSet w)))     0",
+      "CubeRoot6Map.volume_frontier_oddRunRegion": "∀ (t : Nat),   Eq     (MeasureTheory.Measure.instFunLike.coe MeasureTheory.Measure.prod.measureSpace.volume       (frontier (CubeRoot6Map.oddRunRegion t)))     0",
+      "CubeRoot6Map.torusEmbed_apply_zero": "∀ (p : Prod Real Real), Eq (CubeRoot6Map.torusEmbed p 0) (QuotientAddGroup.mk (instHDiv.hDiv (instHSub.hSub 1 p.fst) 2))",
+      "CubeRoot6Map.torusEmbed_apply_one": "∀ (p : Prod Real Real),   Eq (CubeRoot6Map.torusEmbed p 1)     (QuotientAddGroup.mk       (instHDiv.hDiv (instHSub.hSub (instHSub.hSub 1 (instHMul.hMul CubeRoot6Map.beta p.fst)) p.snd) 2))",
+      "CubeRoot6Map.torusEmbed_continuous": "Continuous CubeRoot6Map.torusEmbed",
+      "CubeRoot6Map.torusEmbed_isOpenMap": "IsOpenMap CubeRoot6Map.torusEmbed",
+      "CubeRoot6Map.torusEmbed_injOn_closedErrSquare": "Set.InjOn CubeRoot6Map.torusEmbed CubeRoot6Map.closedErrSquare",
+      "CubeRoot6Map.torusMeasure_torusEmbed_image": "∀ {A : Set (Prod Real Real)},   Set.instLE.le A CubeRoot6Map.closedErrSquare →     MeasurableSet A →       MeasurableSet (Set.image CubeRoot6Map.torusEmbed A) →         Eq (MeasureTheory.Measure.instFunLike.coe CubeRoot6Map.torusMeasure (Set.image CubeRoot6Map.torusEmbed A))           (instHMul.hMul (ENNReal.ofReal (1 / 4))             (MeasureTheory.Measure.instFunLike.coe MeasureTheory.Measure.prod.measureSpace.volume A))",
+      "CubeRoot6Map.torusMeasure_frontier_torusEmbed_oddRunRegion": "∀ (t : Nat),   Eq     (MeasureTheory.Measure.instFunLike.coe CubeRoot6Map.torusMeasure       (frontier (Set.image CubeRoot6Map.torusEmbed (CubeRoot6Map.oddRunRegion t))))     0",
+      "CubeRoot6Map.kroneckerPt_odd_zero": "∀ (k : Nat),   Eq (CubeRoot6Map.kroneckerPt CubeRoot6Map.oddStartX0 CubeRoot6Map.betaVec k 0)     (QuotientAddGroup.mk (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 k) 1).cast CubeRoot6Map.beta) 2))",
+      "CubeRoot6Map.kroneckerPt_odd_one": "∀ (k : Nat),   Eq (CubeRoot6Map.kroneckerPt CubeRoot6Map.oddStartX0 CubeRoot6Map.betaVec k 1)     (QuotientAddGroup.mk       (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 k) 1).cast (instHPow.hPow CubeRoot6Map.beta 2)) 2))",
+      "CubeRoot6Map.hasOddRun_iff_err_mem_oddRunRegion": "∀ {n t : Nat},   instLENat.le 1 n →     CubeRoot6Map.HasOddRun n 3 →       Iff (CubeRoot6Map.HasOddRun n (instHAdd.hAdd t 3))         (Set.instMembership.mem (CubeRoot6Map.oddRunRegion t)           { fst := CubeRoot6Map.err n, snd := CubeRoot6Map.err (CubeRoot6Map.T n) })",
+      "CubeRoot6Map.hasOddRun_iff_mem_torusEmbed": "∀ (k t : Nat),   Iff (CubeRoot6Map.HasOddRun (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd t 3))     (Set.instMembership.mem (Set.image CubeRoot6Map.torusEmbed (CubeRoot6Map.oddRunRegion t))       (CubeRoot6Map.kroneckerPt CubeRoot6Map.oddStartX0 CubeRoot6Map.betaVec k))",
+      "CubeRoot6Map.odd_run_density_law": "∀ (r : Nat),   instLENat.le 3 r →     Filter.Tendsto       (fun N =>         instHDiv.hDiv           (Finset.filter (fun k => CubeRoot6Map.HasOddRun (instHAdd.hAdd (instHMul.hMul 2 k) 1) r)                 (Finset.range N)).card.cast           N.cast)       Filter.atTop (nhds (instHDiv.hDiv (CubeRoot6Map.oddRunArea (instHSub.hSub r 3)) 4))",
+      "CubeRoot6Map.odd_run_density_three": "Filter.Tendsto   (fun N =>     instHDiv.hDiv       (Finset.filter (fun k => CubeRoot6Map.HasOddRun (instHAdd.hAdd (instHMul.hMul 2 k) 1) 3)             (Finset.range N)).card.cast       N.cast)   Filter.atTop (nhds (1 / 4))",
+      "CubeRoot6Map.T_odd_eq_of_cube": "∀ {n m : Nat},   Eq (instHMod.hMod n 2) 1 →     instLENat.le 1 n →       instLENat.le 1 m →         instLTNat.lt (instHPow.hPow (instHSub.hSub (instHMul.hMul 2 m) 1) 3) (instHMul.hMul 48 (instHPow.hPow n 3)) →           instLTNat.lt (instHMul.hMul 48 (instHPow.hPow n 3)) (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 2 m) 1) 3) →             Eq (CubeRoot6Map.T n) m",
+      "CubeRoot6Map.T_floor_odd_eq_of_cube": "∀ {n q : Nat},   Eq (instHMod.hMod n 2) 1 →     instLENat.le (instHPow.hPow q 3) (instHMul.hMul 6 (instHPow.hPow n 3)) →       instLTNat.lt (instHMul.hMul 6 (instHPow.hPow n 3)) (instHPow.hPow (instHAdd.hAdd q 1) 3) →         Eq (CubeRoot6Map.T_floor n) q",
+      "CubeRoot6Map.T_ceil_odd_eq_of_cube": "∀ {n q : Nat},   Eq (instHMod.hMod n 2) 1 →     instLENat.le (instHPow.hPow q 3) (instHMul.hMul 6 (instHPow.hPow n 3)) →       instLTNat.lt (instHMul.hMul 6 (instHPow.hPow n 3)) (instHPow.hPow (instHAdd.hAdd q 1) 3) →         Eq (CubeRoot6Map.T_ceil n) (instHAdd.hAdd q 1)",
+      "CubeRoot6Map.T_floor_two_mul": "∀ (k : Nat), Eq (CubeRoot6Map.T_floor (instHMul.hMul 2 k)) k",
+      "CubeRoot6Map.T_ceil_two_mul": "∀ (k : Nat), Eq (CubeRoot6Map.T_ceil (instHMul.hMul 2 k)) k",
+      "CubeRoot6Map.T_3": "Eq (CubeRoot6Map.T 3) 5",
+      "CubeRoot6Map.T_5": "Eq (CubeRoot6Map.T 5) 9",
+      "CubeRoot6Map.T_7": "Eq (CubeRoot6Map.T 7) 13",
+      "CubeRoot6Map.T_9": "Eq (CubeRoot6Map.T 9) 16",
+      "CubeRoot6Map.T_11": "Eq (CubeRoot6Map.T 11) 20",
+      "CubeRoot6Map.T_13": "Eq (CubeRoot6Map.T 13) 24",
+      "CubeRoot6Map.T_15": "Eq (CubeRoot6Map.T 15) 27",
+      "CubeRoot6Map.T_17": "Eq (CubeRoot6Map.T 17) 31",
+      "CubeRoot6Map.T_19": "Eq (CubeRoot6Map.T 19) 35",
+      "CubeRoot6Map.T_table_1_to_20": "Eq   (List.cons (CubeRoot6Map.T 1)     (List.cons (CubeRoot6Map.T 2)       (List.cons (CubeRoot6Map.T 3)         (List.cons (CubeRoot6Map.T 4)           (List.cons (CubeRoot6Map.T 5)             (List.cons (CubeRoot6Map.T 6)               (List.cons (CubeRoot6Map.T 7)                 (List.cons (CubeRoot6Map.T 8)                   (List.cons (CubeRoot6Map.T 9)                     (List.cons (CubeRoot6Map.T 10)                       (List.cons (CubeRoot6Map.T 11)                         (List.cons (CubeRoot6Map.T 12)                           (List.cons (CubeRoot6Map.T 13)                             (List.cons (CubeRoot6Map.T 14)                               (List.cons (CubeRoot6Map.T 15)                                 (List.cons (CubeRoot6Map.T 16)                                   (List.cons (CubeRoot6Map.T 17)                                     (List.cons (CubeRoot6Map.T 18)                                       (List.cons (CubeRoot6Map.T 19)                                         (List.cons (CubeRoot6Map.T 20) List.nil))))))))))))))))))))   (List.cons 2     (List.cons 1       (List.cons 5         (List.cons 2           (List.cons 9             (List.cons 3               (List.cons 13                 (List.cons 4                   (List.cons 16                     (List.cons 5                       (List.cons 20                         (List.cons 6                           (List.cons 24                             (List.cons 7                               (List.cons 27                                 (List.cons 8                                   (List.cons 31 (List.cons 9 (List.cons 35 (List.cons 10 List.nil))))))))))))))))))))",
+      "CubeRoot6Map.orbit_start_3": "And   (Eq     (List.cons (Nat.iterate CubeRoot6Map.T 0 3)       (List.cons (Nat.iterate CubeRoot6Map.T 1 3)         (List.cons (Nat.iterate CubeRoot6Map.T 2 3)           (List.cons (Nat.iterate CubeRoot6Map.T 3 3)             (List.cons (Nat.iterate CubeRoot6Map.T 4 3)               (List.cons (Nat.iterate CubeRoot6Map.T 5 3)                 (List.cons (Nat.iterate CubeRoot6Map.T 6 3) (List.cons (Nat.iterate CubeRoot6Map.T 7 3) List.nil))))))))     (List.cons 3       (List.cons 5 (List.cons 9 (List.cons 16 (List.cons 8 (List.cons 4 (List.cons 2 (List.cons 1 List.nil)))))))))   (And (CubeRoot6Map.ReachesOne 3)     (And       (And (instLTNat.lt (Nat.iterate CubeRoot6Map.T 6 3) 3)         (∀ (k : Nat), instLENat.le 1 k → instLTNat.lt k 6 → instLENat.le 3 (Nat.iterate CubeRoot6Map.T k 3)))       (∀ (k : Nat), instLENat.le k 7 → instLENat.le (Nat.iterate CubeRoot6Map.T k 3) 16)))",
+      "CubeRoot6Map.T_27": "Eq (CubeRoot6Map.T 27) 49",
+      "CubeRoot6Map.T_49": "Eq (CubeRoot6Map.T 49) 89",
+      "CubeRoot6Map.T_89": "Eq (CubeRoot6Map.T 89) 162",
+      "CubeRoot6Map.T_81": "Eq (CubeRoot6Map.T 81) 147",
+      "CubeRoot6Map.T_147": "Eq (CubeRoot6Map.T 147) 267",
+      "CubeRoot6Map.T_267": "Eq (CubeRoot6Map.T 267) 485",
+      "CubeRoot6Map.T_485": "Eq (CubeRoot6Map.T 485) 881",
+      "CubeRoot6Map.T_881": "Eq (CubeRoot6Map.T 881) 1601",
+      "CubeRoot6Map.T_1601": "Eq (CubeRoot6Map.T 1601) 2909",
+      "CubeRoot6Map.orbit_start_15_prefix": "And   (Eq     (List.cons (Nat.iterate CubeRoot6Map.T 0 15)       (List.cons (Nat.iterate CubeRoot6Map.T 1 15)         (List.cons (Nat.iterate CubeRoot6Map.T 2 15)           (List.cons (Nat.iterate CubeRoot6Map.T 3 15)             (List.cons (Nat.iterate CubeRoot6Map.T 4 15)               (List.cons (Nat.iterate CubeRoot6Map.T 5 15)                 (List.cons (Nat.iterate CubeRoot6Map.T 6 15)                   (List.cons (Nat.iterate CubeRoot6Map.T 7 15)                     (List.cons (Nat.iterate CubeRoot6Map.T 8 15)                       (List.cons (Nat.iterate CubeRoot6Map.T 9 15)                         (List.cons (Nat.iterate CubeRoot6Map.T 10 15)                           (List.cons (Nat.iterate CubeRoot6Map.T 11 15) List.nil))))))))))))     (List.cons 15       (List.cons 27         (List.cons 49           (List.cons 89             (List.cons 162               (List.cons 81                 (List.cons 147                   (List.cons 267 (List.cons 485 (List.cons 881 (List.cons 1601 (List.cons 2909 List.nil)))))))))))))   (Eq (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 15).cast (instHMul.hMul 6 15)) (-1))",
+      "CubeRoot6Map.orbit_start_27_tripling": "And   (Eq     (List.cons (Nat.iterate CubeRoot6Map.T 0 27)       (List.cons (Nat.iterate CubeRoot6Map.T 1 27)         (List.cons (Nat.iterate CubeRoot6Map.T 2 27)           (List.cons (Nat.iterate CubeRoot6Map.T 3 27) (List.cons (Nat.iterate CubeRoot6Map.T 4 27) List.nil)))))     (List.cons 27 (List.cons 49 (List.cons 89 (List.cons 162 (List.cons 81 List.nil))))))   (And (CubeRoot6Map.IsTriplingBlock 27)     (And (Eq (Nat.iterate CubeRoot6Map.T 3 27) (instHMul.hMul 6 27))       (Eq (Nat.iterate CubeRoot6Map.T 4 27) (instHMul.hMul 3 27))))",
+      "CubeRoot6Map.T_51": "Eq (CubeRoot6Map.T 51) 93",
+      "CubeRoot6Map.T_93": "Eq (CubeRoot6Map.T 93) 169",
+      "CubeRoot6Map.T_169": "Eq (CubeRoot6Map.T 169) 307",
+      "CubeRoot6Map.T_307": "Eq (CubeRoot6Map.T 307) 558",
+      "CubeRoot6Map.T_279": "Eq (CubeRoot6Map.T 279) 507",
+      "CubeRoot6Map.T_507": "Eq (CubeRoot6Map.T 507) 921",
+      "CubeRoot6Map.T_921": "Eq (CubeRoot6Map.T 921) 1674",
+      "CubeRoot6Map.orbit_start_51_pos_one": "And   (Eq     (List.cons (Nat.iterate CubeRoot6Map.T 0 51)       (List.cons (Nat.iterate CubeRoot6Map.T 1 51)         (List.cons (Nat.iterate CubeRoot6Map.T 2 51) (List.cons (Nat.iterate CubeRoot6Map.T 3 51) List.nil))))     (List.cons 51 (List.cons 93 (List.cons 169 (List.cons 307 List.nil)))))   (Eq (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 51).cast (instHMul.hMul 6 51)) 1)",
+      "CubeRoot6Map.orbit_start_93_double_tripling": "And   (Eq     (List.cons (Nat.iterate CubeRoot6Map.T 0 93)       (List.cons (Nat.iterate CubeRoot6Map.T 1 93)         (List.cons (Nat.iterate CubeRoot6Map.T 2 93)           (List.cons (Nat.iterate CubeRoot6Map.T 3 93)             (List.cons (Nat.iterate CubeRoot6Map.T 4 93)               (List.cons (Nat.iterate CubeRoot6Map.T 5 93)                 (List.cons (Nat.iterate CubeRoot6Map.T 6 93)                   (List.cons (Nat.iterate CubeRoot6Map.T 7 93)                     (List.cons (Nat.iterate CubeRoot6Map.T 8 93) List.nil)))))))))     (List.cons 93       (List.cons 169         (List.cons 307           (List.cons 558 (List.cons 279 (List.cons 507 (List.cons 921 (List.cons 1674 (List.cons 837 List.nil))))))))))   (And (CubeRoot6Map.ExecutesTriplingPasses 93 2)     (And (Eq (Nat.iterate CubeRoot6Map.T 4 93) (instHMul.hMul 3 93))       (Eq (Nat.iterate CubeRoot6Map.T 8 93) (instHMul.hMul 9 93))))",
+      "CubeRoot6Map.smallest_triplingBlock_27": "And (CubeRoot6Map.IsTriplingBlock 27) (∀ (n : Nat), Odd n → instLTNat.lt n 27 → Not (CubeRoot6Map.IsTriplingBlock n))",
+      "CubeRoot6Map.smallest_double_triplingPass_93": "And (CubeRoot6Map.ExecutesTriplingPasses 93 2)   (∀ (n : Nat), Odd n → instLTNat.lt n 93 → Not (CubeRoot6Map.ExecutesTriplingPasses n 2))",
+      "CubeRoot6Map.mutation_control_1_floor_cycles": "And (Eq (CubeRoot6Map.T_floor 1) 1) (Eq (Nat.iterate CubeRoot6Map.T_floor 24 11) 11)",
+      "CubeRoot6Map.mutation_control_2_ceil_cycles": "And (And (Eq (CubeRoot6Map.T_ceil 3) 6) (Eq (CubeRoot6Map.T_ceil 6) 3))   (And (Eq (CubeRoot6Map.T_ceil 5) 10) (Eq (CubeRoot6Map.T_ceil 10) 5))",
+      "CubeRoot6Map.mutation_control_3_cube_bracket": "And (Eq (CubeRoot6Map.T 3) 5)   (And (Ne (CubeRoot6Map.T 3) 6)     (Not       (And (instLTNat.lt (instHPow.hPow (instHSub.hSub (instHMul.hMul 2 6) 1) 3) (instHMul.hMul 48 (instHPow.hPow 3 3)))         (instLTNat.lt (instHMul.hMul 48 (instHPow.hPow 3 3)) (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 2 6) 1) 3)))))",
+      "CubeRoot6Map.mutation_control_4_offset_pos_three": "And (Odd 4831)   (And (Odd (CubeRoot6Map.T 4831))     (And (Odd (Nat.iterate CubeRoot6Map.T 2 4831))       (And (Eq (Nat.iterate CubeRoot6Map.T 3 4831) 28989)         (Eq (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 4831).cast (instHMul.hMul 6 4831)) 3))))",
+      "CubeRoot6Map.icbrt_eq_natFloor_rpow": "∀ (x : Nat), Eq (CubeRoot6Map.icbrt x) (Nat.floor (instHPow.hPow x.cast (1 / 3)))",
+      "CubeRoot6Map.T_odd_eq_natFloor_formula": "∀ {n : Nat},   Odd n →     Eq (CubeRoot6Map.T n)       (instHDiv.hDiv (instHAdd.hAdd (Nat.floor (instHPow.hPow (instHMul.hMul 48 (instHPow.hPow n 3)).cast (1 / 3))) 1)         2)",
+      "CubeRoot6Map.T_odd_unique_nearest_int": "∀ {n : Nat},   Odd n →     instLENat.le 1 n →       ∀ (k : Int),         Ne k (CubeRoot6Map.T n).cast →           Real.instLT.lt (abs (instHSub.hSub (CubeRoot6Map.T n).cast (instHMul.hMul n.cast CubeRoot6Map.beta)))             (abs (instHSub.hSub k.cast (instHMul.hMul n.cast CubeRoot6Map.beta)))",
+      "CubeRoot6Map.no_infinite_3n_channel_orbit": "∀ {n : Nat},   instLENat.le 1 n → Not (∀ (r : Nat), CubeRoot6Map.IsTriplingBlock (Nat.iterate CubeRoot6Map.T (instHMul.hMul 4 r) n))",
+      "CubeRoot6Map.smallest_neg_one_block_15": "And   (And (Odd 15)     (And (Odd (CubeRoot6Map.T 15))       (And (Odd (Nat.iterate CubeRoot6Map.T 2 15))         (Eq (Nat.iterate CubeRoot6Map.T 3 15).cast (instHSub.hSub (instHMul.hMul 6 15) 1)))))   (∀ (n : Nat),     Odd n →       instLTNat.lt n 15 →         Not           (And (Odd (CubeRoot6Map.T n))             (And (Odd (Nat.iterate CubeRoot6Map.T 2 n))               (Eq (Nat.iterate CubeRoot6Map.T 3 n).cast (instHSub.hSub (instHMul.hMul 6 n.cast) 1)))))",
+      "CubeRoot6Map.smallest_pos_one_block_51": "And   (And (Odd 51)     (And (Odd (CubeRoot6Map.T 51))       (And (Odd (Nat.iterate CubeRoot6Map.T 2 51))         (Eq (Nat.iterate CubeRoot6Map.T 3 51).cast (instHAdd.hAdd (instHMul.hMul 6 51) 1)))))   (∀ (n : Nat),     Odd n →       instLTNat.lt n 51 →         Not           (And (Odd (CubeRoot6Map.T n))             (And (Odd (Nat.iterate CubeRoot6Map.T 2 n))               (Eq (Nat.iterate CubeRoot6Map.T 3 n).cast (instHAdd.hAdd (instHMul.hMul 6 n.cast) 1)))))",
+      "CubeRoot6Map.cycle_floor_266345_critical_pair": "And (Eq (instHAdd.hAdd 143069 123276) 266345)   (And     (Real.instLT.lt 10869697130       (instHDiv.hDiv 1         (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)           (instHSub.hSub 1             (Real.exp               (instHDiv.hDiv                 (Real.instNeg.neg                   (abs                     (instHSub.hSub (instHMul.hMul 143069 (Real.log CubeRoot6Map.beta))                       (instHMul.hMul 123276 (Real.log 2)))))                 143069))))))     (Real.instLT.lt       (instHDiv.hDiv 1         (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)           (instHSub.hSub 1             (Real.exp               (instHDiv.hDiv                 (Real.instNeg.neg                   (abs                     (instHSub.hSub (instHMul.hMul 143069 (Real.log CubeRoot6Map.beta))                       (instHMul.hMul 123276 (Real.log 2)))))                 143069)))))       10869697132))",
+      "CubeRoot6Map.floor_cycle_11_least_period_24": "And (Eq (Nat.iterate CubeRoot6Map.T_floor 24 11) 11)   (∀ (k : Nat), instLENat.le 1 k → instLTNat.lt k 24 → Ne (Nat.iterate CubeRoot6Map.T_floor k 11) 11)",
+      "CubeRoot6Map.cycle_bound_free_pair_floor_266345": "And   (∀ (a b : Nat),     instLENat.le 1 a →       instLTNat.lt (instHAdd.hAdd a b) 266345 →         Real.instLT.lt           (instHDiv.hDiv 1             (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)               (instHSub.hSub 1                 (Real.exp                   (instHDiv.hDiv                     (Real.instNeg.neg                       (abs                         (instHSub.hSub (instHMul.hMul a.cast (Real.log CubeRoot6Map.beta))                           (instHMul.hMul b.cast (Real.log 2)))))                     a.cast)))))           3620904122)   (∀ (a b : Nat),     instLENat.le 1 a →       Eq (instHAdd.hAdd a b) 266345 →         Ne { fst := a, snd := b } { fst := 143069, snd := 123276 } →           Real.instLT.lt             (instHDiv.hDiv 1               (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                 (instHSub.hSub 1                   (Real.exp                     (instHDiv.hDiv                       (Real.instNeg.neg                         (abs                           (instHSub.hSub (instHMul.hMul a.cast (Real.log CubeRoot6Map.beta))                             (instHMul.hMul b.cast (Real.log 2)))))                       a.cast)))))             3620904122)",
+      "CubeRoot6Map.oddRunArea_pos": "∀ (t : Nat), Real.instLT.lt 0 (CubeRoot6Map.oddRunArea t)",
+      "CubeRoot6Map.paper_prop1_cube_criterion": "∀ (n : Nat),   Odd n →     instLENat.le 1 n →       And (∀ (k : Int), Ne (instHMul.hMul n.cast CubeRoot6Map.beta) (instHAdd.hAdd k.cast (1 / 2)))         (And           (And (Eq (CubeRoot6Map.T n).cast (round (instHMul.hMul n.cast CubeRoot6Map.beta)))             (∀ (k : Int),               Ne k (CubeRoot6Map.T n).cast →                 Real.instLT.lt (abs (instHSub.hSub (CubeRoot6Map.T n).cast (instHMul.hMul n.cast CubeRoot6Map.beta)))                   (abs (instHSub.hSub k.cast (instHMul.hMul n.cast CubeRoot6Map.beta)))))           (And             (∀ (m : Nat),               instLENat.le 1 m →                 Iff (Eq (CubeRoot6Map.T n) m)                   (And                     (instLTNat.lt (instHPow.hPow (instHSub.hSub (instHMul.hMul 2 m) 1) 3)                       (instHMul.hMul 48 (instHPow.hPow n 3)))                     (instLTNat.lt (instHMul.hMul 48 (instHPow.hPow n 3))                       (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 2 m) 1) 3))))             (And               (Eq (CubeRoot6Map.T n)                 (instHDiv.hDiv                   (instHAdd.hAdd (Nat.floor (instHPow.hPow (instHMul.hMul 48 (instHPow.hPow n 3)).cast (1 / 3))) 1) 2))               (Eq (CubeRoot6Map.T n)                 (instHDiv.hDiv (instHAdd.hAdd (CubeRoot6Map.icbrt (instHMul.hMul 48 (instHPow.hPow n 3))) 1) 2)))))",
+      "CubeRoot6Map.paper_thm2_hidden_3n": "And   (∀ (n : Nat),     instLENat.le 1 n →       Odd n →         Odd (CubeRoot6Map.T n) →           Odd (Nat.iterate CubeRoot6Map.T 2 n) →             And               (Exists fun d =>                 And                   (SetLike.instMembership.mem                     (Finset.instInsert.insert (-3)                       (Finset.instInsert.insert (-2)                         (Finset.instInsert.insert (-1)                           (Finset.instInsert.insert 0                             (Finset.instInsert.insert 1                               (Finset.instInsert.insert 2 (Finset.instSingleton.singleton 3)))))))                     d)                   (And (Eq (Nat.iterate CubeRoot6Map.T 3 n).cast (instHAdd.hAdd (instHMul.hMul 6 n.cast) d))                     (Eq d.cast                       (instHAdd.hAdd                         (instHAdd.hAdd (instHMul.hMul (instHPow.hPow CubeRoot6Map.beta 2) (CubeRoot6Map.err n))                           (instHMul.hMul CubeRoot6Map.beta (CubeRoot6Map.err (CubeRoot6Map.T n))))                         (CubeRoot6Map.err (Nat.iterate CubeRoot6Map.T 2 n))))))               (Eq (Nat.iterate CubeRoot6Map.T 3 n) (instHMul.hMul 6 n) →                 And (Even (Nat.iterate CubeRoot6Map.T 3 n))                   (And (Eq (Nat.iterate CubeRoot6Map.T 4 n) (instHMul.hMul 3 n))                     (Odd (Nat.iterate CubeRoot6Map.T 4 n)))))   (∀ (n : Nat),     instLENat.le 1 n →       Odd n →         And           (∀ (j : Nat),             instLENat.le 1 j →               And                 (Iff                   (∀ (r : Nat),                     instLTNat.lt r j → CubeRoot6Map.IsTriplingBlock (Nat.iterate CubeRoot6Map.T (instHMul.hMul 4 r) n))                   (CubeRoot6Map.ExecutesTriplingPasses n j))                 (CubeRoot6Map.ExecutesTriplingPasses n j →                   And                     (∀ (r : Nat),                       instLENat.le r j →                         Eq (Nat.iterate CubeRoot6Map.T (instHMul.hMul 4 r) n) (instHMul.hMul (instHPow.hPow 3 r) n))                     (Real.instLT.lt (abs (CubeRoot6Map.err n))                       (instHDiv.hDiv 1 (instHMul.hMul 2 (instHPow.hPow 3 (instHSub.hSub j 1)))))))           (And (Ne (CubeRoot6Map.err n) 0)             (And (Not (∀ (j : Nat), CubeRoot6Map.ExecutesTriplingPasses n j))               (Not (∀ (r : Nat), CubeRoot6Map.IsTriplingBlock (Nat.iterate CubeRoot6Map.T (instHMul.hMul 4 r) n))))))",
+      "CubeRoot6Map.paper_prop3_easy_descents": "∀ (n : Nat),   Odd n →     instLENat.le 3 n →       And (Even (CubeRoot6Map.T n) → instLTNat.lt (Nat.iterate CubeRoot6Map.T 2 n) n)         (Odd (CubeRoot6Map.T n) →           Nat.instDvd.dvd 4 (Nat.iterate CubeRoot6Map.T 2 n) → instLTNat.lt (Nat.iterate CubeRoot6Map.T 4 n) n)",
+      "CubeRoot6Map.paper_thm4_cycle_bound": "∀ (C : CubeRoot6Map.NontrivialCycle),   And (Odd C.m)     (And (instLENat.le 3 C.m)       (And (instLENat.le 1 C.a)         (And (instLENat.le 1 C.b)           (And (Eq (instHAdd.hAdd C.a C.b) C.L)             (And (Ne (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta)) (instHMul.hMul C.b.cast (Real.log 2)))               (And                 (Real.instLT.lt C.m.cast                   (instHDiv.hDiv 1                     (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                       (instHSub.hSub 1                         (Real.exp                           (instHDiv.hDiv                             (Real.instNeg.neg                               (abs                                 (instHSub.hSub (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta))                                   (instHMul.hMul C.b.cast (Real.log 2)))))                             C.a.cast))))))                 (And                   (∀ (S : Nat),                     instLENat.le 1 S →                       (∀ (n : Nat), instLENat.le 1 n → instLENat.le n S → CubeRoot6Map.ReachesOne n) →                         And (instLTNat.lt S C.m)                           (Real.instLT.lt                             (abs                               (instHSub.hSub (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta))                                 (instHMul.hMul C.b.cast (Real.log 2))))                             (instHMul.hMul (Real.instNeg.neg C.a.cast)                               (Real.log                                 (instHSub.hSub 1                                   (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta) S.cast)))))))                   (Real.instLE.le (instHDiv.hDiv (Real.log 2) 2)                       (abs                         (instHSub.hSub (instHMul.hMul C.a.cast (Real.log CubeRoot6Map.beta))                           (instHMul.hMul C.b.cast (Real.log 2)))) →                     Real.instLT.lt C.m.cast                       (instHAdd.hAdd (instHDiv.hDiv C.a.cast (instHMul.hMul CubeRoot6Map.beta (Real.log 2)))                         (instHDiv.hDiv 1 (instHMul.hMul 2 CubeRoot6Map.beta)))))))))))",
+      "CubeRoot6Map.paper_thm5_odd_run_density": "And (Eq (CubeRoot6Map.oddRunArea 0) 1)   (And (Eq (CubeRoot6Map.oddRunRegion 0) CubeRoot6Map.openErrSquare)     (And       (∀ (t : Nat),         And (Real.instLT.lt 0 (CubeRoot6Map.oddRunArea t))           (And (Set.instLE.le (CubeRoot6Map.oddRunRegion t) CubeRoot6Map.openErrSquare)             (And               (Eq (CubeRoot6Map.oddRunArea t)                 (Finset.univ.sum fun w =>                   (MeasureTheory.Measure.instFunLike.coe MeasureTheory.Measure.prod.measureSpace.volume                       (CubeRoot6Map.cellSet w)).toReal))               (And (Pairwise (Function.onFun Disjoint CubeRoot6Map.cellSet))                 (∀ (w : Fin t → CubeRoot6Map.OddDigit),                   And (IsOpen (CubeRoot6Map.cellSet w))                     (And (Convex Real (CubeRoot6Map.cellSet w))                       (And (Set.instLE.le (CubeRoot6Map.cellSet w) CubeRoot6Map.openErrSquare)                         (Exists fun a₀ =>                           Exists fun b₀ =>                             Exists fun a₁ =>                               Exists fun b₁ =>                                 Exists fun a₂ =>                                   Exists fun b₂ =>                                     Eq (CubeRoot6Map.cellSet w)                                       (Set.ofPred fun p =>                                         And (Real.instLT.lt a₀ p.fst)                                           (And (Real.instLT.lt p.fst b₀)                                             (And (Real.instLT.lt a₁ p.snd)                                               (And (Real.instLT.lt p.snd b₁)                                                 (And                                                   (Real.instLT.lt a₂                                                     (instHAdd.hAdd                                                       (instHMul.hMul (instHPow.hPow CubeRoot6Map.beta 2) p.fst)                                                       (instHMul.hMul CubeRoot6Map.beta p.snd)))                                                   (Real.instLT.lt                                                     (instHAdd.hAdd                                                       (instHMul.hMul (instHPow.hPow CubeRoot6Map.beta 2) p.fst)                                                       (instHMul.hMul CubeRoot6Map.beta p.snd))                                                     b₂))))))))))))))       (And         (∀ (r : Nat),           instLENat.le 3 r →             Filter.Tendsto               (fun N =>                 instHDiv.hDiv                   (Finset.filter (fun k => CubeRoot6Map.HasOddRun (instHAdd.hAdd (instHMul.hMul 2 k) 1) r)                         (Finset.range N)).card.cast                   N.cast)               Filter.atTop (nhds (instHDiv.hDiv (CubeRoot6Map.oddRunArea (instHSub.hSub r 3)) 4)))         (Filter.Tendsto           (fun N =>             instHDiv.hDiv               (Finset.filter (fun k => CubeRoot6Map.HasOddRun (instHAdd.hAdd (instHMul.hMul 2 k) 1) 3)                     (Finset.range N)).card.cast               N.cast)           Filter.atTop (nhds (1 / 4))))))",
+      "CubeRoot6Map.paper_prop6_kernel_checks": "And   (Eq     (List.cons (CubeRoot6Map.T 1)       (List.cons (CubeRoot6Map.T 2)         (List.cons (CubeRoot6Map.T 3)           (List.cons (CubeRoot6Map.T 4)             (List.cons (CubeRoot6Map.T 5)               (List.cons (CubeRoot6Map.T 6)                 (List.cons (CubeRoot6Map.T 7)                   (List.cons (CubeRoot6Map.T 8)                     (List.cons (CubeRoot6Map.T 9)                       (List.cons (CubeRoot6Map.T 10)                         (List.cons (CubeRoot6Map.T 11)                           (List.cons (CubeRoot6Map.T 12)                             (List.cons (CubeRoot6Map.T 13)                               (List.cons (CubeRoot6Map.T 14)                                 (List.cons (CubeRoot6Map.T 15)                                   (List.cons (CubeRoot6Map.T 16)                                     (List.cons (CubeRoot6Map.T 17)                                       (List.cons (CubeRoot6Map.T 18)                                         (List.cons (CubeRoot6Map.T 19)                                           (List.cons (CubeRoot6Map.T 20) List.nil))))))))))))))))))))     (List.cons 2       (List.cons 1         (List.cons 5           (List.cons 2             (List.cons 9               (List.cons 3                 (List.cons 13                   (List.cons 4                     (List.cons 16                       (List.cons 5                         (List.cons 20                           (List.cons 6                             (List.cons 24                               (List.cons 7                                 (List.cons 27                                   (List.cons 8                                     (List.cons 31 (List.cons 9 (List.cons 35 (List.cons 10 List.nil)))))))))))))))))))))   (And     (And       (Eq         (List.cons (Nat.iterate CubeRoot6Map.T 0 3)           (List.cons (Nat.iterate CubeRoot6Map.T 1 3)             (List.cons (Nat.iterate CubeRoot6Map.T 2 3)               (List.cons (Nat.iterate CubeRoot6Map.T 3 3)                 (List.cons (Nat.iterate CubeRoot6Map.T 4 3)                   (List.cons (Nat.iterate CubeRoot6Map.T 5 3)                     (List.cons (Nat.iterate CubeRoot6Map.T 6 3)                       (List.cons (Nat.iterate CubeRoot6Map.T 7 3) List.nil))))))))         (List.cons 3           (List.cons 5 (List.cons 9 (List.cons 16 (List.cons 8 (List.cons 4 (List.cons 2 (List.cons 1 List.nil)))))))))       (And (CubeRoot6Map.ReachesOne 3)         (And           (And (instLTNat.lt (Nat.iterate CubeRoot6Map.T 6 3) 3)             (∀ (k : Nat), instLENat.le 1 k → instLTNat.lt k 6 → instLENat.le 3 (Nat.iterate CubeRoot6Map.T k 3)))           (∀ (k : Nat), instLENat.le k 7 → instLENat.le (Nat.iterate CubeRoot6Map.T k 3) 16))))     (And       (And         (Eq           (List.cons (Nat.iterate CubeRoot6Map.T 0 15)             (List.cons (Nat.iterate CubeRoot6Map.T 1 15)               (List.cons (Nat.iterate CubeRoot6Map.T 2 15)                 (List.cons (Nat.iterate CubeRoot6Map.T 3 15)                   (List.cons (Nat.iterate CubeRoot6Map.T 4 15)                     (List.cons (Nat.iterate CubeRoot6Map.T 5 15)                       (List.cons (Nat.iterate CubeRoot6Map.T 6 15)                         (List.cons (Nat.iterate CubeRoot6Map.T 7 15)                           (List.cons (Nat.iterate CubeRoot6Map.T 8 15)                             (List.cons (Nat.iterate CubeRoot6Map.T 9 15)                               (List.cons (Nat.iterate CubeRoot6Map.T 10 15)                                 (List.cons (Nat.iterate CubeRoot6Map.T 11 15) List.nil))))))))))))           (List.cons 15             (List.cons 27               (List.cons 49                 (List.cons 89                   (List.cons 162                     (List.cons 81                       (List.cons 147                         (List.cons 267                           (List.cons 485 (List.cons 881 (List.cons 1601 (List.cons 2909 List.nil)))))))))))))         (And (Eq (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 15).cast (instHMul.hMul 6 15)) (-1))           (∀ (n : Nat),             Odd n →               instLTNat.lt n 15 →                 Not                   (And (Odd (CubeRoot6Map.T n))                     (And (Odd (Nat.iterate CubeRoot6Map.T 2 n))                       (Eq (Nat.iterate CubeRoot6Map.T 3 n).cast (instHSub.hSub (instHMul.hMul 6 n.cast) 1)))))))       (And         (And           (Eq             (List.cons (Nat.iterate CubeRoot6Map.T 0 27)               (List.cons (Nat.iterate CubeRoot6Map.T 1 27)                 (List.cons (Nat.iterate CubeRoot6Map.T 2 27)                   (List.cons (Nat.iterate CubeRoot6Map.T 3 27)                     (List.cons (Nat.iterate CubeRoot6Map.T 4 27) List.nil)))))             (List.cons 27 (List.cons 49 (List.cons 89 (List.cons 162 (List.cons 81 List.nil))))))           (And (CubeRoot6Map.IsTriplingBlock 27)             (And (Eq (Nat.iterate CubeRoot6Map.T 3 27) (instHMul.hMul 6 27))               (And (Eq (Nat.iterate CubeRoot6Map.T 4 27) (instHMul.hMul 3 27))                 (∀ (n : Nat), Odd n → instLTNat.lt n 27 → Not (CubeRoot6Map.IsTriplingBlock n))))))         (And           (And             (Eq               (List.cons (Nat.iterate CubeRoot6Map.T 0 51)                 (List.cons (Nat.iterate CubeRoot6Map.T 1 51)                   (List.cons (Nat.iterate CubeRoot6Map.T 2 51) (List.cons (Nat.iterate CubeRoot6Map.T 3 51) List.nil))))               (List.cons 51 (List.cons 93 (List.cons 169 (List.cons 307 List.nil)))))             (And (Eq (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 51).cast (instHMul.hMul 6 51)) 1)               (∀ (n : Nat),                 Odd n →                   instLTNat.lt n 51 →                     Not                       (And (Odd (CubeRoot6Map.T n))                         (And (Odd (Nat.iterate CubeRoot6Map.T 2 n))                           (Eq (Nat.iterate CubeRoot6Map.T 3 n).cast (instHAdd.hAdd (instHMul.hMul 6 n.cast) 1)))))))           (And             (And               (Eq                 (List.cons (Nat.iterate CubeRoot6Map.T 0 93)                   (List.cons (Nat.iterate CubeRoot6Map.T 1 93)                     (List.cons (Nat.iterate CubeRoot6Map.T 2 93)                       (List.cons (Nat.iterate CubeRoot6Map.T 3 93)                         (List.cons (Nat.iterate CubeRoot6Map.T 4 93)                           (List.cons (Nat.iterate CubeRoot6Map.T 5 93)                             (List.cons (Nat.iterate CubeRoot6Map.T 6 93)                               (List.cons (Nat.iterate CubeRoot6Map.T 7 93)                                 (List.cons (Nat.iterate CubeRoot6Map.T 8 93) List.nil)))))))))                 (List.cons 93                   (List.cons 169                     (List.cons 307                       (List.cons 558                         (List.cons 279 (List.cons 507 (List.cons 921 (List.cons 1674 (List.cons 837 List.nil))))))))))               (And (CubeRoot6Map.ExecutesTriplingPasses 93 2)                 (And (Eq (Nat.iterate CubeRoot6Map.T 4 93) (instHMul.hMul 3 93))                   (And (Eq (Nat.iterate CubeRoot6Map.T 8 93) (instHMul.hMul 9 93))                     (∀ (n : Nat), Odd n → instLTNat.lt n 93 → Not (CubeRoot6Map.ExecutesTriplingPasses n 2))))))             (And               (And (Real.instLE.le (instHDiv.hDiv 693147180559945309417 (instHPow.hPow 10 21)) (Real.log 2))                 (Real.instLE.le (Real.log 2) (instHDiv.hDiv 693147180559945309418 (instHPow.hPow 10 21))))               (And                 (And (Real.instLE.le (instHDiv.hDiv 1098612288668109691395 (instHPow.hPow 10 21)) (Real.log 3))                   (Real.instLE.le (Real.log 3) (instHDiv.hDiv 1098612288668109691396 (instHPow.hPow 10 21))))                 (And                   (And                     (Real.instLE.le (instHDiv.hDiv 1791759469228055000812 (instHMul.hMul 3 (instHPow.hPow 10 21)))                       (Real.log CubeRoot6Map.beta))                     (Real.instLE.le (Real.log CubeRoot6Map.beta)                       (instHDiv.hDiv 1791759469228055000814 (instHMul.hMul 3 (instHPow.hPow 10 21)))))                   (And                     (And (Real.instLT.lt (instHDiv.hDiv 1817120592832 (instHPow.hPow 10 12)) CubeRoot6Map.beta)                       (Real.instLT.lt CubeRoot6Map.beta (instHDiv.hDiv 1817120592833 (instHPow.hPow 10 12))))                     (And                       (∀ (C : CubeRoot6Map.NontrivialCycle),                         And (instLENat.le C.L 20 → And (Real.instLT.lt C.m.cast (8814 / 100)) (instLENat.le C.m 88))                           (And (instLENat.le C.L 400 → Real.instLT.lt C.m.cast (2095214 / 100))                             (And (instLENat.le C.L 3000 → Real.instLT.lt C.m.cast (1257488479 / 100))                               (And (instLTNat.lt C.L 88369 → Real.instLT.lt C.m.cast 708000000)                                 (And (instLTNat.lt 2000000001 C.m → instLENat.le 88369 C.L)                                   (And (instLTNat.lt C.L 266345 → Real.instLT.lt C.m.cast 3620904122)                                     (instLTNat.lt 3621000001 C.m → instLENat.le 266345 C.L)))))))                       (And                         (And                           (∀ (a b : Nat),                             instLENat.le 1 a →                               instLTNat.lt (instHAdd.hAdd a b) 266345 →                                 Real.instLT.lt                                   (instHDiv.hDiv 1                                     (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                                       (instHSub.hSub 1                                         (Real.exp                                           (instHDiv.hDiv                                             (Real.instNeg.neg                                               (abs                                                 (instHSub.hSub (instHMul.hMul a.cast (Real.log CubeRoot6Map.beta))                                                   (instHMul.hMul b.cast (Real.log 2)))))                                             a.cast)))))                                   3620904122)                           (And                             (∀ (a b : Nat),                               instLENat.le 1 a →                                 Eq (instHAdd.hAdd a b) 266345 →                                   Ne { fst := a, snd := b } { fst := 143069, snd := 123276 } →                                     Real.instLT.lt                                       (instHDiv.hDiv 1                                         (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                                           (instHSub.hSub 1                                             (Real.exp                                               (instHDiv.hDiv                                                 (Real.instNeg.neg                                                   (abs                                                     (instHSub.hSub (instHMul.hMul a.cast (Real.log CubeRoot6Map.beta))                                                       (instHMul.hMul b.cast (Real.log 2)))))                                                 a.cast)))))                                       3620904122)                             (And (Eq (instHAdd.hAdd 143069 123276) 266345)                               (And                                 (Real.instLT.lt 10869697130                                   (instHDiv.hDiv 1                                     (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                                       (instHSub.hSub 1                                         (Real.exp                                           (instHDiv.hDiv                                             (Real.instNeg.neg                                               (abs                                                 (instHSub.hSub (instHMul.hMul 143069 (Real.log CubeRoot6Map.beta))                                                   (instHMul.hMul 123276 (Real.log 2)))))                                             143069))))))                                 (Real.instLT.lt                                   (instHDiv.hDiv 1                                     (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                                       (instHSub.hSub 1                                         (Real.exp                                           (instHDiv.hDiv                                             (Real.instNeg.neg                                               (abs                                                 (instHSub.hSub (instHMul.hMul 143069 (Real.log CubeRoot6Map.beta))                                                   (instHMul.hMul 123276 (Real.log 2)))))                                             143069)))))                                   10869697132)))))                         (And                           (And                             (And (Eq (CubeRoot6Map.T_floor 1) 1)                               (And (Eq (Nat.iterate CubeRoot6Map.T_floor 24 11) 11)                                 (∀ (k : Nat),                                   instLENat.le 1 k →                                     instLTNat.lt k 24 → Ne (Nat.iterate CubeRoot6Map.T_floor k 11) 11)))                             (And                               (And (And (Eq (CubeRoot6Map.T_ceil 3) 6) (Eq (CubeRoot6Map.T_ceil 6) 3))                                 (And (Eq (CubeRoot6Map.T_ceil 5) 10) (Eq (CubeRoot6Map.T_ceil 10) 5)))                               (And                                 (And (Eq (CubeRoot6Map.T 3) 5)                                   (And (Ne (CubeRoot6Map.T 3) 6)                                     (Not                                       (And                                         (instLTNat.lt (instHPow.hPow (instHSub.hSub (instHMul.hMul 2 6) 1) 3)                                           (instHMul.hMul 48 (instHPow.hPow 3 3)))                                         (instLTNat.lt (instHMul.hMul 48 (instHPow.hPow 3 3))                                           (instHPow.hPow (instHAdd.hAdd (instHMul.hMul 2 6) 1) 3))))))                                 (And                                   (And (Odd 4831)                                     (And (Odd (CubeRoot6Map.T 4831))                                       (And (Odd (Nat.iterate CubeRoot6Map.T 2 4831))                                         (And (Eq (Nat.iterate CubeRoot6Map.T 3 4831) 28989)                                           (Eq                                             (instHSub.hSub (Nat.iterate CubeRoot6Map.T 3 4831).cast                                               (instHMul.hMul 6 4831))                                             3)))))                                   (And                                     (Real.instLT.lt 2000000001                                       (instHDiv.hDiv 1                                         (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                                           (instHSub.hSub 1                                             (Real.exp                                               (instHDiv.hDiv                                                 (Real.instNeg.neg                                                   (abs                                                     (instHSub.hSub (instHMul.hMul 47468 (Real.log CubeRoot6Map.beta))                                                       (instHMul.hMul 40901 (Real.log 2)))))                                                 47468))))))                                     (Real.instLT.lt                                       (instHDiv.hDiv 1                                         (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                                           (instHSub.hSub 1                                             (Real.exp                                               (instHDiv.hDiv                                                 (Real.instNeg.neg                                                   (abs                                                     (instHSub.hSub (instHMul.hMul 47468 (Real.log CubeRoot6Map.beta))                                                       (instHMul.hMul 40901 (Real.log 2)))))                                                 47468)))))                                       3621000001))))))                           (Iff CubeRoot6Map.CubeRoot6Conjecture                             (And (IsEmpty CubeRoot6Map.NontrivialCycle)                               (∀ (n : Nat),                                 instLENat.le 1 n →                                   Exists fun B =>                                     ∀ (k : Nat), instLENat.le (Nat.iterate CubeRoot6Map.T k n) B)))))))))))))))",
+      "CubeRoot6Map.paper_prop7_committed_sweep": "CubeRoot6Map.OddSweepUpTo3621000001 →   And (∀ (n : Nat), instLENat.le 1 n → instLENat.le n 3621000001 → CubeRoot6Map.ReachesOne n)     (And (∀ (C : CubeRoot6Map.NontrivialCycle), instLENat.le 266345 C.L)       (And         (∀ (a b : Nat),           instLENat.le 1 a →             instLTNat.lt (instHAdd.hAdd a b) 266345 →               Real.instLT.lt                 (instHDiv.hDiv 1                   (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                     (instHSub.hSub 1                       (Real.exp                         (instHDiv.hDiv                           (Real.instNeg.neg                             (abs                               (instHSub.hSub (instHMul.hMul a.cast (Real.log CubeRoot6Map.beta))                                 (instHMul.hMul b.cast (Real.log 2)))))                           a.cast)))))                 3620904122)         (And           (∀ (a b : Nat),             instLENat.le 1 a →               Eq (instHAdd.hAdd a b) 266345 →                 Ne { fst := a, snd := b } { fst := 143069, snd := 123276 } →                   Real.instLT.lt                     (instHDiv.hDiv 1                       (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                         (instHSub.hSub 1                           (Real.exp                             (instHDiv.hDiv                               (Real.instNeg.neg                                 (abs                                   (instHSub.hSub (instHMul.hMul a.cast (Real.log CubeRoot6Map.beta))                                     (instHMul.hMul b.cast (Real.log 2)))))                               a.cast)))))                     3620904122)           (And (Eq (instHAdd.hAdd 143069 123276) 266345)             (Real.instLT.lt 3621000001               (instHDiv.hDiv 1                 (instHMul.hMul (instHMul.hMul 2 CubeRoot6Map.beta)                   (instHSub.hSub 1                     (Real.exp                       (instHDiv.hDiv                         (Real.instNeg.neg                           (abs                             (instHSub.hSub (instHMul.hMul 143069 (Real.log CubeRoot6Map.beta))                               (instHMul.hMul 123276 (Real.log 2)))))                         143069))))))))))"
+    },
+    "trusted_definition_surface": [
+      "CubeRoot6Map.CubeRoot6Conjecture (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.ExecutesTriplingPasses (CubeRoot6Map.Hidden3n)",
+      "CubeRoot6Map.HasOddRun (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.IsTriplingBlock (CubeRoot6Map.Hidden3n)",
+      "CubeRoot6Map.NontrivialCycle (CubeRoot6Map.CycleBound)",
+      "CubeRoot6Map.NontrivialCycle.L (CubeRoot6Map.CycleBound)",
+      "CubeRoot6Map.NontrivialCycle.a (CubeRoot6Map.CycleBound)",
+      "CubeRoot6Map.NontrivialCycle.b (CubeRoot6Map.CycleBound)",
+      "CubeRoot6Map.NontrivialCycle.evenIndices (CubeRoot6Map.CycleBound)",
+      "CubeRoot6Map.NontrivialCycle.m (CubeRoot6Map.CycleBound)",
+      "CubeRoot6Map.NontrivialCycle.oddIndices (CubeRoot6Map.CycleBound)",
+      "CubeRoot6Map.OddDigit (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.casesOn (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.ctorIdx (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.instFintype (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.instFintype._proof_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.neg1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.neg3 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.pos1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.pos3 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.rec (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.toInt (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddDigit.toInt.match_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.OddSweepUpTo3621000001 (CubeRoot6Map.PaperDraft2)",
+      "CubeRoot6Map.ReachesOne (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.T (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.T_ceil (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.T_floor (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.atanhPartial (CubeRoot6Map.CycleBound)",
+      "CubeRoot6Map.atanhPartial._proof_1 (CubeRoot6Map.CycleBound)",
+      "CubeRoot6Map.beta (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.beta._proof_1 (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.beta._proof_2 (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.betaVec (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.cellErr (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.cellErr._f (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.cellErr._proof_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.cellErr.match_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.cellLin (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.cellLin.match_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.cellSet (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.cellSet._proof_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.closedErrSquare (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.decidableHasOddRun (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.decidableHasOddRun._proof_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.err (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.icbrt (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.icbrtSearch (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.icbrtSearch._unary (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.icbrtSearch._unary._proof_1 (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.icbrtSearch._unary._proof_2 (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.instDecidableEqOddDigit (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.instDecidableEqOddDigit._proof_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.instDecidableEqOddDigit._proof_2 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.kroneckerPt (CubeRoot6Map.WeylTorus)",
+      "CubeRoot6Map.kroneckerPt._proof_1 (CubeRoot6Map.WeylTorus)",
+      "CubeRoot6Map.oddRunArea (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.oddRunRegion (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.oddStartX0 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.oddStartX0._proof_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.oddStep (CubeRoot6Map.Defs)",
+      "CubeRoot6Map.openErrSquare (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.toTorus (CubeRoot6Map.WeylTorus)",
+      "CubeRoot6Map.torusEmbed (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.torusMeasure (CubeRoot6Map.WeylTorus)",
+      "CubeRoot6Map.torusMeasure._proof_1 (CubeRoot6Map.WeylTorus)",
+      "CubeRoot6Map.torusShear (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.torusShear._proof_1 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.torusShear._proof_2 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.torusShear._proof_3 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.torusShear._proof_4 (CubeRoot6Map.OddRunDensity)",
+      "CubeRoot6Map.wordDigit (CubeRoot6Map.OddRunDensity)"
+    ],
+    "custom_definition_count": 72,
+    "spec_comparator_checked": 61,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "CubeRoot6Map.paper_prop1_cube_criterion": "∀ (n : ℕ), Odd n → 1 ≤ n → (∀ (k : ℤ), ↑n * CubeRoot6Map.beta ≠ ↑k + 1 / 2) ∧ (↑(CubeRoot6Map.T n) = round (↑n * CubeRoot6Map.beta) ∧ ∀ (k : ℤ), k ≠ ↑(CubeRoot6Map.T n) → |↑(CubeRoot6Map.T n) - ↑n * CubeRoot6Map.beta| < |↑k - ↑n * CubeRoot6Map.beta|) ∧ (∀ (m : ℕ), 1 ≤ m → (CubeRoot6Map.T n = m ↔ (2 * m - 1) ^ 3 < 48 * n ^ 3 ∧ 48 * n ^ 3 < (2 * m + 1) ^ 3)) ∧ CubeRoot6Map.T n = (⌊↑(48 * n ^ 3) ^ (1 / 3)⌋₊ + 1) / 2 ∧ CubeRoot6Map.T n = (CubeRoot6Map.icbrt (48 * n ^ 3) + 1) / 2",
+      "CubeRoot6Map.paper_thm2_hidden_3n": "(∀ (n : ℕ), 1 ≤ n → Odd n → Odd (CubeRoot6Map.T n) → Odd (CubeRoot6Map.T^[2] n) → (∃ d ∈ {-3, -2, -1, 0, 1, 2, 3}, ↑(CubeRoot6Map.T^[3] n) = 6 * ↑n + d ∧ ↑d = CubeRoot6Map.beta ^ 2 * CubeRoot6Map.err n + CubeRoot6Map.beta * CubeRoot6Map.err (CubeRoot6Map.T n) + CubeRoot6Map.err (CubeRoot6Map.T^[2] n)) ∧ (CubeRoot6Map.T^[3] n = 6 * n → Even (CubeRoot6Map.T^[3] n) ∧ CubeRoot6Map.T^[4] n = 3 * n ∧ Odd (CubeRoot6Map.T^[4] n))) ∧ ∀ (n : ℕ), 1 ≤ n → Odd n → (∀ (j : ℕ), 1 ≤ j → ((∀ r < j, CubeRoot6Map.IsTriplingBlock (CubeRoot6Map.T^[4 * r] n)) ↔ CubeRoot6Map.ExecutesTriplingPasses n j) ∧ (CubeRoot6Map.ExecutesTriplingPasses n j → (∀ r ≤ j, CubeRoot6Map.T^[4 * r] n = 3 ^ r * n) ∧ |CubeRoot6Map.err n| < 1 / (2 * 3 ^ (j - 1)))) ∧ CubeRoot6Map.err n ≠ 0 ∧ (¬∀ (j : ℕ), CubeRoot6Map.ExecutesTriplingPasses n j) ∧ ¬∀ (r : ℕ), CubeRoot6Map.IsTriplingBlock (CubeRoot6Map.T^[4 * r] n)",
+      "CubeRoot6Map.paper_prop3_easy_descents": "∀ (n : ℕ), Odd n → 3 ≤ n → (Even (CubeRoot6Map.T n) → CubeRoot6Map.T^[2] n < n) ∧ (Odd (CubeRoot6Map.T n) → 4 ∣ CubeRoot6Map.T^[2] n → CubeRoot6Map.T^[4] n < n)",
+      "CubeRoot6Map.paper_thm4_cycle_bound": "∀ (C : CubeRoot6Map.NontrivialCycle), Odd C.m ∧ 3 ≤ C.m ∧ 1 ≤ C.a ∧ 1 ≤ C.b ∧ C.a + C.b = C.L ∧ ↑C.a * Real.log CubeRoot6Map.beta ≠ ↑C.b * Real.log 2 ∧ ↑C.m < 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|↑C.a * Real.log CubeRoot6Map.beta - ↑C.b * Real.log 2| / ↑C.a))) ∧ (∀ (S : ℕ), 1 ≤ S → (∀ (n : ℕ), 1 ≤ n → n ≤ S → CubeRoot6Map.ReachesOne n) → S < C.m ∧ |↑C.a * Real.log CubeRoot6Map.beta - ↑C.b * Real.log 2| < -↑C.a * Real.log (1 - 1 / (2 * CubeRoot6Map.beta * ↑S))) ∧ (Real.log 2 / 2 ≤ |↑C.a * Real.log CubeRoot6Map.beta - ↑C.b * Real.log 2| → ↑C.m < ↑C.a / (CubeRoot6Map.beta * Real.log 2) + 1 / (2 * CubeRoot6Map.beta))",
+      "CubeRoot6Map.paper_thm5_odd_run_density": "CubeRoot6Map.oddRunArea 0 = 1 ∧ CubeRoot6Map.oddRunRegion 0 = CubeRoot6Map.openErrSquare ∧ (∀ (t : ℕ), 0 < CubeRoot6Map.oddRunArea t ∧ CubeRoot6Map.oddRunRegion t ⊆ CubeRoot6Map.openErrSquare ∧ CubeRoot6Map.oddRunArea t = ∑ w : Fin t → CubeRoot6Map.OddDigit, (MeasureTheory.volume (CubeRoot6Map.cellSet w)).toReal ∧ Pairwise (Function.onFun Disjoint CubeRoot6Map.cellSet) ∧ ∀ (w : Fin t → CubeRoot6Map.OddDigit), IsOpen (CubeRoot6Map.cellSet w) ∧ Convex ℝ (CubeRoot6Map.cellSet w) ∧ CubeRoot6Map.cellSet w ⊆ CubeRoot6Map.openErrSquare ∧ ∃ (a₀ : ℝ) (b₀ : ℝ) (a₁ : ℝ) (b₁ : ℝ) (a₂ : ℝ) (b₂ : ℝ), CubeRoot6Map.cellSet w = {p : ℝ × ℝ | a₀ < p.1 ∧ p.1 < b₀ ∧ a₁ < p.2 ∧ p.2 < b₁ ∧ a₂ < CubeRoot6Map.beta ^ 2 * p.1 + CubeRoot6Map.beta * p.2 ∧ CubeRoot6Map.beta ^ 2 * p.1 + CubeRoot6Map.beta * p.2 < b₂}) ∧ (∀ (r : ℕ), 3 ≤ r → Filter.Tendsto (fun (N : ℕ) => ↑{k ∈ Finset.range N | CubeRoot6Map.HasOddRun (2 * k + 1) r}.card / ↑N) Filter.atTop (nhds (CubeRoot6Map.oddRunArea (r - 3) / 4))) ∧ Filter.Tendsto (fun (N : ℕ) => ↑{k ∈ Finset.range N | CubeRoot6Map.HasOddRun (2 * k + 1) 3}.card / ↑N) Filter.atTop (nhds (1 / 4))",
+      "CubeRoot6Map.paper_prop6_kernel_checks": "[CubeRoot6Map.T 1, CubeRoot6Map.T 2, CubeRoot6Map.T 3, CubeRoot6Map.T 4, CubeRoot6Map.T 5, CubeRoot6Map.T 6, CubeRoot6Map.T 7, CubeRoot6Map.T 8, CubeRoot6Map.T 9, CubeRoot6Map.T 10, CubeRoot6Map.T 11, CubeRoot6Map.T 12, CubeRoot6Map.T 13, CubeRoot6Map.T 14, CubeRoot6Map.T 15, CubeRoot6Map.T 16, CubeRoot6Map.T 17, CubeRoot6Map.T 18, CubeRoot6Map.T 19, CubeRoot6Map.T 20] = [2, 1, 5, 2, 9, 3, 13, 4, 16, 5, 20, 6, 24, 7, 27, 8, 31, 9, 35, 10] ∧ ([CubeRoot6Map.T^[0] 3, CubeRoot6Map.T^[1] 3, CubeRoot6Map.T^[2] 3, CubeRoot6Map.T^[3] 3, CubeRoot6Map.T^[4] 3, CubeRoot6Map.T^[5] 3, CubeRoot6Map.T^[6] 3, CubeRoot6Map.T^[7] 3] = [3, 5, 9, 16, 8, 4, 2, 1] ∧ CubeRoot6Map.ReachesOne 3 ∧ (CubeRoot6Map.T^[6] 3 < 3 ∧ ∀ (k : ℕ), 1 ≤ k → k < 6 → 3 ≤ CubeRoot6Map.T^[k] 3) ∧ ∀ k ≤ 7, CubeRoot6Map.T^[k] 3 ≤ 16) ∧ ([CubeRoot6Map.T^[0] 15, CubeRoot6Map.T^[1] 15, CubeRoot6Map.T^[2] 15, CubeRoot6Map.T^[3] 15, CubeRoot6Map.T^[4] 15, CubeRoot6Map.T^[5] 15, CubeRoot6Map.T^[6] 15, CubeRoot6Map.T^[7] 15, CubeRoot6Map.T^[8] 15, CubeRoot6Map.T^[9] 15, CubeRoot6Map.T^[10] 15, CubeRoot6Map.T^[11] 15] = [15, 27, 49, 89, 162, 81, 147, 267, 485, 881, 1601, 2909] ∧ ↑(CubeRoot6Map.T^[3] 15) - 6 * 15 = -1 ∧ ∀ (n : ℕ), Odd n → n < 15 → ¬(Odd (CubeRoot6Map.T n) ∧ Odd (CubeRoot6Map.T^[2] n) ∧ ↑(CubeRoot6Map.T^[3] n) = 6 * ↑n - 1)) ∧ ([CubeRoot6Map.T^[0] 27, CubeRoot6Map.T^[1] 27, CubeRoot6Map.T^[2] 27, CubeRoot6Map.T^[3] 27, CubeRoot6Map.T^[4] 27] = [27, 49, 89, 162, 81] ∧ CubeRoot6Map.IsTriplingBlock 27 ∧ CubeRoot6Map.T^[3] 27 = 6 * 27 ∧ CubeRoot6Map.T^[4] 27 = 3 * 27 ∧ ∀ (n : ℕ), Odd n → n < 27 → ¬CubeRoot6Map.IsTriplingBlock n) ∧ ([CubeRoot6Map.T^[0] 51, CubeRoot6Map.T^[1] 51, CubeRoot6Map.T^[2] 51, CubeRoot6Map.T^[3] 51] = [51, 93, 169, 307] ∧ ↑(CubeRoot6Map.T^[3] 51) - 6 * 51 = 1 ∧ ∀ (n : ℕ), Odd n → n < 51 → ¬(Odd (CubeRoot6Map.T n) ∧ Odd (CubeRoot6Map.T^[2] n) ∧ ↑(CubeRoot6Map.T^[3] n) = 6 * ↑n + 1)) ∧ ([CubeRoot6Map.T^[0] 93, CubeRoot6Map.T^[1] 93, CubeRoot6Map.T^[2] 93, CubeRoot6Map.T^[3] 93, CubeRoot6Map.T^[4] 93, CubeRoot6Map.T^[5] 93, CubeRoot6Map.T^[6] 93, CubeRoot6Map.T^[7] 93, CubeRoot6Map.T^[8] 93] = [93, 169, 307, 558, 279, 507, 921, 1674, 837] ∧ CubeRoot6Map.ExecutesTriplingPasses 93 2 ∧ CubeRoot6Map.T^[4] 93 = 3 * 93 ∧ CubeRoot6Map.T^[8] 93 = 9 * 93 ∧ ∀ (n : ℕ), Odd n → n < 93 → ¬CubeRoot6Map.ExecutesTriplingPasses n 2) ∧ (693147180559945309417 / 10 ^ 21 ≤ Real.log 2 ∧ Real.log 2 ≤ 693147180559945309418 / 10 ^ 21) ∧ (1098612288668109691395 / 10 ^ 21 ≤ Real.log 3 ∧ Real.log 3 ≤ 1098612288668109691396 / 10 ^ 21) ∧ (1791759469228055000812 / (3 * 10 ^ 21) ≤ Real.log CubeRoot6Map.beta ∧ Real.log CubeRoot6Map.beta ≤ 1791759469228055000814 / (3 * 10 ^ 21)) ∧ (1817120592832 / 10 ^ 12 < CubeRoot6Map.beta ∧ CubeRoot6Map.beta < 1817120592833 / 10 ^ 12) ∧ (∀ (C : CubeRoot6Map.NontrivialCycle), (C.L ≤ 20 → ↑C.m < 8814 / 100 ∧ C.m ≤ 88) ∧ (C.L ≤ 400 → ↑C.m < 2095214 / 100) ∧ (C.L ≤ 3000 → ↑C.m < 1257488479 / 100) ∧ (C.L < 88369 → ↑C.m < 708000000) ∧ (2000000001 < C.m → 88369 ≤ C.L) ∧ (C.L < 266345 → ↑C.m < 3620904122) ∧ (3621000001 < C.m → 266345 ≤ C.L)) ∧ ((∀ (a b : ℕ), 1 ≤ a → a + b < 266345 → 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|↑a * Real.log CubeRoot6Map.beta - ↑b * Real.log 2| / ↑a))) < 3620904122) ∧ (∀ (a b : ℕ), 1 ≤ a → a + b = 266345 → (a, b) ≠ (143069, 123276) → 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|↑a * Real.log CubeRoot6Map.beta - ↑b * Real.log 2| / ↑a))) < 3620904122) ∧ 143069 + 123276 = 266345 ∧ 10869697130 < 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|143069 * Real.log CubeRoot6Map.beta - 123276 * Real.log 2| / 143069))) ∧ 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|143069 * Real.log CubeRoot6Map.beta - 123276 * Real.log 2| / 143069))) < 10869697132) ∧ ((CubeRoot6Map.T_floor 1 = 1 ∧ CubeRoot6Map.T_floor^[24] 11 = 11 ∧ ∀ (k : ℕ), 1 ≤ k → k < 24 → CubeRoot6Map.T_floor^[k] 11 ≠ 11) ∧ ((CubeRoot6Map.T_ceil 3 = 6 ∧ CubeRoot6Map.T_ceil 6 = 3) ∧ CubeRoot6Map.T_ceil 5 = 10 ∧ CubeRoot6Map.T_ceil 10 = 5) ∧ (CubeRoot6Map.T 3 = 5 ∧ CubeRoot6Map.T 3 ≠ 6 ∧ ¬((2 * 6 - 1) ^ 3 < 48 * 3 ^ 3 ∧ 48 * 3 ^ 3 < (2 * 6 + 1) ^ 3)) ∧ (Odd 4831 ∧ Odd (CubeRoot6Map.T 4831) ∧ Odd (CubeRoot6Map.T^[2] 4831) ∧ CubeRoot6Map.T^[3] 4831 = 28989 ∧ ↑(CubeRoot6Map.T^[3] 4831) - 6 * 4831 = 3) ∧ 2000000001 < 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|47468 * Real.log CubeRoot6Map.beta - 40901 * Real.log 2| / 47468))) ∧ 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|47468 * Real.log CubeRoot6Map.beta - 40901 * Real.log 2| / 47468))) < 3621000001) ∧ (CubeRoot6Map.CubeRoot6Conjecture ↔ IsEmpty CubeRoot6Map.NontrivialCycle ∧ ∀ (n : ℕ), 1 ≤ n → ∃ (B : ℕ), ∀ (k : ℕ), CubeRoot6Map.T^[k] n ≤ B)",
+      "CubeRoot6Map.paper_prop7_committed_sweep": "CubeRoot6Map.OddSweepUpTo3621000001 → (∀ (n : ℕ), 1 ≤ n → n ≤ 3621000001 → CubeRoot6Map.ReachesOne n) ∧ (∀ (C : CubeRoot6Map.NontrivialCycle), 266345 ≤ C.L) ∧ (∀ (a b : ℕ), 1 ≤ a → a + b < 266345 → 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|↑a * Real.log CubeRoot6Map.beta - ↑b * Real.log 2| / ↑a))) < 3620904122) ∧ (∀ (a b : ℕ), 1 ≤ a → a + b = 266345 → (a, b) ≠ (143069, 123276) → 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|↑a * Real.log CubeRoot6Map.beta - ↑b * Real.log 2| / ↑a))) < 3620904122) ∧ 143069 + 123276 = 266345 ∧ 3621000001 < 1 / (2 * CubeRoot6Map.beta * (1 - Real.exp (-|143069 * Real.log CubeRoot6Map.beta - 123276 * Real.log 2| / 143069)))"
+    },
+    "statement_sha256": {
+      "CubeRoot6Map.paper_prop1_cube_criterion": "f05a466d2d016ba35cb7ac15d97b357c2280ada2fbad6723cf629a36528ff333",
+      "CubeRoot6Map.paper_thm2_hidden_3n": "8bce7ac1aba6811d26584099443b42f6d0d08889eddbec30e50590c2333144b0",
+      "CubeRoot6Map.paper_prop3_easy_descents": "d850412ab74a2ed5163debd1a48f9ff5dfe1172b3b181d01ac9d6b54e7aa12c1",
+      "CubeRoot6Map.paper_thm4_cycle_bound": "df01214bcace73b779f78e685a2b481b3975c9614a9668802e638f69ec6fa3e0",
+      "CubeRoot6Map.paper_thm5_odd_run_density": "9584fa595c140db624871280bb6f16957e2523edcaece97e41c18c64b149e282",
+      "CubeRoot6Map.paper_prop6_kernel_checks": "90675f6ac53145f585f1c439b2965350ee3b769931b20da3523db091567ef748",
+      "CubeRoot6Map.paper_prop7_committed_sweep": "d846b0ee44ac81672c725bcfb483bc5f7f42b7a8621b441a10dec28aa3ab9edb"
+    },
+    "binders": {
+      "CubeRoot6Map.paper_prop1_cube_criterion": 3,
+      "CubeRoot6Map.paper_thm2_hidden_3n": 0,
+      "CubeRoot6Map.paper_prop3_easy_descents": 3,
+      "CubeRoot6Map.paper_thm4_cycle_bound": 1,
+      "CubeRoot6Map.paper_thm5_odd_run_density": 0,
+      "CubeRoot6Map.paper_prop6_kernel_checks": 0,
+      "CubeRoot6Map.paper_prop7_committed_sweep": 0
+    },
+    "nonvacuity": {
+      "CubeRoot6Map.paper_prop1_cube_criterion": "∃ (n : ℕ) (_ : Odd n) (_ : 1 ≤ n), True",
+      "CubeRoot6Map.paper_thm2_hidden_3n": "True",
+      "CubeRoot6Map.paper_prop3_easy_descents": "∃ (n : ℕ) (_ : Odd n) (_ : 3 ≤ n), True",
+      "CubeRoot6Map.paper_thm4_cycle_bound": "∃ (C : CubeRoot6Map.NontrivialCycle), True",
+      "CubeRoot6Map.paper_thm5_odd_run_density": "True",
+      "CubeRoot6Map.paper_prop6_kernel_checks": "True",
+      "CubeRoot6Map.paper_prop7_committed_sweep": "True"
+    },
+    "witnesses": {
+      "CubeRoot6Map.paper_prop1_cube_criterion": [
+        "CubeRoot6MapSanity.paper_prop1_cube_criterion_nonvacuous"
+      ],
+      "CubeRoot6Map.paper_prop3_easy_descents": [
+        "CubeRoot6MapSanity.paper_prop3_easy_descents_nonvacuous"
+      ],
+      "CubeRoot6Map.paper_prop6_kernel_checks": [],
+      "CubeRoot6Map.paper_prop7_committed_sweep": [],
+      "CubeRoot6Map.paper_thm2_hidden_3n": [],
+      "CubeRoot6Map.paper_thm4_cycle_bound": [],
+      "CubeRoot6Map.paper_thm5_odd_run_density": []
+    },
+    "surface": [
+      "CubeRoot6Map.icbrt",
+      "CubeRoot6Map.icbrtSearch",
+      "CubeRoot6Map.T",
+      "CubeRoot6Map.oddStep",
+      "CubeRoot6Map.beta",
+      "CubeRoot6Map.ExecutesTriplingPasses",
+      "CubeRoot6Map.IsTriplingBlock",
+      "CubeRoot6Map.err",
+      "CubeRoot6Map.ReachesOne",
+      "CubeRoot6Map.NontrivialCycle",
+      "CubeRoot6Map.NontrivialCycle.mk",
+      "CubeRoot6Map.NontrivialCycle.b",
+      "CubeRoot6Map.NontrivialCycle.evenIndices",
+      "CubeRoot6Map.NontrivialCycle.a",
+      "CubeRoot6Map.NontrivialCycle.oddIndices",
+      "CubeRoot6Map.decidableHasOddRun",
+      "CubeRoot6Map.HasOddRun",
+      "CubeRoot6Map.cellSet",
+      "CubeRoot6Map.cellErr",
+      "CubeRoot6Map.wordDigit",
+      "CubeRoot6Map.OddDigit.toInt",
+      "CubeRoot6Map.OddDigit.rec",
+      "CubeRoot6Map.OddDigit.pos3",
+      "CubeRoot6Map.OddDigit",
+      "CubeRoot6Map.OddDigit.pos1",
+      "CubeRoot6Map.OddDigit.neg1",
+      "CubeRoot6Map.OddDigit.neg3",
+      "CubeRoot6Map.OddDigit.instFintype",
+      "CubeRoot6Map.instDecidableEqOddDigit",
+      "CubeRoot6Map.openErrSquare",
+      "CubeRoot6Map.oddRunRegion",
+      "CubeRoot6Map.oddRunArea",
+      "CubeRoot6Map.CubeRoot6Conjecture",
+      "CubeRoot6Map.T_ceil",
+      "CubeRoot6Map.T_floor",
+      "CubeRoot6Map.OddSweepUpTo3621000001",
+      "CubeRoot6Map.NoNontrivialCycle"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CubeRoot6Map.NontrivialCycle.evenIndices",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CubeRoot6Map.NontrivialCycle.oddIndices",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.T",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CubeRoot6Map.T",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.T_ceil",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CubeRoot6Map.T_ceil",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.T_floor",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CubeRoot6Map.T_floor",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.beta",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.cellSet",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CubeRoot6Map.decidableHasOddRun",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.icbrtSearch.eq_def",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "CubeRoot6Map.oddRunArea",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.oddStep",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.openErrSquare",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.paper_prop1_cube_criterion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CubeRoot6Map.paper_prop1_cube_criterion",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.paper_prop6_kernel_checks",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "CubeRoot6Map.paper_prop6_kernel_checks",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CubeRoot6Map.paper_prop6_kernel_checks",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.paper_prop7_committed_sweep",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "CubeRoot6Map.paper_prop7_committed_sweep",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.paper_thm2_hidden_3n",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CubeRoot6Map.paper_thm2_hidden_3n",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.paper_thm4_cycle_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "CubeRoot6Map.paper_thm4_cycle_bound",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CubeRoot6Map.paper_thm5_odd_run_density",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "CubeRoot6Map.paper_thm5_odd_run_density",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CubeRoot6Map.paper_thm5_odd_run_density",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.HasOddRun"
+        ],
+        "name": "CubeRoot6MapSanity.hasOddRun_pos",
+        "statement": "CubeRoot6Map.HasOddRun 27 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.cellErr"
+        ],
+        "name": "CubeRoot6Map.cellErr.eq_2",
+        "statement": "∀ {t : ℕ} (w : Fin t → CubeRoot6Map.OddDigit) (e₀ e₁ : ℝ), CubeRoot6Map.cellErr w e₀ e₁ 1 = e₁"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.oddRunRegion"
+        ],
+        "name": "CubeRoot6MapSanity.oddRunRegion_pos",
+        "statement": "(0, 0) ∈ CubeRoot6Map.oddRunRegion 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.NontrivialCycle.oddIndices",
+          "CubeRoot6Map.T",
+          "CubeRoot6Map.NontrivialCycle.m",
+          "CubeRoot6Map.NontrivialCycle.L"
+        ],
+        "name": "CubeRoot6Map.NontrivialCycle.oddIndices.eq_1",
+        "statement": "∀ (C : CubeRoot6Map.NontrivialCycle), C.oddIndices = {i ∈ Finset.range C.L | CubeRoot6Map.T^[i] C.m % 2 = 1}"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.OddDigit.toInt",
+          "CubeRoot6Map.OddDigit.pos3"
+        ],
+        "name": "CubeRoot6Map.OddDigit.toInt.eq_4",
+        "statement": "CubeRoot6Map.OddDigit.pos3.toInt = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.beta"
+        ],
+        "name": "CubeRoot6MapSanity.beta_neg_test",
+        "statement": "CubeRoot6Map.beta ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.cellSet",
+          "CubeRoot6Map.OddDigit"
+        ],
+        "name": "CubeRoot6MapSanity.cellSet_pos",
+        "statement": "(0, 0) ∈ CubeRoot6Map.cellSet Fin.elim0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.cellErr",
+          "CubeRoot6Map.OddDigit.pos1"
+        ],
+        "name": "CubeRoot6MapSanity.cellErr_neg",
+        "statement": "CubeRoot6Map.cellErr (fun (x : Fin 1) => CubeRoot6Map.OddDigit.pos1) 0 0 2 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.T_floor"
+        ],
+        "name": "CubeRoot6MapSanity.T_floor_pos",
+        "statement": "CubeRoot6Map.T_floor 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.NontrivialCycle.b",
+          "CubeRoot6Map.NontrivialCycle.L"
+        ],
+        "name": "CubeRoot6MapSanity.nontrivialCycle_b_neg",
+        "statement": "∀ (C : CubeRoot6Map.NontrivialCycle), C.b ≠ C.L + 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.cellErr",
+          "CubeRoot6Map.beta._proof_1",
+          "CubeRoot6Map.wordDigit",
+          "CubeRoot6Map.beta"
+        ],
+        "name": "CubeRoot6Map.cellErr.eq_4",
+        "statement": "∀ {t : ℕ} (w : Fin t → CubeRoot6Map.OddDigit) (e₀ e₁ : ℝ) (m : ℕ), CubeRoot6Map.cellErr w e₀ e₁ m.succ.succ.succ = 6 * CubeRoot6Map.cellErr w e₀ e₁ m + CubeRoot6Map.wordDigit w (m + 1) - CubeRoot6Map.beta * CubeRoot6Map.wordDigit w m"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.NontrivialCycle.evenIndices",
+          "CubeRoot6Map.NontrivialCycle.L"
+        ],
+        "name": "CubeRoot6MapSanity.nontrivialCycle_evenIndices_neg",
+        "statement": "∀ (C : CubeRoot6Map.NontrivialCycle), C.L ∉ C.evenIndices"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.openErrSquare"
+        ],
+        "name": "CubeRoot6MapSanity.openErrSquare_neg",
+        "statement": "(1, 0) ∉ CubeRoot6Map.openErrSquare"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.openErrSquare"
+        ],
+        "name": "CubeRoot6MapSanity.openErrSquare_pos",
+        "statement": "(0, 0) ∈ CubeRoot6Map.openErrSquare"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CubeRoot6MapSanity.paper_prop1_cube_criterion_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : Odd n) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.wordDigit",
+          "CubeRoot6Map.OddDigit.pos1"
+        ],
+        "name": "CubeRoot6MapSanity.wordDigit_pos",
+        "statement": "CubeRoot6Map.wordDigit (fun (x : Fin 1) => CubeRoot6Map.OddDigit.pos1) 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.err",
+          "CubeRoot6Map.beta"
+        ],
+        "name": "CubeRoot6MapSanity.err_pos_test",
+        "statement": "CubeRoot6Map.err 1 = 2 - CubeRoot6Map.beta"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.openErrSquare",
+          "CubeRoot6Map.cellSet._proof_1"
+        ],
+        "name": "CubeRoot6Map.openErrSquare.eq_1",
+        "statement": "CubeRoot6Map.openErrSquare = Set.Ioo (-(1 / 2)) (1 / 2) ×ˢ Set.Ioo (-(1 / 2)) (1 / 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.ExecutesTriplingPasses"
+        ],
+        "name": "CubeRoot6MapSanity.executesTriplingPasses_pos",
+        "statement": "CubeRoot6Map.ExecutesTriplingPasses 27 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.T_floor"
+        ],
+        "name": "CubeRoot6MapSanity.T_floor_neg",
+        "statement": "CubeRoot6Map.T_floor 1 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.err"
+        ],
+        "name": "CubeRoot6MapSanity.err_neg_test",
+        "statement": "CubeRoot6Map.err 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.cellSet",
+          "CubeRoot6Map.OddDigit"
+        ],
+        "name": "CubeRoot6MapSanity.cellSet_neg",
+        "statement": "(1, 0) ∉ CubeRoot6Map.cellSet Fin.elim0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.icbrtSearch"
+        ],
+        "name": "CubeRoot6MapSanity.icbrtSearch_pos",
+        "statement": "CubeRoot6Map.icbrtSearch 27 0 28 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.IsTriplingBlock"
+        ],
+        "name": "CubeRoot6MapSanity.isTriplingBlock_pos",
+        "statement": "CubeRoot6Map.IsTriplingBlock 27"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.ReachesOne"
+        ],
+        "name": "CubeRoot6MapSanity.reachesOne_neg",
+        "statement": "¬CubeRoot6Map.ReachesOne 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.NontrivialCycle",
+          "CubeRoot6Map.NoNontrivialCycle"
+        ],
+        "name": "CubeRoot6MapSanity.paper_thm4_cycle_bound_cond",
+        "statement": "(∃ (_C : CubeRoot6Map.NontrivialCycle), True) ↔ ¬CubeRoot6Map.NoNontrivialCycle"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.wordDigit",
+          "CubeRoot6Map.OddDigit.toInt"
+        ],
+        "name": "CubeRoot6Map.wordDigit.eq_1",
+        "statement": "∀ {t : ℕ} (w : Fin t → CubeRoot6Map.OddDigit) (j : ℕ), CubeRoot6Map.wordDigit w j = if h : j < t then ↑(w ⟨j, h⟩).toInt else 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.cellErr",
+          "CubeRoot6Map.wordDigit",
+          "CubeRoot6Map.beta"
+        ],
+        "name": "CubeRoot6Map.cellErr.eq_3",
+        "statement": "∀ {t : ℕ} (w : Fin t → CubeRoot6Map.OddDigit) (e₀ e₁ : ℝ), CubeRoot6Map.cellErr w e₀ e₁ 2 = CubeRoot6Map.wordDigit w 0 - CubeRoot6Map.beta ^ 2 * e₀ - CubeRoot6Map.beta * e₁"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.NontrivialCycle.oddIndices",
+          "CubeRoot6Map.NontrivialCycle.L"
+        ],
+        "name": "CubeRoot6MapSanity.nontrivialCycle_oddIndices_neg",
+        "statement": "∀ (C : CubeRoot6Map.NontrivialCycle), C.L ∉ C.oddIndices"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.NontrivialCycle.oddIndices",
+          "CubeRoot6Map.NontrivialCycle.evenIndices",
+          "CubeRoot6Map.NontrivialCycle.L"
+        ],
+        "name": "CubeRoot6MapSanity.nontrivialCycle_indices_pos",
+        "statement": "∀ (C : CubeRoot6Map.NontrivialCycle), C.oddIndices ∪ C.evenIndices = Finset.range C.L"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.T_ceil"
+        ],
+        "name": "CubeRoot6MapSanity.T_ceil_neg",
+        "statement": "CubeRoot6Map.T_ceil 3 ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.wordDigit",
+          "CubeRoot6Map.OddDigit.pos1"
+        ],
+        "name": "CubeRoot6MapSanity.wordDigit_neg",
+        "statement": "CubeRoot6Map.wordDigit (fun (x : Fin 1) => CubeRoot6Map.OddDigit.pos1) 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.ReachesOne"
+        ],
+        "name": "CubeRoot6MapSanity.reachesOne_pos",
+        "statement": "CubeRoot6Map.ReachesOne 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.cellErr",
+          "CubeRoot6Map.cellErr.match_1",
+          "CubeRoot6Map.wordDigit",
+          "CubeRoot6Map.beta",
+          "CubeRoot6Map.beta._proof_1"
+        ],
+        "name": "CubeRoot6Map.cellErr.eq_def",
+        "statement": "∀ {t : ℕ} (w : Fin t → CubeRoot6Map.OddDigit) (e₀ e₁ : ℝ) (x : ℕ),\n  CubeRoot6Map.cellErr w e₀ e₁ x =\n    match x with\n    | 0 => e₀\n    | 1 => e₁\n    | 2 => CubeRoot6Map.wordDigit w 0 - CubeRoot6Map.beta ^ 2 * e₀ - CubeRoot6Map.beta * e₁\n    | m.succ.succ.succ => 6 * CubeRoot6Map.cellErr w e₀ e₁ m + CubeRoot6Map.wordDigit w (m + 1) - CubeRoot6Map.beta * CubeRoot6Map.wordDigit w m"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.oddRunArea"
+        ],
+        "name": "CubeRoot6MapSanity.oddRunArea_pos_test",
+        "statement": "CubeRoot6Map.oddRunArea 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.oddStep"
+        ],
+        "name": "CubeRoot6MapSanity.oddStep_pos",
+        "statement": "CubeRoot6Map.oddStep 3 = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.cellErr"
+        ],
+        "name": "CubeRoot6Map.cellErr.eq_1",
+        "statement": "∀ {t : ℕ} (w : Fin t → CubeRoot6Map.OddDigit) (e₀ e₁ : ℝ), CubeRoot6Map.cellErr w e₀ e₁ 0 = e₀"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.NontrivialCycle.a",
+          "CubeRoot6Map.NontrivialCycle.b",
+          "CubeRoot6Map.NontrivialCycle.L"
+        ],
+        "name": "CubeRoot6MapSanity.nontrivialCycle_ab_pos",
+        "statement": "∀ (C : CubeRoot6Map.NontrivialCycle), C.a + C.b = C.L"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.oddRunRegion"
+        ],
+        "name": "CubeRoot6MapSanity.oddRunRegion_neg",
+        "statement": "(1, 0) ∉ CubeRoot6Map.oddRunRegion 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.NontrivialCycle.a",
+          "CubeRoot6Map.NontrivialCycle.L"
+        ],
+        "name": "CubeRoot6MapSanity.nontrivialCycle_a_neg",
+        "statement": "∀ (C : CubeRoot6Map.NontrivialCycle), C.a ≠ C.L + 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CubeRoot6MapSanity.paper_prop3_easy_descents_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : Odd n) (_ : 3 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.HasOddRun"
+        ],
+        "name": "CubeRoot6MapSanity.hasOddRun_neg",
+        "statement": "¬CubeRoot6Map.HasOddRun 2 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.OddDigit.toInt",
+          "CubeRoot6Map.OddDigit.neg3"
+        ],
+        "name": "CubeRoot6MapSanity.oddDigit_toInt_neg",
+        "statement": "CubeRoot6Map.OddDigit.neg3.toInt ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.ExecutesTriplingPasses"
+        ],
+        "name": "CubeRoot6MapSanity.executesTriplingPasses_neg",
+        "statement": "¬CubeRoot6Map.ExecutesTriplingPasses 3 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.cellErr",
+          "CubeRoot6Map.OddDigit.pos1"
+        ],
+        "name": "CubeRoot6MapSanity.cellErr_pos",
+        "statement": "CubeRoot6Map.cellErr (fun (x : Fin 1) => CubeRoot6Map.OddDigit.pos1) 0 0 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.IsTriplingBlock"
+        ],
+        "name": "CubeRoot6MapSanity.isTriplingBlock_neg",
+        "statement": "¬CubeRoot6Map.IsTriplingBlock 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.T"
+        ],
+        "name": "CubeRoot6MapSanity.T_neg",
+        "statement": "CubeRoot6Map.T 3 ≠ 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.icbrtSearch"
+        ],
+        "name": "CubeRoot6MapSanity.icbrtSearch_neg",
+        "statement": "CubeRoot6Map.icbrtSearch 27 0 28 ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.icbrtSearch"
+        ],
+        "name": "CubeRoot6Map.icbrtSearch.eq_1",
+        "statement": "∀ (x lo hi : ℕ),\n  CubeRoot6Map.icbrtSearch x lo hi =\n    if x_1 : lo + 1 < hi then\n      have mid := (lo + hi) / 2;\n      if mid * mid * mid ≤ x then CubeRoot6Map.icbrtSearch x mid hi else CubeRoot6Map.icbrtSearch x lo mid\n    else lo"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.OddDigit.toInt",
+          "CubeRoot6Map.OddDigit.pos1"
+        ],
+        "name": "CubeRoot6Map.OddDigit.toInt.eq_3",
+        "statement": "CubeRoot6Map.OddDigit.pos1.toInt = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.oddStep"
+        ],
+        "name": "CubeRoot6MapSanity.oddStep_neg",
+        "statement": "CubeRoot6Map.oddStep 3 ≠ 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.cellSet",
+          "CubeRoot6Map.cellErr",
+          "CubeRoot6Map.cellSet._proof_1"
+        ],
+        "name": "CubeRoot6Map.cellSet.eq_1",
+        "statement": "∀ {t : ℕ} (w : Fin t → CubeRoot6Map.OddDigit), CubeRoot6Map.cellSet w = {p : ℝ × ℝ | ∀ m < t + 2, |CubeRoot6Map.cellErr w p.1 p.2 m| < 1 / 2}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.icbrt"
+        ],
+        "name": "CubeRoot6MapSanity.icbrt_neg",
+        "statement": "CubeRoot6Map.icbrt 27 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.beta"
+        ],
+        "name": "CubeRoot6MapSanity.beta_pos_test",
+        "statement": "1 < CubeRoot6Map.beta"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.oddRunRegion",
+          "CubeRoot6Map.OddDigit",
+          "CubeRoot6Map.cellSet"
+        ],
+        "name": "CubeRoot6Map.oddRunRegion.eq_1",
+        "statement": "∀ (t : ℕ), CubeRoot6Map.oddRunRegion t = ⋃ (w : Fin t → CubeRoot6Map.OddDigit), CubeRoot6Map.cellSet w"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.OddDigit.toInt",
+          "CubeRoot6Map.OddDigit.neg3"
+        ],
+        "name": "CubeRoot6MapSanity.oddDigit_toInt_pos",
+        "statement": "CubeRoot6Map.OddDigit.neg3.toInt = -3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.OddDigit.toInt",
+          "CubeRoot6Map.OddDigit.neg1"
+        ],
+        "name": "CubeRoot6Map.OddDigit.toInt.eq_2",
+        "statement": "CubeRoot6Map.OddDigit.neg1.toInt = -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.T"
+        ],
+        "name": "CubeRoot6MapSanity.T_pos",
+        "statement": "CubeRoot6Map.T 3 = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.icbrt"
+        ],
+        "name": "CubeRoot6MapSanity.icbrt_pos",
+        "statement": "CubeRoot6Map.icbrt 27 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.T_ceil"
+        ],
+        "name": "CubeRoot6MapSanity.T_ceil_pos",
+        "statement": "CubeRoot6Map.T_ceil 3 = 6"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.OddDigit.toInt",
+          "CubeRoot6Map.OddDigit.neg3"
+        ],
+        "name": "CubeRoot6Map.OddDigit.toInt.eq_1",
+        "statement": "CubeRoot6Map.OddDigit.neg3.toInt = -3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CubeRoot6Map.oddRunArea"
+        ],
+        "name": "CubeRoot6MapSanity.oddRunArea_neg_test",
+        "statement": "CubeRoot6Map.oddRunArea 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CubeRoot6Map.NontrivialCycle.evenIndices",
+          "CubeRoot6Map.T",
+          "CubeRoot6Map.NontrivialCycle.m",
+          "CubeRoot6Map.NontrivialCycle.L"
+        ],
+        "name": "CubeRoot6Map.NontrivialCycle.evenIndices.eq_1",
+        "statement": "∀ (C : CubeRoot6Map.NontrivialCycle), C.evenIndices = {i ∈ Finset.range C.L | CubeRoot6Map.T^[i] C.m % 2 = 0}"
+      }
+    ],
+    "open_problems": {
+      "CubeRoot6Map.NoNontrivialCycle": {
+        "statement": "IsEmpty CubeRoot6Map.NontrivialCycle",
+        "statement_sha256": "403a0d25f0ad548b623b997867830b27d3e7fb155d3e38dc45ff4e3fc7900cda"
+      }
+    },
+    "conditional": {
+      "CubeRoot6Map.paper_thm4_cycle_bound": {
+        "claim_id": "C4",
+        "conditional_witness": "CubeRoot6MapSanity.paper_thm4_cycle_bound_cond",
+        "open_problem": "CubeRoot6Map.NoNontrivialCycle",
+        "proposition": "∃ (C : CubeRoot6Map.NontrivialCycle), True"
+      }
+    },
+    "cited_hypotheses": [
+      "CubeRoot6Map.OddSweepUpTo3621000001"
+    ],
+    "cited_binders": {
+      "CubeRoot6Map.paper_prop7_committed_sweep": [
+        "hsweep"
+      ]
+    }
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "89a396dc0af52cb1b2189563d6d5dde4e2ac1d377ad1d617632355e5268ce1ee",
+      "reason": "manifest-name-sync"
+    }
+  }
+}
