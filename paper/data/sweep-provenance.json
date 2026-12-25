@@ -1,0 +1,795 @@
+{
+  "schema_version": 1,
+  "description": "SHA-256-pinned historical C/GMP multi-billion-step stopping-time sweep provenance ledger discharging the external odd-integer sweep predicate hsweep on 3 <= n <= 3,621,000,001 for Proposition 7 (CubeRoot6Map.paper_prop7_committed_sweep). Multi-billion-step C/GMP runs are not re-executed during the lightweight audit; raw logs remain in local non-archived run directories.",
+  "target_odd_range": [
+    3,
+    3621000001
+  ],
+  "expected_unique_odd_starts": 1810500000,
+  "programs": {
+    "primary_c_program": {
+      "name": "sw2.c",
+      "archive_relpath": "R3-7/c/sw2.c",
+      "sha256": "5eb3c3f67308b409405d25f5056111bbf6c451cd0c319c9d9af10936d2427435"
+    },
+    "independent_c_program_a": {
+      "name": "fsweep.c",
+      "sha256": "15496f968a7ab62d5584a4980d73edeb0e75f4687cdeb60ef3bd64ccdf2ee5eb",
+      "archive_relpath": "R3-7/falsify/fsweep.c"
+    },
+    "independent_c_program_b": {
+      "name": "rsweep.c",
+      "sha256": "3e9ea122473793ed387ddd9085db60a16cb5cb8ba43ecd355d864cb9911aaeda",
+      "archive_relpath": "R3-7/review/rsweep.c"
+    },
+    "upper_extension_c_program": {
+      "name": "esweep.c",
+      "sha256": "46e9ad9d902f11ef55401ea15b6bd43cfca864488fe7655475355e6989bc5ad0",
+      "archive_relpath": "targeted/r371-escape/esweep.c"
+    },
+    "upper_audit_c_program": {
+      "name": "rmap.c",
+      "sha256": "1068f77baa8e110adb1bdbfa21e2287886962b0f614f860a8a4f5be272c64020",
+      "archive_relpath": "targeted/r371-review/rmap.c"
+    }
+  },
+  "tier1_primary_1_to_1e9p1": {
+    "summary_log_name": "sweep_totals_1e9.log",
+    "summary_log_sha256": "599ecb718d020a11ce4edbb4d798028f232f1e1b49d5c74be70e18821db29a65",
+    "note": "Primary 11-chunk C/GMP sweep covers odd starts 1..1,000,000,001 with endpoint 10,000,001 checked twice (adjacent chunks 1..10,000,001 and 10,000,001..100,000,001). The sole cycle reported (min 1, length 2) is the trivial cycle 1 -> 2 -> 1; zero cycles occur on 3..1,000,000,001.",
+    "overlap_endpoints": [
+      10000001
+    ],
+    "chunks": [
+      {
+        "log_name": "sw2_r6_3_r_1_1e7.log",
+        "log_sha256": "f2e15312b2fe5202aab44d69461dbc7a90a5e6f2d5825a61c9f4db89b60cd8a4",
+        "lo": 1,
+        "hi": 10000001,
+        "cycles_min_in_range": 1,
+        "trivial_cycle_at_1": true,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 567059015,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_1_1e7.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_10000001_100000001.log",
+        "log_sha256": "631ca35f23d2f8446c3c00c5fd7d589175d3c45b019c157e3b397e2c9db12f5f",
+        "lo": 10000001,
+        "hi": 100000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5074310519,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_10000001_100000001.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_100000003_200000001.log",
+        "log_sha256": "d2ddad790068d1b66b0440dc115b36e34179da188770e64239fd1aee6c721836",
+        "lo": 100000003,
+        "hi": 200000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5648813933,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_100000003_200000001.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_200000003_300000001.log",
+        "log_sha256": "b8a8004bf7c5a824f587438f4dfff9e26da468b09660d46aa57703068f0c0ccd",
+        "lo": 200000003,
+        "hi": 300000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5644267001,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_200000003_300000001.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_300000003_400000001.log",
+        "log_sha256": "8721d141ea72fa7f8295aa311b474ae412aea1d3b8008923a0adfbc59a42d4dc",
+        "lo": 300000003,
+        "hi": 400000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5649016537,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_300000003_400000001.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_400000003_500000001.log",
+        "log_sha256": "5f4cc838e891141825806db592d541d0acc28ca9ddf99be6dfac22920fe3f355",
+        "lo": 400000003,
+        "hi": 500000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5646635601,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_400000003_500000001.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_500000003_600000001.log",
+        "log_sha256": "7e2c088f6bcb30cfc886ec70eeb7c1aa5e1c5b4b95c0686f62457f8ea0875f2d",
+        "lo": 500000003,
+        "hi": 600000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5654584180,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_500000003_600000001.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_600000003_700000001.log",
+        "log_sha256": "d5ac47137f2da0ef31f2b3d8719b3f584dd2226aafd9559a6aa6416dc17e4153",
+        "lo": 600000003,
+        "hi": 700000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5652431992,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_600000003_700000001.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_700000003_800000001.log",
+        "log_sha256": "d258b39993e4d6683bd8704c5bd4f32504ce87c9051aba0eea2c122eb0a691ff",
+        "lo": 700000003,
+        "hi": 800000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5642876410,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_700000003_800000001.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_800000003_900000001.log",
+        "log_sha256": "67e0f321e76d3cbcce189b0b2679f2b75c1289ec5d0a5f90a6996e99d1a2f3e0",
+        "lo": 800000003,
+        "hi": 900000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5661666915,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_800000003_900000001.log"
+      },
+      {
+        "log_name": "sw2_r6_3_r_900000003_1000000001.log",
+        "log_sha256": "247edb2feb7054a2aff6fe4e09cff2f8308ccebe298a991113781bf14bd9815c",
+        "lo": 900000003,
+        "hi": 1000000001,
+        "cycles_min_in_range": 0,
+        "trivial_cycle_at_1": false,
+        "into_higher": 0,
+        "unresolved": 0,
+        "steps": 5654110787,
+        "fallbacks": 0,
+        "archive_relpath": "R3-7/logs/sw2_r6_3_r_900000003_1000000001.log"
+      }
+    ],
+    "summary_archive_relpath": "R3-7/logs/sweep_totals_1e9.log"
+  },
+  "tier1_independent_rechecks_3_to_1e9p1": {
+    "low_subrange": {
+      "log_name": "sweep_1e6.log",
+      "log_sha256": "3e86f652a66a7ecf625732ce5fbbf3a9a042f0ee6fc76dd65a8c0804b40e372d",
+      "lo": 3,
+      "hi": 1000001,
+      "starts": 500000,
+      "steps": 57657104,
+      "cycles_through_start": 0,
+      "unresolved": 0,
+      "exact_fallbacks": 0,
+      "archive_relpath": "R3-7/falsify/logs/sweep_1e6.log"
+    },
+    "middle_subrange": {
+      "log_name": "sweep_gap.log",
+      "log_sha256": "26f3e136167eafb3ed94be3a4fff64f3e59bfa37aa3edfe05a97ed565cd55c41",
+      "totals_log_sha256": "5ff0f7ea0b0754cc24dc041aa6998259274756d71de0d0f8e3173f0b66c9bebe",
+      "chunks": [
+        {
+          "lo": 1000003,
+          "hi": 41000001,
+          "starts": 20000000,
+          "steps": 2255191326,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 41000003,
+          "hi": 81000001,
+          "starts": 20000000,
+          "steps": 2252193265,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 81000003,
+          "hi": 121000001,
+          "starts": 20000000,
+          "steps": 2264234054,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 121000003,
+          "hi": 161000001,
+          "starts": 20000000,
+          "steps": 2250890018,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 161000003,
+          "hi": 201000001,
+          "starts": 20000000,
+          "steps": 2267172743,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 201000003,
+          "hi": 241000001,
+          "starts": 20000000,
+          "steps": 2253585331,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 241000003,
+          "hi": 281000001,
+          "starts": 20000000,
+          "steps": 2258848311,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 281000003,
+          "hi": 321000001,
+          "starts": 20000000,
+          "steps": 2264367398,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 321000003,
+          "hi": 361000001,
+          "starts": 20000000,
+          "steps": 2258807136,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 361000003,
+          "hi": 401000001,
+          "starts": 20000000,
+          "steps": 2257058401,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 401000003,
+          "hi": 441000001,
+          "starts": 20000000,
+          "steps": 2253159373,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 441000003,
+          "hi": 481000001,
+          "starts": 20000000,
+          "steps": 2263606315,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 481000003,
+          "hi": 521000001,
+          "starts": 20000000,
+          "steps": 2266294612,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 521000003,
+          "hi": 561000001,
+          "starts": 20000000,
+          "steps": 2258111429,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 561000003,
+          "hi": 601000001,
+          "starts": 20000000,
+          "steps": 2259178733,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 601000003,
+          "hi": 641000001,
+          "starts": 20000000,
+          "steps": 2264650222,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 641000003,
+          "hi": 681000001,
+          "starts": 20000000,
+          "steps": 2258033742,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 681000003,
+          "hi": 721000001,
+          "starts": 20000000,
+          "steps": 2260693055,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 721000003,
+          "hi": 761000001,
+          "starts": 20000000,
+          "steps": 2262042474,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 761000003,
+          "hi": 801000001,
+          "starts": 20000000,
+          "steps": 2250685522,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 801000003,
+          "hi": 841000001,
+          "starts": 20000000,
+          "steps": 2268064468,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 841000003,
+          "hi": 881000001,
+          "starts": 20000000,
+          "steps": 2262841536,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        },
+        {
+          "lo": 881000003,
+          "hi": 900000001,
+          "starts": 9500000,
+          "steps": 1074295531,
+          "cycles": 0,
+          "unresolved": 0,
+          "exact_fallbacks": 0
+        }
+      ],
+      "archive_relpath": "R3-7/review/logs/sweep_gap.log",
+      "totals_archive_relpath": "R3-7/review/logs/totals_gap.log"
+    },
+    "high_subrange": {
+      "log_name": "sweep_repro_900000003_1000000001.log",
+      "log_sha256": "55dda52df81cd2aa2777206eb76c645fd88162337242866f6774d53a755b7c1e",
+      "lo": 900000003,
+      "hi": 1000000001,
+      "starts": 50000000,
+      "steps": 5654110787,
+      "cycles_through_start": 0,
+      "unresolved": 0,
+      "exact_fallbacks": 0,
+      "archive_relpath": "R3-7/falsify/logs/sweep_repro_900000003_1000000001.log"
+    }
+  },
+  "tier2_single_program_1e9p3_to_2e9p1": {
+    "totals_log_name": "sweep_ext_totals.log",
+    "totals_log_sha256": "fe507c12c7683e7e1c80361746c0da18878f4ddcb66a762ba94039e7eed13d43",
+    "chunks": [
+      {
+        "log_name": "sweep_ext_1.log",
+        "log_sha256": "5f9daa9be1c1df5623a97bef376d8e022949176f870954891fd610961b4cc6eb",
+        "lo": 1000000003,
+        "hi": 1300941313,
+        "starts": 150470656,
+        "steps": 17004976040,
+        "cycles_through_start": 0,
+        "unresolved": 0,
+        "exact_fallbacks": 0,
+        "archive_relpath": "R3-7/falsify/logs/sweep_ext_1.log"
+      },
+      {
+        "log_name": "sweep_ext_2.log",
+        "log_sha256": "59b39114f092c6d2373988afb53692d3e1cf753eab050ffadfa3b896af505114",
+        "lo": 1300941315,
+        "hi": 1568459265,
+        "starts": 133758976,
+        "steps": 15117671602,
+        "cycles_through_start": 0,
+        "unresolved": 0,
+        "exact_fallbacks": 0,
+        "archive_relpath": "R3-7/falsify/logs/sweep_ext_2.log"
+      },
+      {
+        "log_name": "sweep_ext_3.log",
+        "log_sha256": "eda475a39a536e55d175a85848bdd38c91e427b350afcb9e264e5f8b0b5b268a",
+        "lo": 1568459267,
+        "hi": 1838205441,
+        "starts": 134873088,
+        "steps": 15254240539,
+        "cycles_through_start": 0,
+        "unresolved": 0,
+        "exact_fallbacks": 0,
+        "archive_relpath": "R3-7/falsify/logs/sweep_ext_3.log"
+      },
+      {
+        "log_name": "sweep_ext_4.log",
+        "log_sha256": "d09aaecaf698825152b2e22acac9cda010e6e3974cf0b17658b905b525983823",
+        "lo": 1838205443,
+        "hi": 2000000001,
+        "starts": 80897280,
+        "steps": 9153033007,
+        "cycles_through_start": 0,
+        "unresolved": 0,
+        "exact_fallbacks": 0,
+        "archive_relpath": "R3-7/falsify/logs/sweep_ext_4.log"
+      }
+    ],
+    "totals_archive_relpath": "R3-7/falsify/logs/sweep_ext_totals.log"
+  },
+  "tier3_single_program_2e9p3_to_3621e6p1": {
+    "totals_log_name": "sweep_totals.log",
+    "totals_log_sha256": "20fb909af6f3e5b3e4e5727a630b6f39a03c41f4eaf9bb53b34092560eea007e",
+    "chunks": [
+      {
+        "log_name": "sweep_chunk_01.log",
+        "log_sha256": "e45f6ef94538bc9bf70e7ab609e3fa8e0fc93bf48a2f4c60877081f58e495380",
+        "lo": 2000000003,
+        "hi": 2851968001,
+        "starts": 425984000,
+        "steps": 48154739594,
+        "cycles_through_start": 0,
+        "unresolved": 0,
+        "exact_fallbacks": 0,
+        "archive_relpath": "targeted/r371-escape/logs/sweep_chunk_01.log",
+        "records": {
+          "longest_drop": {
+            "value": 176310,
+            "start": 2198087467
+          },
+          "longest_odd_block": {
+            "value": 38,
+            "start": 2203921237
+          },
+          "peak_bits": {
+            "value": 950,
+            "start": 2543465379
+          }
+        }
+      },
+      {
+        "log_name": "sweep_chunk_02.log",
+        "log_sha256": "b33c0e9b524ed845ed26b3f67edb4f788f54ad59afd1dd1a46eb8eb3fa9c9228",
+        "lo": 2851968003,
+        "hi": 3621000001,
+        "starts": 384516000,
+        "steps": 43510571365,
+        "cycles_through_start": 0,
+        "unresolved": 0,
+        "exact_fallbacks": 0,
+        "archive_relpath": "targeted/r371-escape/logs/sweep_chunk_02.log",
+        "records": {
+          "longest_drop": {
+            "value": 185127,
+            "start": 2915156363
+          },
+          "longest_odd_block": {
+            "value": 37,
+            "start": 3384295171
+          },
+          "peak_bits": {
+            "value": 861,
+            "start": 3565424009
+          }
+        }
+      }
+    ],
+    "independent_audit_windows": {
+      "log_name": "sweep_windows.log",
+      "log_sha256": "819e0508044720aeec8aff95373c2ab9de3ae6e1da2248d8d10b7d662d6a0774",
+      "windows": [
+        {
+          "lo": 2000000003,
+          "hi": 2002000001,
+          "starts": 1000000,
+          "steps": 113177355,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 136100,
+              "start": 2001765077
+            },
+            "longest_odd_block": {
+              "value": 27,
+              "start": 2000223941
+            },
+            "peak_bits": {
+              "value": 673,
+              "start": 2000263193
+            }
+          }
+        },
+        {
+          "lo": 3619000003,
+          "hi": 3621000001,
+          "starts": 1000000,
+          "steps": 114474363,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 110009,
+              "start": 3620050837
+            },
+            "longest_odd_block": {
+              "value": 27,
+              "start": 3620613929
+            },
+            "peak_bits": {
+              "value": 528,
+              "start": 3619804805
+            }
+          }
+        },
+        {
+          "lo": 2203000001,
+          "hi": 2205000001,
+          "starts": 1000001,
+          "steps": 112886881,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 130655,
+              "start": 2204445405
+            },
+            "longest_odd_block": {
+              "value": 38,
+              "start": 2203921237
+            },
+            "peak_bits": {
+              "value": 654,
+              "start": 2203501581
+            }
+          }
+        },
+        {
+          "lo": 2198000001,
+          "hi": 2200000001,
+          "starts": 1000001,
+          "steps": 114087321,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 176310,
+              "start": 2198087467
+            },
+            "longest_odd_block": {
+              "value": 28,
+              "start": 2198245263
+            },
+            "peak_bits": {
+              "value": 633,
+              "start": 2198401281
+            }
+          }
+        },
+        {
+          "lo": 2543000001,
+          "hi": 2545000001,
+          "starts": 1000001,
+          "steps": 113997905,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 126828,
+              "start": 2543465379
+            },
+            "longest_odd_block": {
+              "value": 28,
+              "start": 2543360285
+            },
+            "peak_bits": {
+              "value": 950,
+              "start": 2543465379
+            }
+          }
+        },
+        {
+          "lo": 2851000001,
+          "hi": 2853000001,
+          "starts": 1000001,
+          "steps": 112949035,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 111225,
+              "start": 2851704327
+            },
+            "longest_odd_block": {
+              "value": 27,
+              "start": 2852067615
+            },
+            "peak_bits": {
+              "value": 614,
+              "start": 2851538567
+            }
+          }
+        },
+        {
+          "lo": 2915000001,
+          "hi": 2917000001,
+          "starts": 1000001,
+          "steps": 113452482,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 185127,
+              "start": 2915156363
+            },
+            "longest_odd_block": {
+              "value": 27,
+              "start": 2915165721
+            },
+            "peak_bits": {
+              "value": 579,
+              "start": 2916681661
+            }
+          }
+        },
+        {
+          "lo": 3384000001,
+          "hi": 3386000001,
+          "starts": 1000001,
+          "steps": 113495637,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 97605,
+              "start": 3384424365
+            },
+            "longest_odd_block": {
+              "value": 37,
+              "start": 3384295171
+            },
+            "peak_bits": {
+              "value": 597,
+              "start": 3384424365
+            }
+          }
+        },
+        {
+          "lo": 3565000001,
+          "hi": 3567000001,
+          "starts": 1000001,
+          "steps": 114435245,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 92340,
+              "start": 3565424009
+            },
+            "longest_odd_block": {
+              "value": 31,
+              "start": 3565003491
+            },
+            "peak_bits": {
+              "value": 861,
+              "start": 3565424009
+            }
+          }
+        },
+        {
+          "lo": 2700000001,
+          "hi": 2702000001,
+          "starts": 1000001,
+          "steps": 112624085,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 124690,
+              "start": 2701462347
+            },
+            "longest_odd_block": {
+              "value": 28,
+              "start": 2700208069
+            },
+            "peak_bits": {
+              "value": 595,
+              "start": 2701144445
+            }
+          }
+        },
+        {
+          "lo": 3100000001,
+          "hi": 3102000001,
+          "starts": 1000001,
+          "steps": 113515243,
+          "cycles": 0,
+          "unresolved": 0,
+          "records": {
+            "longest_drop": {
+              "value": 161158,
+              "start": 3101893917
+            },
+            "longest_odd_block": {
+              "value": 27,
+              "start": 3100286619
+            },
+            "peak_bits": {
+              "value": 674,
+              "start": 3101287989
+            }
+          }
+        }
+      ],
+      "archive_relpath": "targeted/r371-review/logs/sweep_windows.log"
+    },
+    "totals_archive_relpath": "targeted/r371-escape/logs/sweep_totals.log"
+  }
+}

@@ -1,0 +1,1461 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "box1_start3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box1_start27",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "start3_orbit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "trivial_cycle_1_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "T_1_to_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "min_d_neg1_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "min_d_0_27",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "min_d_pos1_51",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "min_double_d0_93",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "orbit_93_8steps",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rec_s3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rec_s15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s15_prefix12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rec_s49775",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rec_s2915m",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rec_s64",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rec_s64_after_even",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "collatz_27_steps",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_seen",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_blocks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_counts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_seed_qual",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "base_sweep_steps",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "base_sweep_best",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "base_sweep_fallbacks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t2_headline_stop",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t2_headline_peak",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t3_headline_peak",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "headline_fallbacks_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prov_30_pins",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prov_unique_starts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prov_audit_windows",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prov_records_matched",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prov_t3_drop_matches_live",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prov_t3_peak_matches_live",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prov_t3_live_replay_bind",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_pairs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_convergents",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_pow2_exp",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cf_88369_m_cap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_p0_is_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_cells_10_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_p10_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_p11_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poly_rho_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "drift_r6_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "drift_f6_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "drift_c6_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "drift_f15_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "negative_controls_5_of_5",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "cycle_floor_rows": "$13$ & $7$ & $6$ & $88.13$ & Cleared ($L \\le 20$) \\\\\n$296$ & $159$ & $137$ & $20{,}952.13$ & Cleared ($L \\le 400$) \\\\\n$1{,}238$ & $665$ & $573$ & $12{,}574{,}884.79$ & Cleared ($L \\le 3{,}000$) \\\\\n$88{,}369$ & $47{,}468$ & $40{,}901$ & $3{,}585{,}106{,}060.05$ & Cleared ($S$) \\\\\n$177{,}976$ & $95{,}601$ & $82{,}375$ & $3{,}620{,}904{,}121.47$ & Cleared ($S$) \\\\\n$266{,}345$ & $143{,}069$ & $123{,}276$ & $10{,}869{,}697{,}131.22$ & \\textbf{Unsettled floor} \\\\\n$354{,}714$ & $190{,}537$ & $164{,}177$ & $2.438 \\times 10^{12}$ & Unsettled \\\\\n$443{,}083$ & $238{,}005$ & $205{,}078$ & $1.787 \\times 10^{10}$ & Unsettled \\\\",
+    "record_rows": "$3$ & $7$ & $3$ & $6$ & $5$ / $2$ & $3$ & Hand example (Table~\\ref{tab:start3}) \\\\\n$15$ & $12{,}356$ & $6{,}635$ & $12{,}353$ & $135$ / $41$ & $10{,}159$ & Small long-wandering start \\\\\n$49{,}775$ & $50{,}984$ & $27{,}378$ & $38{,}546$ & $241$ / $73$ & $14{,}527$ & Stopping record on $[2, 10^5]$ \\\\\n$2{,}915{,}156{,}363$ & $198{,}333$ & $106{,}519$ & $185{,}127$ & $494$ / $149$ & $114{,}199$ & Upper-tier stopping record \\\\\n$13{,}885{,}776{,}609{,}203{,}266{,}287$ & $33{,}713$ & $18{,}075$ & $17{,}057$ & $257$ / $78$ & $28{,}547$ & $64$-bit $70$-odd-run witness \\\\",
+    "start3_rows": "0 & 3 & 5 & $9^3 = 729 < 48 \\cdot 3^3 = 1{,}296 < 11^3 = 1{,}331$ \\\\\n1 & 5 & 9 & $17^3 = 4{,}913 < 48 \\cdot 5^3 = 6{,}000 < 19^3 = 6{,}859$ \\\\\n2 & 9 & 16 & $31^3 = 29{,}791 < 48 \\cdot 9^3 = 34{,}992 < 33^3 = 35{,}937$ \\\\\n3 & 16 & 8 & even: $16 / 2 = 8$ \\\\\n4 & 8 & 4 & even: $8 / 2 = 4$ \\\\\n5 & 4 & 2 & even: $4 / 2 = 2$ \\\\\n6 & 2 & 1 & even: $2 / 2 = 1$ \\\\\n7 & 1 & 2 & $3^3 = 27 < 48 \\cdot 1^3 = 48 < 5^3 = 125$ \\\\",
+    "sweep_rows": "$2 \\le n \\le 100{,}000$ (all $n$) & Live replay (\\texttt{compute.py}) & $6{,}193{,}555$ steps; max stop $38{,}546$ at $49{,}775$ & Archived live replay \\\\\n$3 \\le n \\le 10^9 + 1$ & Dual C/GMP sweeps & $500{,}000{,}000$ odd starts; $0$ cycles, $0$ unresolved & Historical logs (pinned) \\\\\n$10^9 + 3$ to $2{,}000{,}000{,}001$ & Single C/GMP program & $500{,}000{,}000$ odd starts; $56{,}529{,}921{,}188$ steps & Historical logs (pinned) \\\\\n$2{,}000{,}000{,}003$ to $3{,}621{,}000{,}001$ & Upper sweep $+$ $1.36\\%$ audit & $810{,}500{,}000$ odd starts; $91{,}665{,}310{,}959$ steps & Historical logs (pinned) \\\\"
+  },
+  "values": {
+    "base_sweep_steps": {
+      "auxiliary": false,
+      "key": "base_sweep_steps",
+      "note": "Total stopping steps on 2..100,000",
+      "ratio": null,
+      "raw": "6193555",
+      "tex": "6{,}193{,}555",
+      "word": null
+    },
+    "bench_c_cbrt6_coin": {
+      "auxiliary": true,
+      "key": "bench_c_cbrt6_coin",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.04795",
+      "tex": "-0.04795",
+      "word": null
+    },
+    "bench_c_cbrt6_drift": {
+      "auxiliary": true,
+      "key": "bench_c_cbrt6_drift",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.04600",
+      "tex": "-0.04600",
+      "word": null
+    },
+    "bench_f_cbrt6_coin": {
+      "auxiliary": true,
+      "key": "bench_f_cbrt6_coin",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.04795",
+      "tex": "-0.04795",
+      "word": null
+    },
+    "bench_f_cbrt6_drift": {
+      "auxiliary": true,
+      "key": "bench_f_cbrt6_drift",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.04429",
+      "tex": "-0.04429",
+      "word": null
+    },
+    "bench_f_qtrt15_coin": {
+      "auxiliary": true,
+      "key": "bench_f_qtrt15_coin",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.00807",
+      "tex": "-0.00807",
+      "word": null
+    },
+    "bench_f_qtrt15_drift": {
+      "auxiliary": true,
+      "key": "bench_f_qtrt15_drift",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.00701",
+      "tex": "-0.00701",
+      "word": null
+    },
+    "bench_f_sqrt2_coin": {
+      "auxiliary": true,
+      "key": "bench_f_sqrt2_coin",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.17329",
+      "tex": "-0.17329",
+      "word": null
+    },
+    "bench_f_sqrt2_drift": {
+      "auxiliary": true,
+      "key": "bench_f_sqrt2_drift",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.23244",
+      "tex": "-0.23244",
+      "word": null
+    },
+    "bench_f_sqrt3_coin": {
+      "auxiliary": true,
+      "key": "bench_f_sqrt3_coin",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.07192",
+      "tex": "-0.07192",
+      "word": null
+    },
+    "bench_f_sqrt3_drift": {
+      "auxiliary": true,
+      "key": "bench_f_sqrt3_drift",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.07984",
+      "tex": "-0.07984",
+      "word": null
+    },
+    "bench_r_cbrt5_coin": {
+      "auxiliary": true,
+      "key": "bench_r_cbrt5_coin",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.07833",
+      "tex": "-0.07833",
+      "word": null
+    },
+    "bench_r_cbrt5_drift": {
+      "auxiliary": true,
+      "key": "bench_r_cbrt5_drift",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.08192",
+      "tex": "-0.08192",
+      "word": null
+    },
+    "bench_r_cbrt6_coin": {
+      "auxiliary": true,
+      "key": "bench_r_cbrt6_coin",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.04795",
+      "tex": "-0.04795",
+      "word": null
+    },
+    "bench_r_cbrt6_drift": {
+      "auxiliary": true,
+      "key": "bench_r_cbrt6_drift",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.00657",
+      "tex": "-0.00657",
+      "word": null
+    },
+    "bench_r_cbrt7_coin": {
+      "auxiliary": true,
+      "key": "bench_r_cbrt7_coin",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.02226",
+      "tex": "-0.02226",
+      "word": null
+    },
+    "bench_r_cbrt7_drift": {
+      "auxiliary": true,
+      "key": "bench_r_cbrt7_drift",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.02592",
+      "tex": "-0.02592",
+      "word": null
+    },
+    "bench_r_phi_coin": {
+      "auxiliary": true,
+      "key": "bench_r_phi_coin",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.10597",
+      "tex": "-0.10597",
+      "word": null
+    },
+    "bench_r_phi_drift": {
+      "auxiliary": true,
+      "key": "bench_r_phi_drift",
+      "note": "",
+      "ratio": null,
+      "raw": "-0.19008",
+      "tex": "-0.19008",
+      "word": null
+    },
+    "beta_10d": {
+      "auxiliary": false,
+      "key": "beta_10d",
+      "note": "10-decimal approximation of 6^(1/3)",
+      "ratio": null,
+      "raw": "1.8171205928",
+      "tex": "1.8171205928",
+      "word": null
+    },
+    "census_blocks": {
+      "auxiliary": false,
+      "key": "census_blocks",
+      "note": "Distinct visited three-odd-step block starts",
+      "ratio": null,
+      "raw": "60569",
+      "tex": "60{,}569",
+      "word": "sixty thousand five hundred sixty-nine"
+    },
+    "census_d_0": {
+      "auxiliary": false,
+      "key": "census_d_0",
+      "note": "Block count at d=+0",
+      "ratio": null,
+      "raw": "20891",
+      "tex": "20{,}891",
+      "word": "twenty thousand eight hundred ninety-one"
+    },
+    "census_d_m1": {
+      "auxiliary": false,
+      "key": "census_d_m1",
+      "note": "Block count at d=-1",
+      "ratio": null,
+      "raw": "16876",
+      "tex": "16{,}876",
+      "word": "sixteen thousand eight hundred seventy-six"
+    },
+    "census_d_m2": {
+      "auxiliary": false,
+      "key": "census_d_m2",
+      "note": "Block count at d=-2",
+      "ratio": null,
+      "raw": "2935",
+      "tex": "2{,}935",
+      "word": "two thousand nine hundred thirty-five"
+    },
+    "census_d_m3": {
+      "auxiliary": false,
+      "key": "census_d_m3",
+      "note": "Block count at d=-3",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "census_d_p1": {
+      "auxiliary": false,
+      "key": "census_d_p1",
+      "note": "Block count at d=+1",
+      "ratio": null,
+      "raw": "16918",
+      "tex": "16{,}918",
+      "word": "sixteen thousand nine hundred eighteen"
+    },
+    "census_d_p2": {
+      "auxiliary": false,
+      "key": "census_d_p2",
+      "note": "Block count at d=+2",
+      "ratio": null,
+      "raw": "2909",
+      "tex": "2{,}909",
+      "word": "two thousand nine hundred nine"
+    },
+    "census_d_p3": {
+      "auxiliary": false,
+      "key": "census_d_p3",
+      "note": "Block count at d=+3",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "census_pct_0": {
+      "auxiliary": false,
+      "key": "census_pct_0",
+      "note": "Percentage at d=+0",
+      "ratio": null,
+      "raw": "34.49",
+      "tex": "34.49",
+      "word": null
+    },
+    "census_pct_0_1d": {
+      "auxiliary": false,
+      "key": "census_pct_0_1d",
+      "note": "1-decimal share at d=0",
+      "ratio": null,
+      "raw": "34.5",
+      "tex": "34.5",
+      "word": null
+    },
+    "census_pct_even": {
+      "auxiliary": false,
+      "key": "census_pct_even",
+      "note": "Even offset share",
+      "ratio": null,
+      "raw": "44.14",
+      "tex": "44.14",
+      "word": null
+    },
+    "census_pct_m1": {
+      "auxiliary": false,
+      "key": "census_pct_m1",
+      "note": "Percentage at d=-1",
+      "ratio": null,
+      "raw": "27.86",
+      "tex": "27.86",
+      "word": null
+    },
+    "census_pct_m2": {
+      "auxiliary": false,
+      "key": "census_pct_m2",
+      "note": "Percentage at d=-2",
+      "ratio": null,
+      "raw": "4.85",
+      "tex": "4.85",
+      "word": null
+    },
+    "census_pct_m3": {
+      "auxiliary": false,
+      "key": "census_pct_m3",
+      "note": "Percentage at d=-3",
+      "ratio": null,
+      "raw": "0.01",
+      "tex": "0.01",
+      "word": null
+    },
+    "census_pct_odd": {
+      "auxiliary": false,
+      "key": "census_pct_odd",
+      "note": "Odd offset share",
+      "ratio": null,
+      "raw": "55.86",
+      "tex": "55.86",
+      "word": null
+    },
+    "census_pct_odd_1d": {
+      "auxiliary": false,
+      "key": "census_pct_odd_1d",
+      "note": "1-decimal odd offset share",
+      "ratio": null,
+      "raw": "55.9",
+      "tex": "55.9",
+      "word": null
+    },
+    "census_pct_p1": {
+      "auxiliary": false,
+      "key": "census_pct_p1",
+      "note": "Percentage at d=+1",
+      "ratio": null,
+      "raw": "27.93",
+      "tex": "27.93",
+      "word": null
+    },
+    "census_pct_p2": {
+      "auxiliary": false,
+      "key": "census_pct_p2",
+      "note": "Percentage at d=+2",
+      "ratio": null,
+      "raw": "4.80",
+      "tex": "4.80",
+      "word": null
+    },
+    "census_pct_p3": {
+      "auxiliary": false,
+      "key": "census_pct_p3",
+      "note": "Percentage at d=+3",
+      "ratio": null,
+      "raw": "0.05",
+      "tex": "0.05",
+      "word": null
+    },
+    "census_pct_pm2_1d": {
+      "auxiliary": false,
+      "key": "census_pct_pm2_1d",
+      "note": "d=+-2 share",
+      "ratio": null,
+      "raw": "9.6",
+      "tex": "9.6",
+      "word": null
+    },
+    "census_seen": {
+      "auxiliary": false,
+      "key": "census_seen",
+      "note": "Distinct visited integers before 1 from odd 3..20,001",
+      "ratio": null,
+      "raw": "404820",
+      "tex": "404{,}820",
+      "word": "four hundred four thousand eight hundred twenty"
+    },
+    "cf_266345_B_sci": {
+      "auxiliary": false,
+      "key": "cf_266345_B_sci",
+      "note": "B(143069, 123276) / 10^10",
+      "ratio": null,
+      "raw": "1.0870",
+      "tex": "1.0870",
+      "word": null
+    },
+    "cf_88369_B_sci": {
+      "auxiliary": false,
+      "key": "cf_88369_B_sci",
+      "note": "B(47468, 40901) / 10^9",
+      "ratio": null,
+      "raw": "3.5851",
+      "tex": "3.5851",
+      "word": null
+    },
+    "cf_88369_m_cap": {
+      "auxiliary": false,
+      "key": "cf_88369_m_cap",
+      "note": "Strict integer upper bound ceil(B(47468, 40901))",
+      "ratio": null,
+      "raw": "3585106061",
+      "tex": "3{,}585{,}106{,}061",
+      "word": null
+    },
+    "cf_pow2_exp": {
+      "auxiliary": false,
+      "key": "cf_pow2_exp",
+      "note": "Exponent 3b - a in 3^143069 ~= 2^226759",
+      "ratio": null,
+      "raw": "226759",
+      "tex": "226{,}759",
+      "word": "two hundred twenty-six thousand seven hundred fifty-nine"
+    },
+    "cf_semi_B": {
+      "auxiliary": false,
+      "key": "cf_semi_B",
+      "note": "Critical semiconvergent B(a,b)",
+      "ratio": null,
+      "raw": "3{,}620{,}904{,}121.47",
+      "tex": "3{,}620{,}904{,}121.47",
+      "word": null
+    },
+    "cf_semi_L": {
+      "auxiliary": false,
+      "key": "cf_semi_L",
+      "note": "Critical semiconvergent length 177,976",
+      "ratio": null,
+      "raw": "177976",
+      "tex": "177{,}976",
+      "word": "one hundred seventy-seven thousand nine hundred seventy-six"
+    },
+    "cf_semi_a": {
+      "auxiliary": false,
+      "key": "cf_semi_a",
+      "note": "Critical semiconvergent odd count 95,601",
+      "ratio": null,
+      "raw": "95601",
+      "tex": "95{,}601",
+      "word": "ninety-five thousand six hundred one"
+    },
+    "cf_semi_b": {
+      "auxiliary": false,
+      "key": "cf_semi_b",
+      "note": "Critical semiconvergent halving count 82,375",
+      "ratio": null,
+      "raw": "82375",
+      "tex": "82{,}375",
+      "word": "eighty-two thousand three hundred seventy-five"
+    },
+    "coin_drift_4d": {
+      "auxiliary": false,
+      "key": "coin_drift_4d",
+      "note": "4-decimal coin-flip drift",
+      "ratio": null,
+      "raw": "-0.0479",
+      "tex": "-0.0479",
+      "word": null
+    },
+    "coin_drift_5d": {
+      "auxiliary": false,
+      "key": "coin_drift_5d",
+      "note": "Coin-flip drift (ln beta - ln 2)/2",
+      "ratio": null,
+      "raw": "-0.04795",
+      "tex": "-0.04795",
+      "word": null
+    },
+    "collatz_27_steps": {
+      "auxiliary": false,
+      "key": "collatz_27_steps",
+      "note": "Classical Collatz steps from 27 to 1",
+      "ratio": null,
+      "raw": "111",
+      "tex": "111",
+      "word": "one hundred eleven"
+    },
+    "collatz_drift_5d": {
+      "auxiliary": false,
+      "key": "collatz_drift_5d",
+      "note": "Classical Collatz drift (ln 3 - 2 ln 2)/3",
+      "ratio": null,
+      "raw": "-0.09589",
+      "tex": "-0.09589",
+      "word": null
+    },
+    "controls": {
+      "auxiliary": false,
+      "key": "controls",
+      "note": "All five negative-mutation controls pass",
+      "ratio": "5/5",
+      "raw": "5/5",
+      "tex": "5/5",
+      "word": null
+    },
+    "d_bound_4d": {
+      "auxiliary": false,
+      "key": "d_bound_4d",
+      "note": "Numerical (beta^2 + beta + 1)/2",
+      "ratio": null,
+      "raw": "3.0595",
+      "tex": "3.0595",
+      "word": null
+    },
+    "drift_c6_val": {
+      "auxiliary": false,
+      "key": "drift_c6_val",
+      "note": "Measured drift of ceil(n*6^(1/3))",
+      "ratio": null,
+      "raw": "-0.04600",
+      "tex": "-0.04600",
+      "word": null
+    },
+    "drift_f15_beta": {
+      "auxiliary": false,
+      "key": "drift_f15_beta",
+      "note": "15^(1/4) value",
+      "ratio": null,
+      "raw": "1.96799",
+      "tex": "1.96799",
+      "word": null
+    },
+    "drift_f15_coin": {
+      "auxiliary": false,
+      "key": "drift_f15_coin",
+      "note": "Coin-flip drift of floor(n*15^(1/4))",
+      "ratio": null,
+      "raw": "-0.00807",
+      "tex": "-0.00807",
+      "word": null
+    },
+    "drift_f15_val": {
+      "auxiliary": false,
+      "key": "drift_f15_val",
+      "note": "Measured drift of floor(n*15^(1/4))",
+      "ratio": null,
+      "raw": "-0.00701",
+      "tex": "-0.00701",
+      "word": null
+    },
+    "drift_f6_val": {
+      "auxiliary": false,
+      "key": "drift_f6_val",
+      "note": "Measured drift of floor(n*6^(1/3))",
+      "ratio": null,
+      "raw": "-0.04429",
+      "tex": "-0.04429",
+      "word": null
+    },
+    "drift_r6_bal_margin": {
+      "auxiliary": false,
+      "key": "drift_r6_bal_margin",
+      "note": "Exact 4-decimal distance below zero-drift balance threshold",
+      "ratio": null,
+      "raw": "0.0051",
+      "tex": "0.0051",
+      "word": null
+    },
+    "drift_r6_coin_ratio": {
+      "auxiliary": false,
+      "key": "drift_r6_coin_ratio",
+      "note": "Ratio of coin-flip drift to measured 3,000-bit drift",
+      "ratio": null,
+      "raw": "7.3",
+      "tex": "7.3",
+      "word": null
+    },
+    "drift_r6_collatz_ratio": {
+      "auxiliary": false,
+      "key": "drift_r6_collatz_ratio",
+      "note": "Ratio of Collatz drift to measured 3,000-bit drift",
+      "ratio": null,
+      "raw": "14.6",
+      "tex": "14.6",
+      "word": null
+    },
+    "drift_r6_gap": {
+      "auxiliary": false,
+      "key": "drift_r6_gap",
+      "note": "Gap from coin-flip baseline for round(n*6^(1/3))",
+      "ratio": null,
+      "raw": "0.041",
+      "tex": "0.041",
+      "word": null
+    },
+    "drift_r6_odd_4d": {
+      "auxiliary": false,
+      "key": "drift_r6_odd_4d",
+      "note": "4-decimal measured odd share on 3,000-bit benchmark",
+      "ratio": null,
+      "raw": "0.5321",
+      "tex": "0.5321",
+      "word": null
+    },
+    "drift_r6_odd_5d": {
+      "auxiliary": false,
+      "key": "drift_r6_odd_5d",
+      "note": "Measured odd share on 3,000-bit benchmark",
+      "ratio": null,
+      "raw": "0.53206",
+      "tex": "0.53206",
+      "word": null
+    },
+    "drift_r6_se": {
+      "auxiliary": false,
+      "key": "drift_r6_se",
+      "note": "Standard error of 3,000-bit drift",
+      "ratio": null,
+      "raw": "0.00076",
+      "tex": "0.00076",
+      "word": null
+    },
+    "drift_r6_val": {
+      "auxiliary": false,
+      "key": "drift_r6_val",
+      "note": "Measured parity-derived drift of round(n*6^(1/3))",
+      "ratio": null,
+      "raw": "-0.00657",
+      "tex": "-0.00657",
+      "word": null
+    },
+    "drift_r6_val_4d": {
+      "auxiliary": false,
+      "key": "drift_r6_val_4d",
+      "note": "4-decimal measured drift of round(n*6^(1/3))",
+      "ratio": null,
+      "raw": "-0.0066",
+      "tex": "-0.0066",
+      "word": null
+    },
+    "drift_sib_gap_hi": {
+      "auxiliary": false,
+      "key": "drift_sib_gap_hi",
+      "note": "Maximum sibling gap from coin-flip",
+      "ratio": null,
+      "raw": "0.004",
+      "tex": "0.004",
+      "word": null
+    },
+    "drift_sib_gap_lo": {
+      "auxiliary": false,
+      "key": "drift_sib_gap_lo",
+      "note": "Minimum sibling gap from coin-flip",
+      "ratio": null,
+      "raw": "0.002",
+      "tex": "0.002",
+      "word": null
+    },
+    "ln2_5d": {
+      "auxiliary": false,
+      "key": "ln2_5d",
+      "note": "ln 2",
+      "ratio": null,
+      "raw": "0.69315",
+      "tex": "0.69315",
+      "word": null
+    },
+    "ln_beta_5d": {
+      "auxiliary": false,
+      "key": "ln_beta_5d",
+      "note": "ln(6^(1/3))",
+      "ratio": null,
+      "raw": "0.59725",
+      "tex": "0.59725",
+      "word": null
+    },
+    "non_near_cap": {
+      "auxiliary": false,
+      "key": "non_near_cap",
+      "note": "Upper bound on non-nearest-b m for a <= 266,344",
+      "ratio": null,
+      "raw": "212000",
+      "tex": "212{,}000",
+      "word": "two hundred twelve thousand"
+    },
+    "non_near_const": {
+      "auxiliary": false,
+      "key": "non_near_const",
+      "note": "Upper bound on 1/(2 beta)",
+      "ratio": null,
+      "raw": "0.28",
+      "tex": "0.28",
+      "word": null
+    },
+    "non_near_slope": {
+      "auxiliary": false,
+      "key": "non_near_slope",
+      "note": "Upper bound on 1/(beta ln 2)",
+      "ratio": null,
+      "raw": "0.80",
+      "tex": "0.80",
+      "word": null
+    },
+    "p_bal_5d": {
+      "auxiliary": false,
+      "key": "p_bal_5d",
+      "note": "Zero-drift odd share ln 2 / (ln 2 + ln beta)",
+      "ratio": null,
+      "raw": "0.53716",
+      "tex": "0.53716",
+      "word": null
+    },
+    "poly_intercept_abs": {
+      "auxiliary": false,
+      "key": "poly_intercept_abs",
+      "note": "Magnitude of heuristic record-run intercept from p_11",
+      "ratio": null,
+      "raw": "0.44",
+      "tex": "0.44",
+      "word": null
+    },
+    "poly_rho": {
+      "auxiliary": false,
+      "key": "poly_rho",
+      "note": "Exact Q(beta) finite-depth area ratio p_11 / p_10 (5 decimals)",
+      "ratio": null,
+      "raw": "0.53308",
+      "tex": "0.53308",
+      "word": null
+    },
+    "poly_slope": {
+      "auxiliary": false,
+      "key": "poly_slope",
+      "note": "Heuristic record-run slope 1 / log2(p_10 / p_11)",
+      "ratio": null,
+      "raw": "1.10182",
+      "tex": "1.10182",
+      "word": null
+    },
+    "prov_n_logs": {
+      "auxiliary": false,
+      "key": "prov_n_logs",
+      "note": "Historical sweep logs pinned in sweep-provenance.json",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "prov_n_pinned": {
+      "auxiliary": false,
+      "key": "prov_n_pinned",
+      "note": "SHA-256-pinned historical files in sweep-provenance.json",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "prov_n_progs": {
+      "auxiliary": false,
+      "key": "prov_n_progs",
+      "note": "Historical C/GMP programs pinned in sweep-provenance.json",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "prov_records_ratio": {
+      "auxiliary": false,
+      "key": "prov_records_ratio",
+      "note": "Chunk-to-window record matches",
+      "ratio": "6/6",
+      "raw": "6/6",
+      "tex": "6/6",
+      "word": null
+    },
+    "prov_t1_chunks": {
+      "auxiliary": false,
+      "key": "prov_t1_chunks",
+      "note": "Primary Tier 1 chunks",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "prov_t1_mid_starts": {
+      "auxiliary": false,
+      "key": "prov_t1_mid_starts",
+      "note": "Tier 1 middle recheck odd starts",
+      "ratio": null,
+      "raw": "449500000",
+      "tex": "449{,}500{,}000",
+      "word": null
+    },
+    "prov_t1_mid_steps": {
+      "auxiliary": false,
+      "key": "prov_t1_mid_steps",
+      "note": "Tier 1 middle recheck steps",
+      "ratio": null,
+      "raw": "50784004995",
+      "tex": "50{,}784{,}004{,}995",
+      "word": null
+    },
+    "prov_t1_starts": {
+      "auxiliary": false,
+      "key": "prov_t1_starts",
+      "note": "Tier 1 odd starts 3..10^9+1",
+      "ratio": null,
+      "raw": "500000000",
+      "tex": "500{,}000{,}000",
+      "word": null
+    },
+    "prov_t2_starts": {
+      "auxiliary": false,
+      "key": "prov_t2_starts",
+      "note": "Tier 2 odd starts",
+      "ratio": null,
+      "raw": "500000000",
+      "tex": "500{,}000{,}000",
+      "word": null
+    },
+    "prov_t2_steps": {
+      "auxiliary": false,
+      "key": "prov_t2_steps",
+      "note": "Tier 2 total steps",
+      "ratio": null,
+      "raw": "56529921188",
+      "tex": "56{,}529{,}921{,}188",
+      "word": null
+    },
+    "prov_t3_peak_bits": {
+      "auxiliary": false,
+      "key": "prov_t3_peak_bits",
+      "note": "Tier 3 peak bit length",
+      "ratio": null,
+      "raw": "950",
+      "tex": "950",
+      "word": "nine hundred fifty"
+    },
+    "prov_t3_peak_start": {
+      "auxiliary": false,
+      "key": "prov_t3_peak_start",
+      "note": "Tier 3 peak start",
+      "ratio": null,
+      "raw": "2543465379",
+      "tex": "2{,}543{,}465{,}379",
+      "word": null
+    },
+    "prov_t3_starts": {
+      "auxiliary": false,
+      "key": "prov_t3_starts",
+      "note": "Tier 3 odd starts",
+      "ratio": null,
+      "raw": "810500000",
+      "tex": "810{,}500{,}000",
+      "word": null
+    },
+    "prov_t3_steps": {
+      "auxiliary": false,
+      "key": "prov_t3_steps",
+      "note": "Tier 3 total steps",
+      "ratio": null,
+      "raw": "91665310959",
+      "tex": "91{,}665{,}310{,}959",
+      "word": null
+    },
+    "prov_total_unique": {
+      "auxiliary": false,
+      "key": "prov_total_unique",
+      "note": "Total unique odd starts 3..3,621,000,001",
+      "ratio": null,
+      "raw": "1810500000",
+      "tex": "1{,}810{,}500{,}000",
+      "word": null
+    },
+    "prov_win_count": {
+      "auxiliary": false,
+      "key": "prov_win_count",
+      "note": "Independent pairwise-disjoint audit windows",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "prov_win_pct": {
+      "auxiliary": false,
+      "key": "prov_win_pct",
+      "note": "Audit sample percentage (2 decimals)",
+      "ratio": null,
+      "raw": "1.36",
+      "tex": "1.36",
+      "word": null
+    },
+    "prov_win_starts": {
+      "auxiliary": false,
+      "key": "prov_win_starts",
+      "note": "Total audit-window odd starts",
+      "ratio": null,
+      "raw": "11000009",
+      "tex": "11{,}000{,}009",
+      "word": null
+    },
+    "prov_win_steps": {
+      "auxiliary": false,
+      "key": "prov_win_steps",
+      "note": "Total audit-window steps",
+      "ratio": null,
+      "raw": "1249095552",
+      "tex": "1{,}249{,}095{,}552",
+      "word": null
+    },
+    "s15_collatz27_ratio": {
+      "auxiliary": false,
+      "key": "s15_collatz27_ratio",
+      "note": "Ratio of start-15 steps to classical Collatz 27 steps",
+      "ratio": null,
+      "raw": "111.3",
+      "tex": "111.3",
+      "word": null
+    },
+    "s15_odd": {
+      "auxiliary": false,
+      "key": "s15_odd",
+      "note": "Odd steps to 1 for start 15",
+      "ratio": null,
+      "raw": "6635",
+      "tex": "6{,}635",
+      "word": "six thousand six hundred thirty-five"
+    },
+    "s15_peak_bits": {
+      "auxiliary": false,
+      "key": "s15_peak_bits",
+      "note": "Peak bit length for start 15",
+      "ratio": null,
+      "raw": "135",
+      "tex": "135",
+      "word": "one hundred thirty-five"
+    },
+    "s15_peak_digits": {
+      "auxiliary": false,
+      "key": "s15_peak_digits",
+      "note": "Peak decimal digit count for start 15",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "s15_peak_exact": {
+      "auxiliary": false,
+      "key": "s15_peak_exact",
+      "note": "Exact peak integer of start 15",
+      "ratio": null,
+      "raw": "25944260013186661896399793144320345058518",
+      "tex": "25{,}944{,}260{,}013{,}186{,}661{,}896{,}399{,}793{,}144{,}320{,}345{,}058{,}518",
+      "word": null
+    },
+    "s15_peak_exp": {
+      "auxiliary": false,
+      "key": "s15_peak_exp",
+      "note": "Peak power-of-10 exponent for start 15",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "s15_peak_mant": {
+      "auxiliary": false,
+      "key": "s15_peak_mant",
+      "note": "Peak mantissa for start 15",
+      "ratio": null,
+      "raw": "2.5944",
+      "tex": "2.5944",
+      "word": null
+    },
+    "s15_peak_step": {
+      "auxiliary": false,
+      "key": "s15_peak_step",
+      "note": "Peak step index for start 15",
+      "ratio": null,
+      "raw": "10159",
+      "tex": "10{,}159",
+      "word": "ten thousand one hundred fifty-nine"
+    },
+    "s15_steps": {
+      "auxiliary": false,
+      "key": "s15_steps",
+      "note": "Total steps to 1 for start 15",
+      "ratio": null,
+      "raw": "12356",
+      "tex": "12{,}356",
+      "word": "twelve thousand three hundred fifty-six"
+    },
+    "s15_stop": {
+      "auxiliary": false,
+      "key": "s15_stop",
+      "note": "Stopping time for start 15",
+      "ratio": null,
+      "raw": "12353",
+      "tex": "12{,}353",
+      "word": "twelve thousand three hundred fifty-three"
+    },
+    "s29_odd": {
+      "auxiliary": false,
+      "key": "s29_odd",
+      "note": "Odd steps for 2,915,156,363",
+      "ratio": null,
+      "raw": "106519",
+      "tex": "106{,}519",
+      "word": "one hundred six thousand five hundred nineteen"
+    },
+    "s29_peak_bits": {
+      "auxiliary": false,
+      "key": "s29_peak_bits",
+      "note": "Peak bit length for 2,915,156,363",
+      "ratio": null,
+      "raw": "494",
+      "tex": "494",
+      "word": "four hundred ninety-four"
+    },
+    "s29_peak_digits": {
+      "auxiliary": false,
+      "key": "s29_peak_digits",
+      "note": "Peak decimal digits for 2,915,156,363",
+      "ratio": null,
+      "raw": "149",
+      "tex": "149",
+      "word": "one hundred forty-nine"
+    },
+    "s29_peak_step": {
+      "auxiliary": false,
+      "key": "s29_peak_step",
+      "note": "Peak step for 2,915,156,363",
+      "ratio": null,
+      "raw": "114199",
+      "tex": "114{,}199",
+      "word": "one hundred fourteen thousand one hundred ninety-nine"
+    },
+    "s29_start": {
+      "auxiliary": false,
+      "key": "s29_start",
+      "note": "Upper-tier stopping record start",
+      "ratio": null,
+      "raw": "2915156363",
+      "tex": "2{,}915{,}156{,}363",
+      "word": null
+    },
+    "s29_steps": {
+      "auxiliary": false,
+      "key": "s29_steps",
+      "note": "Total steps to 1 for 2,915,156,363",
+      "ratio": null,
+      "raw": "198333",
+      "tex": "198{,}333",
+      "word": "one hundred ninety-eight thousand three hundred thirty-three"
+    },
+    "s29_stop": {
+      "auxiliary": false,
+      "key": "s29_stop",
+      "note": "Stopping time for 2,915,156,363",
+      "ratio": null,
+      "raw": "185127",
+      "tex": "185{,}127",
+      "word": "one hundred eighty-five thousand one hundred twenty-seven"
+    },
+    "s49_odd": {
+      "auxiliary": false,
+      "key": "s49_odd",
+      "note": "Odd steps for 49,775",
+      "ratio": null,
+      "raw": "27378",
+      "tex": "27{,}378",
+      "word": "twenty-seven thousand three hundred seventy-eight"
+    },
+    "s49_peak_bits": {
+      "auxiliary": false,
+      "key": "s49_peak_bits",
+      "note": "Peak bit length for 49,775",
+      "ratio": null,
+      "raw": "241",
+      "tex": "241",
+      "word": "two hundred forty-one"
+    },
+    "s49_peak_step": {
+      "auxiliary": false,
+      "key": "s49_peak_step",
+      "note": "Peak step for 49,775",
+      "ratio": null,
+      "raw": "14527",
+      "tex": "14{,}527",
+      "word": "fourteen thousand five hundred twenty-seven"
+    },
+    "s49_start": {
+      "auxiliary": false,
+      "key": "s49_start",
+      "note": "Longest stopping-time start in 2..100,000",
+      "ratio": null,
+      "raw": "49775",
+      "tex": "49{,}775",
+      "word": "forty-nine thousand seven hundred seventy-five"
+    },
+    "s49_steps": {
+      "auxiliary": false,
+      "key": "s49_steps",
+      "note": "Total steps to 1 for 49,775",
+      "ratio": null,
+      "raw": "50984",
+      "tex": "50{,}984",
+      "word": "fifty thousand nine hundred eighty-four"
+    },
+    "s49_stop": {
+      "auxiliary": false,
+      "key": "s49_stop",
+      "note": "Stopping time for 49,775",
+      "ratio": null,
+      "raw": "38546",
+      "tex": "38{,}546",
+      "word": "thirty-eight thousand five hundred forty-six"
+    },
+    "s64_after_bits": {
+      "auxiliary": false,
+      "key": "s64_after_bits",
+      "note": "Bit length after 70 consecutive odd steps",
+      "ratio": null,
+      "raw": "124",
+      "tex": "124",
+      "word": "one hundred twenty-four"
+    },
+    "s64_peak_bits": {
+      "auxiliary": false,
+      "key": "s64_peak_bits",
+      "note": "Peak bit length for 64-bit witness",
+      "ratio": null,
+      "raw": "257",
+      "tex": "257",
+      "word": "two hundred fifty-seven"
+    },
+    "s64_peak_step": {
+      "auxiliary": false,
+      "key": "s64_peak_step",
+      "note": "Peak step for 64-bit witness",
+      "ratio": null,
+      "raw": "28547",
+      "tex": "28{,}547",
+      "word": "twenty-eight thousand five hundred forty-seven"
+    },
+    "s64_run": {
+      "auxiliary": false,
+      "key": "s64_run",
+      "note": "Initial consecutive odd-step run length",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "s64_start": {
+      "auxiliary": false,
+      "key": "s64_start",
+      "note": "64-bit 70-odd-run witness",
+      "ratio": null,
+      "raw": "13885776609203266287",
+      "tex": "13{,}885{,}776{,}609{,}203{,}266{,}287",
+      "word": null
+    },
+    "s64_steps": {
+      "auxiliary": false,
+      "key": "s64_steps",
+      "note": "Total steps to 1 for 64-bit witness",
+      "ratio": null,
+      "raw": "33713",
+      "tex": "33{,}713",
+      "word": "thirty-three thousand seven hundred thirteen"
+    },
+    "seed_d0": {
+      "auxiliary": false,
+      "key": "seed_d0",
+      "note": "Qualifying odd seeds in 3..20,001 with d=0",
+      "ratio": null,
+      "raw": "758",
+      "tex": "758",
+      "word": "seven hundred fifty-eight"
+    },
+    "seed_d0_pct": {
+      "auxiliary": false,
+      "key": "seed_d0_pct",
+      "note": "Percentage of qualifying seeds with d=0",
+      "ratio": null,
+      "raw": "30.07",
+      "tex": "30.07",
+      "word": null
+    },
+    "seed_qual": {
+      "auxiliary": false,
+      "key": "seed_qual",
+      "note": "Qualifying odd seeds in 3..20,001",
+      "ratio": null,
+      "raw": "2521",
+      "tex": "2{,}521",
+      "word": "two thousand five hundred twenty-one"
+    },
+    "t2_headline_peak_digits": {
+      "auxiliary": false,
+      "key": "t2_headline_peak_digits",
+      "note": "Tier 2 headline peak digits at 1,449,917,797",
+      "ratio": null,
+      "raw": "243",
+      "tex": "243",
+      "word": "two hundred forty-three"
+    },
+    "t2_headline_stop": {
+      "auxiliary": false,
+      "key": "t2_headline_stop",
+      "note": "Tier 2 headline stopping time at 1,089,006,337",
+      "ratio": null,
+      "raw": "176913",
+      "tex": "176{,}913",
+      "word": "one hundred seventy-six thousand nine hundred thirteen"
+    }
+  }
+}
