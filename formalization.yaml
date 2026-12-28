@@ -194,6 +194,43 @@ sources:
     note: >-
       Neighbouring textbook source whose search snippet mentions a Collatz-type conjecture and a
       rounding function; the book itself was not read.
+  - title: "The Collatz conjecture and De Bruijn graphs"
+    authors:
+      - "Thijs Laarhoven"
+      - "Benne de Weger"
+    id: "https://doi.org/10.1016/j.indag.2013.03.003"
+    type: paper
+    location: "Indag. Math. 24(4) (2013), 971-983 (arXiv:1209.3495)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Graphs of the 3n+1 function on congruence classes. Related work named in the companion paper; not used in the Lean development."
+  - title: "A geometric approach to divergent points of higher dimensional Collatz mappings"
+    authors:
+      - "Steffen Kionke"
+    id: "https://doi.org/10.1007/s00605-016-0947-4"
+    type: paper
+    location: "Monatsh. Math. 182 (2017), 851-863 (arXiv:1511.05893)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Generalized Collatz mappings on free abelian groups of finite rank and cones of divergent points. Related work named in the companion paper; not used in the Lean development."
+  - title: "Up or down by half: a family of Collatz-type maps"
+    authors:
+      - "Oleg Vasilyev"
+    id: "https://arxiv.org/abs/2611.10311"
+    type: paper
+    location: "arXiv:2611.10311 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Collatz-type maps going up by about 3/2 or down by half at chosen integers. Related work named in the companion paper; not used in the Lean development."
+  - title: "Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph"
+    authors:
+      - "Oleg Vasilyev"
+    id: "https://arxiv.org/abs/2611.20344"
+    type: paper
+    location: "arXiv:2611.20344 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read. Maps sending x to ceil(3x/2) or ceil(x/2), and the up-down graph. Related work named in the companion paper; not used in the Lean development."
 
 status:
   scope: >-
