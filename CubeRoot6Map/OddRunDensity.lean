@@ -15,7 +15,18 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Group.LIntegral
 import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Tactic
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Fixed-Length Odd-Run Density Law (Theorem 5)
@@ -30,19 +41,21 @@ For an odd integer `n ≥ 1`, let `HasOddRun n r` mean that `n, T n, ..., T^[r -
    three-odd-step offsets `d_j = T^[j + 3] n - 6 · T^[j] n` form a word `w : Fin t → OddDigit`
    over `{-3, -1, 1, 3}`, and the rounding errors satisfy `e_{j+3} = 6 e_j + d_{j+1} - β d_j`.
 2. **Convex polygons with at most 6 sides:** Each word `w : Fin t → OddDigit` carves out an open
-   convex cell `cellSet w ⊆ (-1/2, 1/2)^2` equal to the intersection of three open parallel strips
-   (six open half-planes in directions `(1, 0)`, `(0, 1)`, `(β^2, β)`), hence either empty or a
+   convex cell `cellSet w ⊆ (-1/2, 1/2)^2` equal to the intersection of three open strips
+   in distinct directions, each bounded by parallel lines (with respective normals
+   `(1, 0)`, `(0, 1)`, `(β^2, β)`), hence either empty or a
    convex polygon with at most 6 sides. Distinct words produce pairwise disjoint cells, and every
    cell (and hence their finite union `oddRunRegion t = ⋃ w, cellSet w`) has Lebesgue-null
    frontier. For `t = 0`, `oddRunRegion 0 = (-1/2, 1/2)^2` has Euclidean area `p_0 = 1`.
-3. **Area-preserving torus embedding & 2D Weyl equidistribution:** The smooth affine embedding
+3. **Area scaling on the error square and 2D Weyl equidistribution.** The smooth map
    `torusEmbed : (e₀, e₁) ↦ ((1 - e₀)/2, (1 - β e₀ - e₁)/2) mod ℤ^2` maps `[-1/2, 1/2]^2`
-   injectively into `UnitAddTorus (Fin 2)`, scales 2D Lebesgue measure by `1/4`, sends open sets to
-   open sets, preserves null frontiers, and identifies `HasOddRun (2 k + 1) (t + 3)` with
+   injectively into `UnitAddTorus (Fin 2)` and scales area by `1/4` on measurable subsets of
+   this square with measurable images. It sends open sets to open sets, gives the image of
+   `oddRunRegion t` a null frontier, and identifies `HasOddRun (2 k + 1) (t + 3)` with
    `kroneckerPt oddStartX0 betaVec k ∈ torusEmbed '' oddRunRegion t`.
 4. **Main Density Law (`odd_run_density_law`):** Combining `weyl_open_nullFrontier_indicator` with
-   `linIndep_one_beta_betaSq` proves that for every fixed `r ≥ 3`, the natural density of odd
-   positive integers with `run(n) ≥ r` equals `p_{r - 3} / 4` (in particular `1 / 4` for `r = 3`).
+   `linIndep_one_beta_betaSq` proves that for every fixed `r ≥ 3`, the proportion of the first
+   `N` positive odd starts with `run(n) ≥ r` tends to `p_{r - 3} / 4` (in particular `1 / 4` for `r = 3`).
 -/
 
 @[expose] public section
@@ -126,7 +139,8 @@ noncomputable def cellErr {t : ℕ} (w : Fin t → OddDigit) (e₀ e₁ : ℝ) :
   | 2 => wordDigit w 0 - beta ^ 2 * e₀ - beta * e₁
   | m + 3 => 6 * cellErr w e₀ e₁ m + wordDigit w (m + 1) - beta * wordDigit w m
 
-/-- Homogeneous linear part of `cellErr w e₀ e₁ m`, depending only on `m mod 3`. -/
+/-- Homogeneous linear part of `cellErr w e₀ e₁ m`, with the form selected by `m mod 3`
+and scaled by `6 ^ (m / 3)`. -/
 noncomputable def cellLin (m : ℕ) (e₀ e₁ : ℝ) : ℝ :=
   match m % 3 with
   | 0 => (6 : ℝ) ^ (m / 3) * e₀
@@ -232,9 +246,9 @@ theorem oddRunRegion_subset_openErrSquare (t : ℕ) :
     oddRunRegion t ⊆ openErrSquare :=
   Set.iUnion_subset fun w => cellSet_subset_openErrSquare w
 
-/-- Every cell `cellSet w` is the intersection of three open parallel strips (six open half-planes)
-in directions `(1, 0)`, `(0, 1)`, and `(β^2, β)` — hence either empty or a convex polygon with at
-most 6 sides. -/
+/-- Every cell `cellSet w` is the intersection of three open strips in distinct directions,
+each bounded by parallel lines. Their respective normals are `(1, 0)`, `(0, 1)`, and `(β^2, β)`,
+so the cell is either empty or a convex polygon with at most 6 sides. -/
 theorem cellSet_eq_three_strips {t : ℕ} (w : Fin t → OddDigit) :
     ∃ a₀ b₀ a₁ b₁ a₂ b₂ : ℝ,
       cellSet w =
@@ -601,7 +615,7 @@ theorem volume_frontier_oddRunRegion (t : ℕ) :
   refine measure_mono_null hsub ?_
   exact measure_iUnion_null fun w => volume_frontier_cellSet w
 
-/-! ## Section 3: Area-Preserving Torus Embedding `torusEmbed` -/
+/-! ## Section 3: Area scaling by `torusEmbed` on the closed error square -/
 
 /-- Global affine homeomorphism `(e₀, e₁) ↦ ((1 - e₀)/2, (1 - β e₀ - e₁)/2)` with Jacobian `1/4`. -/
 noncomputable def torusShear : (ℝ × ℝ) ≃ₜ (ℝ × ℝ) where
@@ -612,7 +626,8 @@ noncomputable def torusShear : (ℝ × ℝ) ≃ₜ (ℝ × ℝ) where
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- Smooth embedding of the error plane into `UnitAddTorus (Fin 2)`:
+/-- Smooth map of the error plane into `UnitAddTorus (Fin 2)` that embeds the closed error square,
+given by
 `(e₀, e₁) ↦ (((1 - e₀) / 2 : ℝ), ((1 - β e₀ - e₁) / 2 : ℝ)) mod ℤ^2`. -/
 noncomputable def torusEmbed (p : ℝ × ℝ) : UnitAddTorus (Fin 2) :=
   (Homeomorph.piFinTwo (fun _ : Fin 2 => UnitAddCircle)).symm
@@ -706,7 +721,7 @@ private theorem lintegral_comp_one_sub_two_mul (f : ℝ → ℝ≥0∞) :
   rw [h1, hmap, lintegral_smul_measure, lintegral_add_left_eq_self]
   rfl
 
-/-- **Exact `1/4` Area-Preserving Property of `torusEmbed`:**
+/-- **Exact area scaling by `1/4` under `torusEmbed` on the closed error square.**
 For every measurable `A ⊆ [-1/2, 1/2]^2` whose image `torusEmbed '' A` is measurable,
 `torusMeasure (torusEmbed '' A) = (1 / 4) * volume A`. -/
 theorem torusMeasure_torusEmbed_image {A : Set (ℝ × ℝ)}

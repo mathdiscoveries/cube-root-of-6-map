@@ -27,7 +27,8 @@ Self-contained Lean 4.35 + Mathlib specification of the cube-root-of-6 map
 2. `paper_thm2_hidden_3n` — three-odd-step offset `6n + d` (`d ∈ {-3..3}`) and no infinite `3n` channel;
 3. `paper_prop3_easy_descents` — two- and four-step descent classes;
 4. `paper_thm4_cycle_bound` — cycle-length lower-bound inequality in `|a log β - b log 2|`;
-5. `paper_thm5_odd_run_density` — convex polygon cells (at most 6 sides) and odd-run density `p_{r-3} / 4`;
+5. `paper_thm5_odd_run_density` — convex polygon cells (at most 6 sides) and the limiting proportion
+   `p_{r-3} / 4` of positive odd starts with at least `r` initial odd terms for each fixed integer `r ≥ 3`;
 6. `paper_prop6_kernel_checks` — worked orbits, minimality, cycle floors (`L < 266,345`), negative controls, and conjecture equivalence;
 7. `paper_prop7_committed_sweep` — pure-kernel deduction of `L ≥ 266,345` from `OddSweepUpTo3621000001`.
 -/
@@ -61,15 +62,15 @@ def icbrt (x : ℕ) : ℕ :=
 def oddStep (n : ℕ) : ℕ :=
   (icbrt (48 * n ^ 3) + 1) / 2
 
-/-- The cube-root-of-6 map `T`: halve even integers; send odd `n` to `round (n * 6^(1/3))`. -/
+/-- On natural numbers, `T` halves even inputs and rounds `n * 6^(1/3)` to the nearest integer for odd inputs. -/
 def T (n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else oddStep n
 
-/-- Floor sibling `n ↦ ⌊n * 6^(1/3)⌋` on odd integers. -/
+/-- Floor sibling `n ↦ ⌊n * 6^(1/3)⌋` on odd natural numbers. -/
 def T_floor (n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else icbrt (6 * n ^ 3)
 
-/-- Ceiling sibling `n ↦ ⌈n * 6^(1/3)⌉` on odd integers. -/
+/-- Ceiling sibling `n ↦ ⌈n * 6^(1/3)⌉` on odd natural numbers. -/
 def T_ceil (n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else icbrt (6 * n ^ 3) + 1
 

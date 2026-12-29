@@ -8,7 +8,10 @@ module
 public import CubeRoot6Map.Defs
 public import Mathlib.Data.Finset.Insert
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Hidden `3n` Structure, Closure of the `3n` Channel, and Elementary Descents

@@ -8,7 +8,8 @@ module
 public import CubeRoot6Map.Defs
 public import CubeRoot6Map.Hidden3n
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Worked Orbits, Minimality Witnesses, and Negative-Mutation Controls for `CubeRoot6Map`
@@ -21,14 +22,16 @@ of Draft 1 (Control #5 is proved in `CubeRoot6Map.CycleBound`):
 2. Worked start `1` (`1 → 2 → 1`) and worked start `3` (`3 → 5 → 9 → 16 → 8 → 4 → 2 → 1`:
    `7` steps to `1`, stopping time `6`, peak `16` at step `3`, exact integer cube brackets).
 3. Worked start `15` (opening `12` iterates `15 → 27 → 49 → 89 → 162 → 81 → 147 → 267 → 485 →
-   881 → 1601 → 2909`, smallest `d = -1` block).
+   881 → 1601 → 2909`, `d = -1` block). `PaperDraft2.lean` proves minimality.
 4. Worked start `27` (`27 → 49 → 89 → 162 = 6·27 → 81 = 3·27`, proved smallest `d = 0` block
    among all odd starts).
-5. Worked start `51` (`51 → 93 → 169 → 307 = 6·51 + 1`, proved smallest `d = +1` block).
+5. Worked start `51` (`51 → 93 → 169 → 307 = 6·51 + 1`, `d = +1` block).
+   `PaperDraft2.lean` proves minimality.
 6. Worked start `93` (`93 → 169 → 307 → 558 → 279 → 507 → 921 → 1674 → 837`, proved smallest
-   odd integer executing two consecutive `d = 0` tripling passes `n → ⋯ → 3n → ⋯ → 9n`).
+   odd natural number executing two consecutive `d = 0` tripling passes `n → ⋯ → 3n → ⋯ → 9n`).
 7. Negative-Mutation Controls #1–#4:
-   * Control #1 (`T_floor`): fixed point `{1}` and length-`24` cycle at `11`.
+   * Control #1 (`T_floor`): fixed point `1` and return to `11` after `24` steps.
+     `PaperDraft2.lean` proves that `24` is the least period.
    * Control #2 (`T_ceil`): cycles `{3, 6}` and `{5, 10}`.
    * Control #3 (perturbed cube bracket): `T 3 = 5 ≠ 6` and `11^3 > 48 · 3^3`.
    * Control #4 (sharpness of `|d| ≤ 3`): odd start `4831` gives `T^[3] 4831 = 28989 = 6·4831 + 3`.
@@ -345,14 +348,14 @@ private theorem odd_lt_93_not_tripling {n : ℕ} (hodd : Odd n) (hlt : n < 93)
     exact ⟨b, c, d, hmem_list⟩
   exact not_isTriplingBlock_of_mem_witnesses hmem
 
-/-- **Proposition 6(1) Minimality:** `27` is the smallest odd integer with a `d = 0` tripling
+/-- **Proposition 6(1) Minimality:** `27` is the smallest odd natural number with a `d = 0` tripling
 block (`IsTriplingBlock 27` and `¬ IsTriplingBlock n` for all odd `n < 27`). -/
 theorem smallest_triplingBlock_27 :
     IsTriplingBlock 27 ∧ ∀ n : ℕ, Odd n → n < 27 → ¬ IsTriplingBlock n := by
   refine ⟨orbit_start_27_tripling.2.1, fun n hodd hlt => ?_⟩
   exact odd_lt_93_not_tripling hodd (by omega) (by omega) (by omega)
 
-/-- **Proposition 6(1) Minimality:** `93` is the smallest odd integer executing two consecutive
+/-- **Proposition 6(1) Minimality:** `93` is the smallest odd natural number executing two consecutive
 `d = 0` tripling passes (`ExecutesTriplingPasses 93 2` and `¬ ExecutesTriplingPasses n 2` for
 all odd `n < 93`). -/
 theorem smallest_double_triplingPass_93 :
@@ -373,8 +376,8 @@ theorem smallest_double_triplingPass_93 :
 /-! ## Section 4: Negative-Mutation Controls #1–#4 (Section 4.3) -/
 
 /-- **Negative-Mutation Control #1 (`T_floor`):**
-The floor sibling `n ↦ ⌊n · 6^(1/3)⌋` has fixed point `{1}` and a nontrivial length-`24` cycle
-starting at `11`. -/
+The floor sibling halves even natural numbers and sends odd natural numbers `n` to
+`⌊n · 6^(1/3)⌋`. It fixes `1`, and the orbit of `11` returns to `11` after `24` steps. -/
 theorem mutation_control_1_floor_cycles :
     T_floor 1 = 1 ∧ T_floor^[24] 11 = 11 := by
   constructor
@@ -408,7 +411,8 @@ theorem mutation_control_1_floor_cycles :
       h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24]
 
 /-- **Negative-Mutation Control #2 (`T_ceil`):**
-The ceiling sibling `n ↦ ⌈n · 6^(1/3)⌉` has nontrivial 2-cycles `{3, 6}` and `{5, 10}`. -/
+The ceiling sibling halves even natural numbers and sends odd natural numbers `n` to
+`⌈n · 6^(1/3)⌉`. It has 2-cycles `{3, 6}` and `{5, 10}`. -/
 theorem mutation_control_2_ceil_cycles :
     (T_ceil 3 = 6 ∧ T_ceil 6 = 3) ∧ (T_ceil 5 = 10 ∧ T_ceil 10 = 5) := by
   exact ⟨⟨T_ceil_odd_eq_of_cube (by norm_num) (by norm_num) (by norm_num), T_ceil_two_mul 3⟩,

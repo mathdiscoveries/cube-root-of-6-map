@@ -7,7 +7,10 @@ module
 
 public import Challenge
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 
 /-!
 # Sanity and Non-Vacuity Calibration Suite for `CubeRoot6Map`

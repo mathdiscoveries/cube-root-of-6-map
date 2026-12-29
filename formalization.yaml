@@ -5,17 +5,21 @@ project:
   name: "The Cube-Root-of-6 Map: Hidden 3n Structure, Cycle Bounds, Odd-Run Density, and Verification through 3,621,000,001"
   description: >-
     Pure-kernel Lean 4.35 + Mathlib formalization for the cube-root-of-6 map T(n) = n/2 (even n),
-    T(n) = round(n * 6^(1/3)) (odd n). Compares 7 headline theorems whose proofs use zero sorry,
-    zero native_decide, and standard axioms only (the challenge statements hold intentional
-    sorry placeholders): (1) exact integer cube-root rounding
-    (2m - 1)^3 < 48 n^3 < (2m + 1)^3; (2) three-odd-step offset T^3(n) = 6n + d (d in {-3..3})
-    and finite 3n-channel exit |e(n)| < 1/(2 * 3^(j-1)); (3) two- and four-step descents;
-    (4) cycle lower bound in |a ln(6^(1/3)) - b ln 2|, proved for every nontrivial cycle
-    (whether one exists is open); (5) fixed-r odd-run density p_{r-3}/4 > 0
-    via 2D Weyl equidistribution on T^2; (6) unimodular cycle floors (L < 266,345 => m < 3,620,904,122,
-    unique critical pair (143,069, 123,276)), worked orbits, five negative controls, and conjecture
-    equivalence; and (7) Lean induction deriving L >= 266,345 from the external stopping-time
-    sweep through 3,621,000,001. Conjecture 9 remains open. Unrefereed.
+    T(n) = round(n * 6^(1/3)) (odd n). The library proves seven compared theorems using
+    only standard axioms.
+    Six results are unconditional. They cover exact integer cube-root rounding,
+    two- and four-step descent criteria, and the three-odd-step identity
+    T^3(n) = 6n + d with d in {-3..3}. No positive odd start can execute
+    infinitely many consecutive tripling blocks.
+    For each fixed integer r ≥ 3, the limiting proportion of positive odd starts
+    with at least r initial odd terms is p_{r-3}/4 > 0 by 2D Weyl equidistribution.
+    Every nontrivial cycle of period L < 266,345 has minimum m < 3,620,904,122.
+    Every positive start reaches 1 if and only if all positive orbits are bounded
+    and no nontrivial cycle exists.
+    Assuming the external stopping-time sweep through 3,621,000,001, the seventh theorem
+    shows that every positive start through that limit reaches 1 and every nontrivial
+    cycle has period at least 266,345.
+    Conjecture 9 remains open. Unrefereed.
     https://mathdiscoveries.org/results/cube-root-of-6-map
   authors:
     - "Tyler B. Hughes"
@@ -37,7 +41,7 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion version 4 preprint. Pure-kernel Lean 4.35 + Mathlib proves 6/8 main results
+      Companion version 5 preprint. Pure-kernel Lean 4.35 + Mathlib proves 6/8 main results
       unconditionally (Propositions 1, 3, 6 and Theorems 2, 4, 5) and proves Proposition 7
       (1/8 main results) conditionally from the atomic external stopping-time sweep predicate
       OddSweepUpTo3621000001 (7/8 Lean-backed main results; 7 compared headline theorems in
@@ -77,25 +81,31 @@ sources:
     id: "https://doi.org/10.1090/S0025-5718-1978-0480321-3"
     type: paper
     location: "Mathematics of Computation 32 (1978), no. 144, 1281-1292"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
     note: >-
-      Review/bibliographic record only (zbMATH Zbl 0395.10013 and Lagarias 2003; journal original
-      unread in full). Classical 3x+1 cycle-product inequality and continued-fraction cycle-length
-      lower-bound method adapted to beta = 6^(1/3) in paper_thm4_cycle_bound.
+      The journal original was not read in full. Sources include zbMATH Zbl 0395.10013
+      and Crandall's bound on short 3x+1 cycles via approximations to log₂ 3 as quoted in
+      Lagarias, entry 47 (arXiv:math/0309224v13). paper_thm4_cycle_bound adapts Crandall's
+      3x+1 cycle-product method to β = 6^(1/3). The continued-fraction estimates enter
+      the cycle bounds in paper_prop6_kernel_checks and paper_prop7_committed_sweep.
   - title: "The 3x+1 problem: new lower bounds on nontrivial cycle lengths"
     authors:
       - "Shalom Eliahou"
     id: "https://doi.org/10.1016/0012-365X(93)90052-U"
     type: paper
     location: "Discrete Mathematics 118 (1993), no. 1-3, 45-56"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
     note: >-
-      Review/bibliographic record only (zbMATH Zbl 0786.11012 and Lagarias 2003; journal original
-      unread in full). Classical verified-range convergent/semiconvergent method for lower-bounding
-      nontrivial cycle lengths, adapted to beta = 6^(1/3) in paper_thm4_cycle_bound,
-      paper_prop6_kernel_checks, and paper_prop7_committed_sweep.
+      The journal original was not read in full. Sources include zbMATH Zbl 0786.11012
+      and Eliahou's 3x+1 period bound from a verified range and continued fractions as
+      quoted in Lagarias, entry 53 (arXiv:math/0309224v13).
+      In the adaptation of Eliahou's method, paper_thm4_cycle_bound shows
+      that if every positive start through S ≥ 1 reaches 1, then every nontrivial cycle
+      has minimum greater than S. The estimates using
+      unimodular pairs of convergents enter paper_prop6_kernel_checks and
+      paper_prop7_committed_sweep. The latter assumes the external sweep.
   - title: "Theoretical and computational bounds for m-cycles of the 3n+1-problem"
     authors:
       - "John Simons"
@@ -126,9 +136,12 @@ sources:
     id: "https://arxiv.org/abs/math/0309224"
     type: paper
     location: "arXiv:math/0309224 (2003)"
-    relationship: background
+    relationship: adapts
     note: >-
       Searched in full for prior-work verification (summarizes Mignosi 1995 and Brocco 1995).
+      Entries 47 and 53 in v13 describe the cycle bounds of Crandall and Eliahou.
+      The companion paper adapts their methods in paper_thm4_cycle_bound,
+      paper_prop6_kernel_checks and paper_prop7_committed_sweep.
   - title: "The 3x+1 Problem: An Annotated Bibliography, II (2000-2009)"
     authors:
       - "Jeffrey C. Lagarias"
@@ -160,7 +173,7 @@ sources:
     author_endorsement: not-contacted
     note: >-
       Abstract and equation (2) read on arXiv:2302.01904 (remainder of body unread). Defines a
-      distinct borderline piecewise map floor(n alpha) / floor(n / alpha).
+      distinct piecewise map with floor(n alpha) on even inputs and floor(n / alpha) on odd inputs.
   - title: "A stopping time problem on the positive integers"
     authors:
       - "Riho Terras"
@@ -178,11 +191,16 @@ sources:
     id: "https://doi.org/10.1007/BF01475864"
     type: paper
     location: "Mathematische Annalen 77 (1916), no. 3, 313-352"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
     note: >-
-      Classical theorem citation only (1916 original unread). Weyl equidistribution criterion on
-      T^2, re-proved self-containedly in Lean 4 in WeylTorus.lean.
+      Satz 4 (p. 319) was checked in transcription. The 1916 article was not read in full.
+      WeylTorus.lean independently proves the two-dimensional rotation case using Mathlib's
+      Fourier polynomial density theorem and continuous approximations to indicators.
+      For any x₀ in T² and 1, α₀, α₁ linearly independent over ℤ, the frequency of visits
+      by x₀ + kα to any open set with Haar-null boundary tends to its Haar probability.
+      Theorem paper_thm5_odd_run_density uses weyl_open_nullFrontier_indicator
+      through odd_run_density_law.
   - title: "Algorithms and Data Structures"
     authors:
       - "Helmut Knebl"
@@ -194,6 +212,14 @@ sources:
     note: >-
       Neighbouring textbook source whose search snippet mentions a Collatz-type conjecture and a
       rounding function; the book itself was not read.
+  - title: "A geometric approach to divergent points of higher dimensional Collatz mappings"
+    authors:
+      - "Steffen Kionke"
+    id: "https://doi.org/10.1007/s00605-016-0947-4"
+    type: paper
+    location: "Monatsh. Math. 182 (2017), 851-863 (arXiv:1511.05893)"
+    relationship: background
+    note: "Abstract read. Generalized Collatz mappings on free abelian groups of finite rank and cones of divergent points. Related work named in the companion paper; not used in the Lean development."
   - title: "The Collatz conjecture and De Bruijn graphs"
     authors:
       - "Thijs Laarhoven"
@@ -202,17 +228,7 @@ sources:
     type: paper
     location: "Indag. Math. 24(4) (2013), 971-983 (arXiv:1209.3495)"
     relationship: background
-    author_endorsement: not-contacted
     note: "Abstract read. Graphs of the 3n+1 function on congruence classes. Related work named in the companion paper; not used in the Lean development."
-  - title: "A geometric approach to divergent points of higher dimensional Collatz mappings"
-    authors:
-      - "Steffen Kionke"
-    id: "https://doi.org/10.1007/s00605-016-0947-4"
-    type: paper
-    location: "Monatsh. Math. 182 (2017), 851-863 (arXiv:1511.05893)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Abstract read. Generalized Collatz mappings on free abelian groups of finite rank and cones of divergent points. Related work named in the companion paper; not used in the Lean development."
   - title: "Up or down by half: a family of Collatz-type maps"
     authors:
       - "Oleg Vasilyev"
@@ -220,7 +236,6 @@ sources:
     type: paper
     location: "arXiv:2611.10311 (2026)"
     relationship: background
-    author_endorsement: not-contacted
     note: "Abstract read. Collatz-type maps going up by about 3/2 or down by half at chosen integers. Related work named in the companion paper; not used in the Lean development."
   - title: "Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph"
     authors:
@@ -229,7 +244,6 @@ sources:
     type: paper
     location: "arXiv:2611.20344 (2026)"
     relationship: background
-    author_endorsement: not-contacted
     note: "Abstract read. Maps sending x to ceil(3x/2) or ceil(x/2), and the up-down graph. Related work named in the companion paper; not used in the Lean development."
 
 status:
@@ -241,7 +255,7 @@ status:
     intentional Palomar Comparator sorry placeholders, which sorry_count does not count; Palomar
     Comparator checks Solution.lean against Challenge.lean when the package is replayed after
     submission. Propositions 1, 3, 6 and Theorems 2, 4, 5 are proved
-    unconditionally in pure-kernel Lean 4; Proposition 7 derives convergence for n <= 3,621,000,001
+    unconditionally in pure-kernel Lean 4; Proposition 7 derives convergence for 1 <= n <= 3,621,000,001
     and cycle floor L >= 266,345 from the atomic external compute-scale hypothesis
     OddSweepUpTo3621000001. Conjecture 9 (global convergence to 1 -> 2 -> 1) remains open.
   sorry_count: 0
@@ -253,14 +267,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization isolating the multi-billion-step sweep as one explicit atomic external compute-scale hypothesis."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
@@ -294,9 +308,9 @@ alignment:
     - name: "paper_thm4_cycle_bound"
       informal: "Theorem 4: cycle-length lower-bound inequality in |a log beta - b log 2|"
     - name: "paper_thm5_odd_run_density"
-      informal: "Theorem 5: convex polygon cells (at most 6 sides) and fixed-r odd-run density p_{r-3}/4"
+      informal: "Theorem 5: convex polygon cells (at most 6 sides) and the limiting proportion p_{r-3}/4 of positive odd starts with at least r initial odd terms for each fixed integer r ≥ 3"
     - name: "paper_prop6_kernel_checks"
       informal: "Proposition 6: worked orbits, minimality, cycle floors to L < 266,345, negative controls, and conjecture equivalence"
     - name: "paper_prop7_committed_sweep"
-      informal: "Proposition 7: pure-kernel deduction of convergence through 3,621,000,001 and cycle floor L >= 266,345 from OddSweepUpTo3621000001"
+      informal: "Proposition 7: pure-kernel deduction of convergence for 1 <= n <= 3,621,000,001 and cycle floor L >= 266,345 from OddSweepUpTo3621000001"
 acknowledgements: "Built on Lean 4 and Mathlib; neighbouring results found in the full prior-work search: H. Knebl, Algorithms and Data Structures (doi:10.1007/978-3-030-59758-0, 2020)."

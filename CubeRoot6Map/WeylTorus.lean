@@ -10,7 +10,13 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Tactic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.SimpRw
 
 /-!
 # 2D Weyl Equidistribution on `UnitAddTorus (Fin 2)`

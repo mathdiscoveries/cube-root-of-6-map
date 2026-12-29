@@ -9,8 +9,14 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Logic.Function.Iterate
+public import Mathlib.RingTheory.Int.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
 
 /-!
 # Core Definitions and Exact Integer Cube Criterion for `CubeRoot6Map`
@@ -19,22 +25,24 @@ Formalizes the cube-root-of-6 map (`cube-root-of-6-map`):
 
 * `T n = n / 2` for even `n`,
 * `T n = round (n * 6^(1/3))` for odd `n`, defined in exact integer arithmetic via
-  `T n = (icbrt (48 * n ^ 3) + 1) / 2`.
+  `T n = (icbrt (48 * n ^ 3) + 1) / 2` with natural-number division.
 
 This module proves:
 1. Total pure-kernel integer cube root `icbrt` and its exact specification
    `(icbrt x)^3 ≤ x < (icbrt x + 1)^3`.
 2. Algebraic properties of `β = 6^(1/3)`: `β^3 = 6`, `1 < β < 11/6 < 2`,
    `ℚ`-linear independence of `1, β, β^2` (by 2-adic descent on the norm form
-   `a^3 + 6 b^3 + 36 c^3 - 18 a b c = 0`), irrationality of `β`, and `48 n^3` never a cube.
+   `a^3 + 6 b^3 + 36 c^3 - 18 a b c = 0`), irrationality of `β`, and `48 n^3` never a cube for `n ≥ 1`.
 3. **Proposition 1 (Exact Integer Cube Criterion):** for every odd `n ≥ 1`, `n * β` is never a
    half-integer, and for every `m ≥ 1`,
    `T n = m ↔ (2 * m - 1)^3 < 48 * n^3 ∧ 48 * n^3 < (2 * m + 1)^3 ↔ |(m : ℝ) - n * β| < 1/2`,
    equivalently `(T n : ℤ) = round (n * β)`.
-4. Signed rounding error `err n = T n - β * n` with `|err n| < 1/2` and `err n ≠ 0`.
-5. Faithful unassumed statement of `CubeRoot6Conjecture` (and its equivalence with unique cycle
-   `{1, 2}` plus bounded orbits), the floor/ceiling siblings `T_floor` and `T_ceil`, and the
+4. Signed error `err n = T n - β * n`, nonzero for `n ≥ 1` and satisfying `|err n| < 1/2` for odd
+   `n ≥ 1`.
+5. The definition of `CubeRoot6Conjecture`, the variants `T_floor` and `T_ceil`, and the
    strong-induction stopping-time criterion `reaches_one_of_stopping_sweep`.
+   `CycleBound.lean` proves the equivalence with absence of nontrivial cycles and
+   boundedness of every positive orbit.
 -/
 
 @[expose] public section
@@ -121,15 +129,15 @@ theorem icbrt_eq_iff (x q : ℕ) :
 def oddStep (n : ℕ) : ℕ :=
   (icbrt (48 * n ^ 3) + 1) / 2
 
-/-- The cube-root-of-6 map `T`: halve even integers; send odd `n` to `round (n * 6^(1/3))`. -/
+/-- On natural numbers, `T` halves even inputs and rounds `n * 6^(1/3)` to the nearest integer for odd inputs. -/
 def T (n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else oddStep n
 
-/-- Floor sibling `n ↦ ⌊n * 6^(1/3)⌋` on odd integers (used in negative-mutation controls). -/
+/-- Floor sibling `n ↦ ⌊n * 6^(1/3)⌋` on odd natural numbers (used in negative-mutation controls). -/
 def T_floor (n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else icbrt (6 * n ^ 3)
 
-/-- Ceiling sibling `n ↦ ⌈n * 6^(1/3)⌉` on odd integers (used in negative-mutation controls). -/
+/-- Ceiling sibling `n ↦ ⌈n * 6^(1/3)⌉` on odd natural numbers (used in negative-mutation controls). -/
 def T_ceil (n : ℕ) : ℕ :=
   if n % 2 = 0 then n / 2 else icbrt (6 * n ^ 3) + 1
 

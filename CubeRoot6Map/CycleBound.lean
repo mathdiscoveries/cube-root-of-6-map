@@ -13,7 +13,16 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
 
 /-!
 # Cycle-Length Lower-Bound Inequality and Pure-Kernel Cycle Floors
@@ -25,16 +34,17 @@ Formalizes **Theorem 4 (`thm:cycle-bound`)**, **Proposition 6(5)**, the cycle-fl
    with least element `m`, `a ≥ 1` odd steps, and `b ≥ 1` halvings (`L = a + b`) satisfies:
    * `Odd m` and `3 ≤ m`, `a * log β ≠ b * log 2` (since `6^a ≠ 2^(3 b)`),
    * `m < 1 / (2 β (1 - exp (-|a log β - b log 2| / a)))`,
-   * if every `1 ≤ n ≤ S` reaches `1`, then `S < m` and
+   * if `S ≥ 1` and every `1 ≤ n ≤ S` reaches `1`, then `S < m` and
      `|a log β - b log 2| < -a * log (1 - 1 / (2 β S))`,
    * if `|a log β - b log 2| ≥ log 2 / 2`, then `m < a / (β log 2) + 1 / (2 β)`.
 2. **High-precision pure-kernel `log 2` and `log 3` bounds:** Using `monotoneOn_of_deriv_nonneg`
    for the `atanh` expansion of `log ((1 + x)/(1 - x))` and the exact rational identities
    `2 = (16/15)^7 (25/24)^5 (81/80)^3`, `3 = (16/15)^11 (25/24)^8 (81/80)^5`, we certify `log 2`
    and `log 3` to `10^(-18)` in pure-kernel Lean 4.
-3. **Master Unimodular Cycle-Floor Theorem:** For any unimodular convergent basis `(q₀, p₀)`,
-   `(q₁, p₁)` of `ℤ²` with opposite-signed `Δ₀ = q₀ log β - p₀ log 2` and `Δ₁ = q₁ log β - p₁ log 2`
-   and any `c : ℕ` with `c * |Δ₁| < |Δ₀|`, every `(a, b) ∈ ℕ_{>0}^2` with
+3. **Master Unimodular Cycle-Floor Theorem:** Let `(q₀, p₀)` and `(q₁, p₁)` form a unimodular
+   basis of `ℤ²` with natural coordinates and `q₀, q₁ ≥ 1`. Suppose `Δ₀ = q₀ log β - p₀ log 2`
+   and `Δ₁ = q₁ log β - p₁ log 2` have opposite signs. For any `c : ℕ` with `c * |Δ₁| < |Δ₀|`,
+   every pair `a, b : ℕ` with `a ≥ 1` and
    `a + b < (q₀ + p₀) + (c + 1) * (q₁ + p₁)` satisfies
    `|a log β - b log 2| / a ≥ min (|Δ₀| / q₀) (min (|Δ₁| / q₁) ((|Δ₀| - c * |Δ₁|) / (q₀ + c * q₁)))`.
 4. **All five exhaustive cycle-floor bounds (zero brute-force scanning!):**
@@ -262,7 +272,7 @@ theorem abs_log_one_add_lt {t δ : ℝ} (hδ1 : δ < 1) (ht : |t| < δ) :
 /-! ## Section 3: Theorem 4 — Cycle-Length Lower-Bound Inequality -/
 
 /-- Exact telescoping log identity around any nontrivial cycle `C`:
-`b log 2 - a log β = ∑_{i odd} log (1 + e(T^[i] m) / (β T^[i] m))`. -/
+`b log 2 - a log β = ∑_{0 ≤ i < L, T^[i] m odd} log (1 + e(T^[i] m) / (β T^[i] m))`. -/
 theorem cycle_log_sum_identity (C : NontrivialCycle) :
     (C.b : ℝ) * Real.log 2 - (C.a : ℝ) * Real.log beta =
       ∑ i ∈ C.oddIndices, Real.log (1 + err (T^[i] C.m) / (beta * (T^[i] C.m : ℝ))) := by
@@ -438,7 +448,7 @@ theorem cycle_diff_lt_of_sweep (C : NontrivialCycle) (S : ℕ) (hS : 1 ≤ S)
   have h1 := cycle_abs_log_diff_lt C
   nlinarith
 
-/-- Elementary upper bound `1 / (1 - exp (-u)) < 1 / u + 1` for `u > 0`, obtained from
+/-- Elementary upper bound `1 / (1 - exp (-u)) ≤ 1 / u + 1` for `u > 0`, obtained from
 `1 + u ≤ exp u`. -/
 theorem inv_one_sub_exp_neg_le {u : ℝ} (hu : 0 < u) :
     1 / (1 - Real.exp (-u)) ≤ 1 / u + 1 := by
@@ -746,9 +756,10 @@ theorem beta_tight_bounds :
 /-! ## Section 5: Master Unimodular Cycle-Floor Theorem -/
 
 /-- **Master Unimodular Lattice Theorem:**
-Let `(q₀, p₀)` and `(q₁, p₁)` be a unimodular basis of `ℤ²` (`|q₀ p₁ - p₀ q₁| = 1`) with
-opposite-signed linear forms `Δ₀ = q₀ log β - p₀ log 2` and `Δ₁ = q₁ log β - p₁ log 2`, and let
-`c : ℕ` satisfy `c * |Δ₁| < |Δ₀|`. Then for EVERY `(a, b) ∈ ℕ_{>0}^2` with
+Let `(q₀, p₀)` and `(q₁, p₁)` have natural coordinates with `q₀, q₁ ≥ 1` and form a
+unimodular basis of `ℤ²` (`|q₀ p₁ - p₀ q₁| = 1`). Suppose the linear forms
+`Δ₀ = q₀ log β - p₀ log 2` and `Δ₁ = q₁ log β - p₁ log 2` have opposite signs, and let
+`c : ℕ` satisfy `c * |Δ₁| < |Δ₀|`. Then for all `a, b : ℕ` with `a ≥ 1` and
 `a + b < (q₀ + p₀) + (c + 1) * (q₁ + p₁)`:
 `|a log β - b log 2| / a ≥ min (|Δ₀| / q₀) (min (|Δ₁| / q₁) ((|Δ₀| - c * |Δ₁|) / (q₀ + c * q₁)))`. -/
 theorem unimodular_linear_form_lower_bound
@@ -942,7 +953,7 @@ theorem cycle_min_lt_of_ratio_ge (C : NontrivialCycle) {u₀ : ℝ}
 
 /-! ## Section 6: All Five Exhaustive Cycle-Floor Bounds (Proposition 6(5) & Proposition 7) -/
 
-/-- **Cycle-floor bound for `L ≤ 20` (in fact `L < 28`):**
+/-- **Cycle-floor bound for `L ≤ 20`:**
 Every nontrivial cycle of length `L ≤ 20` has least element `m < 88.14` (hence `m ≤ 88`). -/
 theorem cycle_min_lt_of_length_le_20 (C : NontrivialCycle) (hL : C.L ≤ 20) :
     (C.m : ℝ) < 8814 / 100 := by
@@ -987,7 +998,7 @@ theorem cycle_min_le_88_of_length_le_20 (C : NontrivialCycle) (hL : C.L ≤ 20) 
   have hnat : C.m < 89 := by exact_mod_cast h89
   omega
 
-/-- **Cycle-floor bound for `L ≤ 400` (in fact `L < 471`):**
+/-- **Cycle-floor bound for `L ≤ 400`:**
 Every nontrivial cycle of length `L ≤ 400` has least element `m < 20952.14` (hence `m ≤ 20952`). -/
 theorem cycle_min_lt_of_length_le_400 (C : NontrivialCycle) (hL : C.L ≤ 400) :
     (C.m : ℝ) < 2095214 / 100 := by
@@ -1027,7 +1038,7 @@ theorem cycle_min_lt_of_length_le_400 (C : NontrivialCycle) (hL : C.L ≤ 400) :
     nlinarith [hbt.1]
   linarith
 
-/-- **Cycle-floor bound for `L ≤ 3,000` (in fact `L < 4,185`):**
+/-- **Cycle-floor bound for `L ≤ 3,000`:**
 Every nontrivial cycle of length `L ≤ 3,000` has least element `m < 12,574,884.79`
 (hence `m ≤ 12,574,884`). -/
 theorem cycle_min_lt_of_length_le_3000 (C : NontrivialCycle) (hL : C.L ≤ 3000) :

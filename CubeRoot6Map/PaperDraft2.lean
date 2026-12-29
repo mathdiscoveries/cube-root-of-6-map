@@ -12,7 +12,13 @@ public import CubeRoot6Map.WeylTorus
 public import CubeRoot6Map.OddRunDensity
 public import CubeRoot6Map.Examples
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
 
 /-!
 # Draft 2 Headline Alignment Bundles for `CubeRoot6Map`
@@ -301,7 +307,7 @@ private theorem bound_le_of_ratio_ge {a b : ℕ} {u₀ : ℝ}
   exact one_div_le_one_div_of_le hpos_lo hden_le
 
 /-- Pure-kernel free-pair exclusion and uniqueness at `L = 266,345`:
-for EVERY free integer pair `(a, b)` with `a ≥ 1`, if `a + b < 266,345` OR
+for every pair of natural numbers `(a, b)` with `a ≥ 1`, if `a + b < 266,345` or
 `a + b = 266,345 ∧ (a, b) ≠ (143,069, 123,276)`, then the Theorem 4 upper bound `B(a, b)` is
 strictly below `3,620,904,122` (hence strictly below `3,621,000,001`). Combined with
 `cycle_floor_266345_critical_pair`, `(143,069, 123,276)` is the unique shortest surviving
@@ -397,8 +403,8 @@ theorem cycle_bound_free_pair_floor_266345 :
     exact lt_of_le_of_lt (bound_le_of_ratio_ge (by norm_num) (by norm_num) hu₀) hdiv
 
 /-- For every finite word length `t : ℕ`, the all-`+1` cell contains the constant-error fixed point
-`e* = 1 / (1 + β + β^2) ∈ (0, 1/2)`, so `oddRunArea t > 0` (hence for every fixed `r ≥ 3`, a
-strictly positive natural density of odd integers satisfies `run(n) ≥ r`, ruling out any
+`e* = 1 / (1 + β + β^2) ∈ (0, 1/2)`, so `oddRunArea t > 0` (hence for every fixed `r ≥ 3`, the
+limiting proportion of positive odd starts with `run(n) ≥ r` is strictly positive, ruling out any
 fixed-length bounded-window descent argument covering all odd starts). -/
 theorem oddRunArea_pos (t : ℕ) : 0 < oddRunArea t := by
   let w : Fin t → OddDigit := fun _ => OddDigit.pos1
@@ -464,7 +470,7 @@ theorem oddRunArea_pos (t : ℕ) : 0 < oddRunArea t := by
 For every odd `n ≥ 1`, `n * 6^(1/3)` is never a half-integer, `T n` is the unique nearest integer
 to `n * 6^(1/3)` (agreeing with Mathlib `round`), for every `m ≥ 1`,
 `T n = m ↔ (2 m - 1)^3 < 48 n^3 ∧ 48 n^3 < (2 m + 1)^3`, and literally
-`T n = ⌊(⌊(48 n^3)^(1/3)⌋ + 1) / 2⌋ = (icbrt (48 n^3) + 1) / 2`. -/
+`T n = ⌊(⌊(48 n^3)^(1/3)⌋ + 1) / 2⌋ = ⌊(icbrt (48 n^3) + 1) / 2⌋`. -/
 theorem paper_prop1_cube_criterion :
     ∀ n : ℕ, Odd n → 1 ≤ n →
       (∀ k : ℤ, (n : ℝ) * beta ≠ (k : ℝ) + 1 / 2) ∧
@@ -560,7 +566,8 @@ For every fixed integer `r ≥ 3`, the natural density inside the odd positive i
 `n = 2 k + 1` with `run(n) ≥ r` (`HasOddRun (2 k + 1) r`) equals `oddRunArea (r - 3) / 4`, where
 `oddRunArea 0 = 1` (`oddRunRegion 0 = (-1/2, 1/2)^2`, giving density `1/4` at `r = 3`), and for
 every `t : ℕ`, `oddRunRegion t ⊆ (-1/2, 1/2)^2` is the finite disjoint union of open convex polygon
-cells `cellSet w` (each an intersection of three open parallel strips, hence at most `6` sides)
+cells `cellSet w` (each an intersection of three open strips in distinct directions, each bounded
+by parallel lines, hence at most `6` sides)
 whose total Euclidean area is `oddRunArea t = ∑ w, (volume (cellSet w)).toReal`. -/
 theorem paper_thm5_odd_run_density :
     oddRunArea 0 = 1 ∧
@@ -717,9 +724,10 @@ odd stopping-time sweep certificate):**
 Given ONLY the atomic external certificate that every odd integer `3 ≤ n ≤ 3,621,000,001` drops
 below itself in finitely many steps, pure-kernel Lean 4 proves by strong induction that every
 positive integer `1 ≤ n ≤ 3,621,000,001` reaches `1` AND every nontrivial cycle of `T` has
-length `L ≥ 266,345`, together with the unconditional free-integer exclusion of every pair
-`(a, b)` with `a ≥ 1` and `a + b < 266,345` or `a + b = 266,345 ∧ (a, b) ≠ (143,069, 123,276)`
-and the strict survivor witness for `(143,069, 123,276)` (`B > 3,621,000,001`). -/
+length `L ≥ 266,345`. Independently of the sweep, `B(a, b) < 3,620,904,122` for every pair of
+natural numbers `(a, b)` with `a ≥ 1` and either `a + b < 266,345` or
+`(a + b = 266,345 ∧ (a, b) ≠ (143,069, 123,276))`. The exceptional pair satisfies
+`B(143069, 123276) > 3,621,000,001`. -/
 theorem paper_prop7_committed_sweep
     (hsweep : OddSweepUpTo3621000001) :
     (∀ n : ℕ, 1 ≤ n → n ≤ 3621000001 → ReachesOne n) ∧
