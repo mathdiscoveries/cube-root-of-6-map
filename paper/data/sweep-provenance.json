@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "SHA-256-pinned historical C/GMP multi-billion-step stopping-time sweep provenance ledger discharging the external odd-integer sweep predicate hsweep on 3 <= n <= 3,621,000,001 for Proposition 7 (CubeRoot6Map.paper_prop7_committed_sweep). Multi-billion-step C/GMP runs are not re-executed during the lightweight audit; raw logs remain in local non-archived run directories.",
+  "description": "Record of the historical C/GMP stopping-time sweeps behind the external hypothesis hsweep (odd 3 <= n <= 3,621,000,001) of Proposition 7 (CubeRoot6Map.paper_prop7_committed_sweep). It holds counts, selected results and SHA-256 checksums of the programs and logs. It does not prove the hypothesis. compute.py checks its consistency and replays the base range and selected starts; the runs are not repeated, and the programs and logs are not in this folder.",
   "target_odd_range": [
     3,
     3621000001

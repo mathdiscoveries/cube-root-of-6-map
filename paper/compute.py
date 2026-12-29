@@ -5,9 +5,10 @@ Uses only the Python standard library. Refuses `python3 -O` / `PYTHONOPTIMIZE`
 and uses explicit RuntimeError checks alongside `ouropen_emit.Emitter.check`
 so no validation assertion can ever be stripped.
 
-Reproduces and certifies from first principles (cross-checking against the
-30-file SHA-256-pinned historical C/GMP ledger `data/sweep-provenance.json`),
-emitting every computed manuscript number and generated table via `ouropen_emit`:
+Recomputes the items below and writes every computed number and table of the
+paper through `ouropen_emit`. It does not repeat the historical C/GMP sweeps up
+to 3,621,000,001. For these it checks that their record, with 30 checksums, in
+`data/sweep-provenance.json` is consistent, and it replays selected starts:
   1. Verbatim Section 1 Python witness box (start 3 and hidden-3n at 27).
   2. Exact integer cube criterion, T(1..20), hand trace of start 3 (Table 1),
      and exhaustive minimality of 15 (d=-1), 27 (d=0), 51 (d=+1), and 93 (double d=0).
@@ -18,7 +19,7 @@ emitting every computed manuscript number and generated table via `ouropen_emit`
      (404,820 visited integers, 60,569 visited blocks, d in {-3..+3}, plus seed share).
   5. Certified fixed-point integer stopping-time sweep on 2..100,000 (cross-checked
      against exact cube tests on odd 1..20,001; 0 fallbacks).
-  6. Self-contained provenance audit of `data/sweep-provenance.json` (30 distinct
+  6. Consistency check of the record `data/sweep-provenance.json` (30 distinct
      valid 64-hex SHA-256 pins, contiguous odd coverage 3..3,621,000,001, 11
      pairwise-disjoint audit windows, 6/6 chunk-to-window record matches; Table 3).
   7. Lean-certified rational-interval-screened (zero binary floats) 80-digit Decimal
