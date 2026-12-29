@@ -10,7 +10,6 @@ public import CubeRoot6Map
 /-!
 # Palomar Solution: The Cube-Root-of-6 Map
 
-Direct pure-kernel re-export of the `CubeRoot6Map` library proving all 7 compared
-headline theorems in `Challenge.lean` with zero `sorry`, zero `native_decide`,
-and standard axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
+`Solution.lean` re-exports the proved declarations from the `CubeRoot6Map` library
+corresponding to the seven compared theorem statements in `Challenge.lean`.
 -/

@@ -7,7 +7,7 @@
     "specification_definitions": 57,
     "compared_theorems": 7,
     "supporting": 187,
-    "note": "CubeRoot6Map/Verify.lean runs #print axioms on 194 declarations: the 7 compared theorems and 187 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+    "note": "CubeRoot6Map/Verify.lean runs #print axioms on 194 declarations: the 7 compared theorems and 187 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. After the audit, AI systems corrected the wording of this record. Each new passage was then read by an AI system in a separate session that had not written it."
   },
   "claims": [
     {
@@ -290,7 +290,7 @@
   "blocking_reds": 0,
   "external_hypotheses": [
     {
-      "citation": "Multi-program 128-bit C/GMP odd stopping-time sweeps verifying every odd 3 <= n <= 3,621,000,001 drops strictly below itself (companion version 3 preprint Proposition 7 and verified external logs; 1.81 billion odd starts exceed pure-kernel Lean 4 scale).",
+      "citation": "The companion paper reports a C/GMP sweep in which every odd start from 3 through 3,621,000,001 dropped strictly below itself after at least one step. This is external evidence for the explicit premise hsweep of Proposition 7. The paper reports independent reruns through 1,000,000,001 and in 11 windows above 2,000,000,001. Only hashes and summaries of the historical programs and logs are supplied. The supplied Python scripts check ledger consistency, compare six recorded values between the upper chunks and their covering windows, and replay starts from 2 through 100,000 and selected orbits. They do not rerun the full sweep.",
       "class": "external_compute_scale",
       "name": "CubeRoot6Map.OddSweepUpTo3621000001"
     }

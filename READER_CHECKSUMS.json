@@ -171,18 +171,18 @@
     },
     {
       "path": "CubeRoot6Map/fidelity.json",
-      "source_sha256": "eb1de96aae37979788ca50a5f0118427f65e8e6ce934c0a643caaf6504506559",
+      "source_sha256": "c6c1cb3aec1efaa459c11ca00cfa8d8e1b2903802d512fab3919e5b8a8a4effd",
       "source_lines": 317,
-      "reader_sha256": "13aab2a24849211347a01a0cd8e027756a950cdbde464d6b9501a1567be5d415",
+      "reader_sha256": "7b0af1e864f3166d48da4328de5feeb78f5407decc188fce071ba60e46dfd07f",
       "reader_lines": 298,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "CubeRoot6Map/receipt.json",
-      "source_sha256": "3bf606e43a6ca127c8eb27cdf82d3ac1896d732fb238e9d819e28d216f38d66d",
-      "source_lines": 3348,
-      "reader_sha256": "c679d9addfefc8d3663b1c6b790fd130c48aaa83342f7bf01a8e69a174d789b9",
-      "reader_lines": 3094,
+      "source_sha256": "6b27885024e558a1e4180199b78db763887aa46097a817a45b9c9359610f4c8e",
+      "source_lines": 3362,
+      "reader_sha256": "33043f88dc34682858a4c35b1cc8cd18db5a6000184b80fb6e70a58bb8767c3f",
+      "reader_lines": 3095,
       "summary": "standalone reader metadata export"
     },
     {
@@ -192,6 +192,23 @@
       "reader_sha256": "a831bbb8d666df0bf6f81b62f85d50f161d76829ccacde9fcf38c8960a74a6b9",
       "reader_lines": 47,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "Solution.lean",
+      "source_sha256": "8b3b328daf5f07f008235b3b9bb0216069e52d229073638f8b4f9a936b369ffe",
+      "source_lines": 15,
+      "reader_sha256": "8b3b328daf5f07f008235b3b9bb0216069e52d229073638f8b4f9a936b369ffe",
+      "reader_lines": 15,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "39505fd0724969e83aea683d604b8219fa99ae570b16ed2ea7d58dd7bacdc2b2",
+      "dossier_code_sha256": "ff67c2e0bcf090ed9f5ea72d39d043c9f1e7281b1159147d1160506d5b4203f4",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
     },
     {
       "path": "formalization.yaml",
