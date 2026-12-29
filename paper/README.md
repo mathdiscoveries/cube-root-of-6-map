@@ -24,7 +24,7 @@ Programs may also serve as cross-checks. A cross-check repeats a result establis
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
 They need Python 3 and matplotlib, numpy.
 
-These files belong to the edition 2026-12-28-v7 of the paper.
+These files belong to the edition 2026-12-28-v8 of the paper.
 
 ## Checksums
 
