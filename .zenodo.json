@@ -95,6 +95,26 @@
       "identifier": "10.1016/j.indag.2013.03.003",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2302.01904",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://zbmath.org/0348.10037",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.10311",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.20344",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

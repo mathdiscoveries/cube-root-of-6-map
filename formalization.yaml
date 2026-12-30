@@ -172,7 +172,7 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: >-
-      Abstract and equation (2) read on arXiv:2302.01904 (remainder of body unread). Defines a
+      Abstract and map definition read on arXiv:2302.01904 (remainder of body unread). Defines a
       distinct piecewise map with floor(n alpha) on even inputs and floor(n / alpha) on odd inputs.
   - title: "A stopping time problem on the positive integers"
     authors:
@@ -236,7 +236,7 @@ sources:
     type: paper
     location: "arXiv:2611.10311 (2026)"
     relationship: background
-    note: "Abstract read. Collatz-type maps going up by about 3/2 or down by half at chosen integers. Related work named in the companion paper; not used in the Lean development."
+    note: "Abstract, map definition and remark on single halvings read in v1. A downward step at an even input removes all factors of two. The author also considers single halvings. Related work named in the companion paper; not used in the Lean development."
   - title: "Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph"
     authors:
       - "Oleg Vasilyev"
