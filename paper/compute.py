@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Hermetic exact verifier and value emitter for `cube-root-of-6-map`.
+"""Hermetic verifier and value emitter for `cube-root-of-6-map`.
 
 Uses only the Python standard library. Refuses `python3 -O` / `PYTHONOPTIMIZE`
 and uses explicit RuntimeError checks alongside `ouropen_emit.Emitter.check`
 so no validation assertion can ever be stripped.
+
+The checks below cover the listed replays and ledger consistency only.
+Historical sweeps are external inputs. Numerical drift summaries are estimates.
 
 Recomputes the items below and writes every computed number and table of the
 paper through `ouropen_emit`. It does not repeat the historical C/GMP sweeps up
@@ -14,7 +17,7 @@ to 3,621,000,001. For these it checks that their record, with 30 checksums, in
      and exhaustive minimality of 15 (d=-1), 27 (d=0), 51 (d=+1), and 93 (double d=0).
   3. Pure exact integer cube-test verification (zero floating-point decisions) of
      record orbits 15, 49,775, 2,915,156,363, and 13,885,776,609,203,266,287 (Table 2),
-     plus live certified replay of Tier 1/2 headline records and classical Collatz 27.
+     plus live certified replay of Tier 2 and Tier 3 headline records and classical Collatz 27.
   4. Exact three-odd-step block census across all odd starts 3..20,001
      (404,820 visited integers, 60,569 visited blocks, d in {-3..+3}, plus seed share).
   5. Certified fixed-point integer stopping-time sweep on 2..100,000 (cross-checked
@@ -24,7 +27,8 @@ to 3,621,000,001. For these it checks that their record, with 30 checksums, in
      pairwise-disjoint audit windows, 6/6 chunk-to-window record matches; Table 3).
   7. Lean-certified rational-interval-screened (zero binary floats) 80-digit Decimal
      cross-check of Theorem 4 across 1 <= a <= 266,344 plus higher pairs (Table 4).
-  8. Exact balance threshold, coin-flip drift, Collatz drift, and full deterministic
+  8. Floating-point estimates of the balance threshold and the coin-flip and
+     Collatz drifts, plus a deterministic
      9-relative 3,000-bit parity-derived drift benchmark (0 fallbacks).
   9. Five negative-mutation controls (5/5).
 """
@@ -698,7 +702,7 @@ def compute_odd_run_polygon_areas(max_t: int = 11) -> dict[str, object]:
 
 
 def run_nine_map_drift_benchmark() -> list[dict[str, object]]:
-    """Exact deterministic replay of the 9-relative 3,000-bit drift benchmark.
+    """Deterministic replay of the 9-relative 3,000-bit drift benchmark.
 
     Reports the step-pooled parity-derived drift estimator f ln(beta) - (1-f) ln 2
     together with the equal-weight across-trajectory batch standard error (identical
@@ -1015,7 +1019,7 @@ def main() -> int:
     e.check('base_sweep_fallbacks', fast_map.fallbacks == 0)
     e.emit('base_sweep_steps', total_sweep_steps, note='Total stopping steps on 2..100,000')
 
-    # Live-verify Tier 1/2/3 headline stopping/peak records via certified fixed-point arithmetic
+    # Live-verify Tier 2 and Tier 3 headline records via certified fixed-point arithmetic
     k_t2_stop, _ = stopping_time(1089006337, fast_map)
     _, pk_t2_big = stopping_time(1449917797, fast_map)
     t2_peak_digits = len(str(pk_t2_big))
@@ -1063,7 +1067,7 @@ def main() -> int:
     sweep_rows = [
         f'$2 \\le n \\le 100{{,}}000$ (all $n$) & Live replay (\\texttt{{compute.py}}) & '
         f'${format_tex_int(total_sweep_steps)}$ steps; max stop ${format_tex_int(best_stop[0])}$ at ${format_tex_int(best_stop[1])}$ & Archived live replay \\\\',
-        f'$3 \\le n \\le 10^9 + 1$ & Dual C/GMP sweeps & '
+        f'$3 \\le n \\le 10^9 + 1$ & Two checks per start & '
         f'${format_tex_int(int(prov["t1_starts"]))}$ odd starts; $0$ cycles, $0$ unresolved & Historical logs (pinned) \\\\',
         f'$10^9 + 3$ to $2{{,}}000{{,}}000{{,}}001$ & Single C/GMP program & '
         f'${format_tex_int(int(prov["t2_starts"]))}$ odd starts; ${format_tex_int(int(prov["t2_steps"]))}$ steps & Historical logs (pinned) \\\\',
@@ -1135,7 +1139,7 @@ def main() -> int:
     e.emit('coin_drift_4d', f'{coin_drift:.4f}', tex=f'{coin_drift:.4f}', note='4-decimal coin-flip drift')
     e.emit('collatz_drift_5d', f'{collatz_drift:.5f}', tex=f'{collatz_drift:.5f}', note='Classical Collatz drift (ln 3 - 2 ln 2)/3')
     e.emit('d_bound_4d', f'{d_bound_f:.4f}', tex=f'{d_bound_f:.4f}', note='Numerical (beta^2 + beta + 1)/2')
-    e.emit('non_near_slope', f'{math.ceil(non_near_slope * 100) / 100:.2f}', tex=f'{math.ceil(non_near_slope * 100) / 100:.2f}', note='Upper bound on 1/(beta ln 2)')
+    e.emit('non_near_slope', f'{math.ceil(non_near_slope * 1000) / 1000:.3f}', tex=f'{math.ceil(non_near_slope * 1000) / 1000:.3f}', note='Upper bound on 1/(beta ln 2)')
     e.emit('non_near_const', f'{math.ceil(non_near_const * 100) / 100:.2f}', tex=f'{math.ceil(non_near_const * 100) / 100:.2f}', note='Upper bound on 1/(2 beta)')
     e.emit('non_near_cap', non_near_cap, note='Upper bound on non-nearest-b m for a <= 266,344')
 
@@ -1167,7 +1171,7 @@ def main() -> int:
     c6_gap = abs(c6['drift'] - c6['coin'])
     e.emit('drift_r6_odd_5d', f'{r6["odd_share"]:.5f}', tex=f'{r6["odd_share"]:.5f}', note='Measured odd share on 3,000-bit benchmark')
     e.emit('drift_r6_odd_4d', f'{r6["odd_share"]:.4f}', tex=f'{r6["odd_share"]:.4f}', note='4-decimal measured odd share on 3,000-bit benchmark')
-    e.emit('drift_r6_bal_margin', f'{bal_odd - r6["odd_share"]:.4f}', tex=f'{bal_odd - r6["odd_share"]:.4f}', note='Exact 4-decimal distance below zero-drift balance threshold')
+    e.emit('drift_r6_bal_margin', f'{bal_odd - r6["odd_share"]:.4f}', tex=f'{bal_odd - r6["odd_share"]:.4f}', note='Approximate distance (four decimals) below zero-drift balance threshold')
     e.emit('drift_r6_coin_ratio', f'{coin_drift / r6["drift"]:.1f}', tex=f'{coin_drift / r6["drift"]:.1f}', note='Ratio of coin-flip drift to measured 3,000-bit drift')
     e.emit('drift_r6_collatz_ratio', f'{collatz_drift / r6["drift"]:.1f}', tex=f'{collatz_drift / r6["drift"]:.1f}', note='Ratio of Collatz drift to measured 3,000-bit drift')
     e.emit('drift_r6_val', f'{r6["drift"]:.5f}', tex=f'{r6["drift"]:.5f}', note='Measured parity-derived drift of round(n*6^(1/3))')
@@ -1181,6 +1185,8 @@ def main() -> int:
     e.emit('drift_f15_beta', f'{f15["beta"]:.5f}', tex=f'{f15["beta"]:.5f}', note='15^(1/4) value')
     e.emit('drift_f15_val', f'{f15["drift"]:.5f}', tex=f'{f15["drift"]:.5f}', note='Measured drift of floor(n*15^(1/4))')
     e.emit('drift_f15_coin', f'{f15["coin"]:.5f}', tex=f'{f15["coin"]:.5f}', note='Coin-flip drift of floor(n*15^(1/4))')
+    e.emit('drift_f15_gap', f'{f15["drift"] - f15["coin"]:.5f}',
+           note='Parity contribution above the fair-coin drift for floor(n*15^(1/4))')
     for row in drift_rows:
         e.emit(f'bench_{row["key"]}_drift', f'{row["drift"]:.5f}', tex=f'{row["drift"]:.5f}', auxiliary=True)
         e.emit(f'bench_{row["key"]}_coin', f'{row["coin"]:.5f}', tex=f'{row["coin"]:.5f}', auxiliary=True)
