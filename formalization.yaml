@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "The Cube-Root-of-6 Map: Hidden 3n Structure, Cycle Bounds, Odd-Run Density, and Verification through 3,621,000,001"
+  name: "The cube-root-of-6 Collatz-like map conjecture"
   description: >-
     Pure-kernel Lean 4.35 + Mathlib formalization for the cube-root-of-6 map T(n) = n/2 (even n),
     T(n) = round(n * 6^(1/3)) (odd n). The library proves seven compared theorems using
@@ -32,7 +32,7 @@ classification:
   msc2020: ["11B83", "11J70", "11K06", "37P99"]
 
 sources:
-  - title: "The Cube-Root-of-6 Map: Hidden 3n Structure, Cycle Bounds, Odd-Run Density, and Verification through 3,621,000,001"
+  - title: "The cube-root-of-6 Collatz-like map conjecture"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25336553"

@@ -1,6 +1,6 @@
-# CubeRoot6Map (Lean 4 Formalization)
+# The cube-root-of-6 Collatz-like map conjecture (Lean 4 Formalization)
 
-Pure-kernel Lean 4 (`v4.35.0` + Mathlib) formalization of *The Cube-Root-of-6 Map: Hidden 3n Structure, Cycle Bounds, Odd-Run Density, and Verification through 3,621,000,001*.
+Pure-kernel Lean 4 (`v4.35.0` + Mathlib) formalization of *The cube-root-of-6 Collatz-like map conjecture*.
 
 ## Scope
 
