@@ -40,7 +40,8 @@ Formalizes **Theorem 4 (`thm:cycle-bound`)**, **Proposition 6(5)**, the cycle-fl
 2. **High-precision pure-kernel `log 2` and `log 3` bounds:** Using `monotoneOn_of_deriv_nonneg`
    for the `atanh` expansion of `log ((1 + x)/(1 - x))` and the exact rational identities
    `2 = (16/15)^7 (25/24)^5 (81/80)^3`, `3 = (16/15)^11 (25/24)^8 (81/80)^5`, we certify `log 2`
-   and `log 3` to `10^(-18)` in pure-kernel Lean 4.
+   and `log 3` in pure-kernel Lean 4, each in an interval of width `10^(-21)` (`log_two_bounds`,
+   `log_three_bounds`).
 3. **Master Unimodular Cycle-Floor Theorem:** Let `(q₀, p₀)` and `(q₁, p₁)` form a unimodular
    basis of `ℤ²` with natural coordinates and `q₀, q₁ ≥ 1`. Suppose `Δ₀ = q₀ log β - p₀ log 2`
    and `Δ₁ = q₁ log β - p₁ log 2` have opposite signs. For any `c : ℕ` with `c * |Δ₁| < |Δ₀|`,

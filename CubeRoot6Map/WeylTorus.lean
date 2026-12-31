@@ -372,8 +372,9 @@ theorem weyl_continuous_real (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → ℝ)
   exact h
 
 /-- **2D Weyl Equidistribution for Open Sets with Null Frontier (Indicator Form):**
-If `V ⊆ UnitAddTorus (Fin 2)` is open and `torusMeasure (frontier V) = 0`, then the Birkhoff
-average of `V.indicator 1` along `x₀ + k • α` converges to `(torusMeasure V).toReal`. -/
+Assume that `1, α 0, α 1` are linearly independent over `ℤ`. If `V ⊆ UnitAddTorus (Fin 2)` is open
+and `torusMeasure (frontier V) = 0`, then the Birkhoff average of `V.indicator 1` along
+`x₀ + k • α` converges to the Haar probability `(torusMeasure V).toReal`. -/
 theorem weyl_open_nullFrontier_indicator (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → ℝ)
     (hindep : ∀ (a b c : ℤ), (a : ℝ) + (b : ℝ) * α 0 + (c : ℝ) * α 1 = 0 →
       a = 0 ∧ b = 0 ∧ c = 0)
@@ -549,8 +550,9 @@ theorem weyl_open_nullFrontier_indicator (x₀ : UnitAddTorus (Fin 2)) (α : Fin
   constructor <;> linarith
 
 /-- **2D Weyl Equidistribution for Open Sets with Null Frontier (Cardinality Form):**
-If `V ⊆ UnitAddTorus (Fin 2)` is open and `torusMeasure (frontier V) = 0`, then the hitting
-frequency `|{k < N : x₀ + k • α ∈ V}| / N` converges to `(torusMeasure V).toReal`. -/
+Assume that `1, α 0, α 1` are linearly independent over `ℤ`. If `V ⊆ UnitAddTorus (Fin 2)` is open
+and `torusMeasure (frontier V) = 0`, then the hitting frequency `|{k < N : x₀ + k • α ∈ V}| / N`
+converges to the Haar probability `(torusMeasure V).toReal`. -/
 theorem weyl_open_nullFrontier (x₀ : UnitAddTorus (Fin 2)) (α : Fin 2 → ℝ)
     (hindep : ∀ (a b c : ℤ), (a : ℝ) + (b : ℝ) * α 0 + (c : ℝ) * α 1 = 0 →
       a = 0 ∧ b = 0 ∧ c = 0)

@@ -99,7 +99,7 @@ theorem T_17 : T 17 = 31 :=
 theorem T_19 : T 19 = 35 :=
   T_odd_eq_of_cube (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Exact table of `T(1..20)` matching Section 2 and `recompute.py`. -/
+/-- Exact table of `T(1..20)` matching Section 2 and the current `compute.py`. -/
 theorem T_table_1_to_20 :
     [T 1, T 2, T 3, T 4, T 5, T 6, T 7, T 8, T 9, T 10,
      T 11, T 12, T 13, T 14, T 15, T 16, T 17, T 18, T 19, T 20] =

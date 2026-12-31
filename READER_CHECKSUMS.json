@@ -178,18 +178,491 @@
       ]
     },
     {
+      "path": "CubeRoot6Map/CycleBound.lean",
+      "source_sha256": "d1da7682bca48db833caffaf1073a766b452a0b64aa45f68d93bdf2b47dc79a9",
+      "source_lines": 1344,
+      "reader_sha256": "d1da7682bca48db833caffaf1073a766b452a0b64aa45f68d93bdf2b47dc79a9",
+      "reader_lines": 1344,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "dbce9ba89882a4519f56090358be10ac07785756d33104731484995917f564bf",
+      "dossier_code_sha256": "0c8b7edf3fd9c6c6c2b7aec14ee87c4cb1f66c7e2e3681b47c0de211f5fd3bae",
+      "dossier_doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "mod_doc"
+        ],
+        [
+          190,
+          false,
+          "mod_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ],
+        [
+          353,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "mod_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          458,
+          false,
+          "decl_doc"
+        ],
+        [
+          632,
+          false,
+          "mod_doc"
+        ],
+        [
+          632,
+          false,
+          "decl_doc"
+        ],
+        [
+          787,
+          false,
+          "decl_doc"
+        ],
+        [
+          809,
+          false,
+          "mod_doc"
+        ],
+        [
+          809,
+          false,
+          "decl_doc"
+        ],
+        [
+          850,
+          false,
+          "decl_doc"
+        ],
+        [
+          887,
+          false,
+          "decl_doc"
+        ],
+        [
+          927,
+          false,
+          "decl_doc"
+        ],
+        [
+          975,
+          false,
+          "decl_doc"
+        ],
+        [
+          1023,
+          false,
+          "decl_doc"
+        ],
+        [
+          1030,
+          false,
+          "decl_doc"
+        ],
+        [
+          1070,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CubeRoot6Map/Examples.lean",
+      "source_sha256": "d15d8aadb1f37548fa66d4aed16920d0c5747a210fcd69639f55a2720bb179c8",
+      "source_lines": 443,
+      "reader_sha256": "d15d8aadb1f37548fa66d4aed16920d0c5747a210fcd69639f55a2720bb179c8",
+      "reader_lines": 443,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e1ad9e0233ffdda72010c9506308868161a10f764755ccabef9f88b48cb76f08",
+      "dossier_code_sha256": "713020925eb5adf6d054324bf509638ba0cee6cea2a44a2646f836d1b2d6641e",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "mod_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "mod_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "mod_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CubeRoot6Map/Hidden3n.lean",
+      "source_sha256": "a2ec695a588fa790a1e7dd5af914db4b26ea17d8102b60498ae89a140c0a0d2c",
+      "source_lines": 397,
+      "reader_sha256": "a2ec695a588fa790a1e7dd5af914db4b26ea17d8102b60498ae89a140c0a0d2c",
+      "reader_lines": 397,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7baaca675bb3eaf381dd0c29121af4ec9b723dced24fe12be2628a17bc0fe68b",
+      "dossier_code_sha256": "884412140a7ac6344de369b1a3376ea0b683d1d75d213e9476385280891e06c3",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "mod_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "mod_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CubeRoot6Map/WeylTorus.lean",
+      "source_sha256": "8935c73a59c3266a307b803ca6bb9b32036a90c3c44966e0a107a67e1c2dbf20",
+      "source_lines": 580,
+      "reader_sha256": "8935c73a59c3266a307b803ca6bb9b32036a90c3c44966e0a107a67e1c2dbf20",
+      "reader_lines": 580,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5f80f07d9c50c5066934d3d7bfb97cb4d5ac38fb2bb17118f7667b3ebab11cdf",
+      "dossier_code_sha256": "36b6a066f0d2ed6a3ac5c6ee6b4146fc5b63a466544bfe976a125f208cdc9f1c",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "CubeRoot6Map/fidelity.json",
       "source_sha256": "c6c1cb3aec1efaa459c11ca00cfa8d8e1b2903802d512fab3919e5b8a8a4effd",
       "source_lines": 317,
-      "reader_sha256": "7b0af1e864f3166d48da4328de5feeb78f5407decc188fce071ba60e46dfd07f",
-      "reader_lines": 298,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "f9f3ed0ff44e3f4cf0b3846673c78fe95023facc90f4908ffd4af4e1b7a5f118",
+      "reader_lines": 299,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CubeRoot6Map/receipt.json",
-      "source_sha256": "6b27885024e558a1e4180199b78db763887aa46097a817a45b9c9359610f4c8e",
-      "source_lines": 3362,
-      "reader_sha256": "33043f88dc34682858a4c35b1cc8cd18db5a6000184b80fb6e70a58bb8767c3f",
+      "source_sha256": "43785065c5322b2b05eb20538b9a5fb919007c86f28cf6c9364b3314c0859e06",
+      "source_lines": 3366,
+      "reader_sha256": "bc028ed58ee1c2cdcafbbeccacfdc4c8d05c064bb55a88115650012e04b6a40e",
       "reader_lines": 3095,
       "summary": "standalone reader metadata export"
     },

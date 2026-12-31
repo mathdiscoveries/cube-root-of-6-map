@@ -135,7 +135,8 @@ theorem three_odd_steps_odd_iff_offset_odd (n : ℕ) :
     refine ⟨(k + 3 * (n : ℤ)).toNat, ?_⟩
     omega
 
-/-- The offset `d = T^[3] n - 6 n` equals `round (β^2 e(n) + β e(T n))`. -/
+/-- For `n ≥ 1` with `T^[2] n` odd, the offset `d = T^[3] n - 6 n` equals
+`round (β^2 e(n) + β e(T n))`. -/
 theorem three_odd_steps_offset_eq_round {n : ℕ} (hn : 1 ≤ n)
     (h2 : Odd (T^[2] n)) :
     (T^[3] n : ℤ) - 6 * (n : ℤ) = round (beta ^ 2 * err n + beta * err (T n)) := by

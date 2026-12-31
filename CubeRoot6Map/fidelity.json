@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "c8c5989fa845ded6fd0598ab5226f30e6e3a35e92af8b58c08d35eecfd5ac399",
+  "sources_sha256": "a61edb1fac1576a231e3ab0b6b7b6e44d7b7af43484032f97845ab008b5ccb5c",
   "scope": {
     "axiom_reports": 194,
     "specification_definitions": 57,
@@ -294,5 +294,6 @@
       "class": "external_compute_scale",
       "name": "CubeRoot6Map.OddSweepUpTo3621000001"
     }
-  ]
+  ],
+  "shipped_source_files": 11
 }
