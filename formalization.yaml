@@ -117,8 +117,9 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: >-
-      Review/bibliographic record only (zbMATH Zbl 1136.11019 and Lagarias 2006; journal original
-      unread in full). Contextual background on classical 3x+1 m-cycle bounds using linear forms
+      2005 journal original unread in full, known through zbMATH Zbl 1136.11019 and Lagarias 2006.
+      Read the abstract and selected passages (with Lemma 1) of the authors' version 1.44 of
+      31 August 2010. Contextual background on classical 3x+1 m-cycle bounds using linear forms
       in logarithms in the classical Crandall-Eliahou setting (not adapted here).
   - title: "The 3x+1 Problem and its Generalizations"
     authors:
