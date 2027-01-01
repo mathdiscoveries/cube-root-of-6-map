@@ -23,7 +23,7 @@ The paper lists these external checks.
 ## How to run
 
 Start Python programs with `python3` from the directory containing the program.
-The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. The `numbers.json` that they gave is the copy here, not the original that Checksums names beside it.
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
@@ -37,9 +37,9 @@ Programs supplied with changes:
 
 - `compute.py`: a copy; the opening comment says that the historical sweeps are not repeated; no line of code differs. SHA-256 of the original: `acc109081f2671f86b3753be18ae926ec56ba634c07d354cdc9a74a66d17aa2f`; of this copy: `e505966b1f95f38af701ac68cb5deb47a8df50d8d2dd05871289373fff3f4d7d`.
 
-These files belong to the edition 2026-12-31-v12 of the paper.
+These files belong to the edition 2027-01-01-v13 of the paper.
 <!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
-<!-- edition folder 2026-12-31-v11 -->
+<!-- edition folder 2027-01-01-v12 -->
 
 ## Checksums
 
