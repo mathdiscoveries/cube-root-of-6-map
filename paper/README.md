@@ -4,7 +4,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic verifier and value emitter for `cube-root-of-6-map`. | Sections 1, 2, 3, 4, 7 | 27 s |
+| `paper/compute.py` | Hermetic verifier and value emitter for `cube-root-of-6-map`. | Sections 1, 2, 3, 4, 7 | 28 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -13,7 +13,7 @@ Programs may also serve as cross-checks. A cross-check repeats a result establis
 
 | Statement | Proof and assumptions | Program and role |
 | --- | --- | --- |
-| Prop. 7: Combining Lean 4 strong induction and unimodular cycle floors with the stopping-time sweep through 3,621,000,001 proves every positive n <= 3,621,000,001 reaches 1, forces any nontrivial cycle to have at least 266,345 steps, and proves (143,069, 123,276) is the unique shortest surviving free-integer count pair | Conditional Lean proof with an external certificate. Conditional on one hypothesis that Lean does not prove: every odd start 3 <= n <= 3,621,000,001 drops below itself. Lean 4 proves the deduction from it (CubeRoot6Map.paper_prop7_committed_sweep). The hypothesis rests on historical C/GMP runs, which are not repeated here. According to the record of those runs, three programs together checked each odd start in 3..10^9+1 twice, one program swept 10^9+3..2,000,000,001, and another swept 2,000,000,003..3,621,000,001. The companion paper reports an independent rerun of 11,000,009 starts (1.36%) in 11 windows of that upper range. data/sweep-provenance.json holds counts, selected results and checksums. The programs and logs are not in this folder. compute.py checks that the record is consistent, compares six recorded values between the upper chunks and the windows, sweeps 2..100,000 itself and replays selected starts. | `paper/compute.py` (Hermetic standard-library Python verifier for Proposition 8, Tables 1-4, Figures 1-2, the 2..100,000 live sweep tier, and the 30-file SHA-256-pinned provenance ledger data/sweep-provenance.json for Proposition 7.) |
+| Prop. 7: Combining Lean 4 strong induction and unimodular cycle floors with the stopping-time sweep through 3,621,000,001 proves every positive n <= 3,621,000,001 reaches 1, forces any nontrivial cycle to have at least 266,345 steps, and proves (143,069, 123,276) is the unique shortest surviving free-integer count pair | Conditional Lean proof with an external certificate. Conditional on one hypothesis that Lean does not prove: every odd start 3 <= n <= 3,621,000,001 drops below itself. Lean 4 proves the deduction from it (CubeRoot6Map.paper_prop7_committed_sweep). The hypothesis rests on historical C/GMP runs, which are not repeated here. According to the record of those runs, each odd start in 3..10^9+1 was checked twice, by three programs together, one program swept 10^9+3..2,000,000,001, and one swept 2,000,000,003..3,621,000,001, where another program repeated 1.36% of the starts (11,000,009). data/sweep-provenance.json holds their counts, selected results and checksums. The programs and logs are not in this folder. compute.py checks that the record is consistent, sweeps 2..100,000 itself and replays selected starts. | `paper/compute.py` (Hermetic standard-library Python verifier for Proposition 8, Tables 1-4, Figures 1-2, the 2..100,000 live sweep tier, and the 30-file SHA-256-pinned provenance ledger data/sweep-provenance.json for Proposition 7.) |
 | Prop. 8: Live replay of long record orbits (15, 49,775, 2,915,156,363, 13,885,776,609,203,266,287), 60,569 distinct visited block census (34.5% at d = 0), and base sweep 2..100,000 in exact integer arithmetic, plus rational-screened 80-digit Decimal Table 4 cross-check | The full claim relies on a certificate. Directly replayed in exact arbitrary-precision integer arithmetic (zero floating-point decisions for all orbits, census, and base sweep) plus rational-interval-screened (zero binary floats) 80-digit Decimal Table 4 cross-check (1 <= a <= 266,344) by compute.py (corroborating Lean 4 Proposition 6). | `paper/compute.py` (Hermetic standard-library Python verifier for Proposition 8, Tables 1-4, Figures 1-2, the 2..100,000 live sweep tier, and the 30-file SHA-256-pinned provenance ledger data/sweep-provenance.json for Proposition 7.) |
 
 The paper lists these external checks.
@@ -37,9 +37,9 @@ Programs supplied with changes:
 
 - `compute.py`: a copy; the opening comment says that the historical sweeps are not repeated; no line of code differs. SHA-256 of the original: `acc109081f2671f86b3753be18ae926ec56ba634c07d354cdc9a74a66d17aa2f`; of this copy: `e505966b1f95f38af701ac68cb5deb47a8df50d8d2dd05871289373fff3f4d7d`.
 
-These files belong to the edition 2027-01-01-v14 of the paper.
+These files belong to the edition 2027-01-01-v15 of the paper.
 <!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
-<!-- edition folder 2027-01-01-v13 -->
+<!-- edition folder 2027-01-01-v14 -->
 
 ## Checksums
 
