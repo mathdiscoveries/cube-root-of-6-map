@@ -282,8 +282,9 @@ fidelity:
   divergences: >-
     (1) Proposition 7 (paper_prop7_committed_sweep) is proved in Lean 4 conditionally on the atomic
     external compute-scale stopping-time sweep predicate OddSweepUpTo3621000001; (2) Proposition 8
-    (long record trajectories and census) is verified by exact integer Python replay rather than
-    inside Lean 4; (3) Conjecture 9 (global convergence and cycle-freeness NoNontrivialCycle)
+    is not proved in Lean 4. The paper's Python script replays its selected record orbits and its
+    block census in exact integer arithmetic, while the record rank of one start in the upper range
+    comes from historical logs that are not supplied; (3) Conjecture 9 (global convergence and cycle-freeness NoNontrivialCycle)
     remains explicitly open; Theorem 4 (paper_thm4_cycle_bound) is proved unconditionally for every
     nontrivial cycle, while existence of such a cycle (hypothesis satisfiability) is equivalent
     to the failure of NoNontrivialCycle (sorry-free receipt

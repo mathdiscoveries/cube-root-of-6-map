@@ -1,299 +1,290 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "a61edb1fac1576a231e3ab0b6b7b6e44d7b7af43484032f97845ab008b5ccb5c",
+  "sources_sha256": "818c374a316fab909da443b062668f867348adc8a38b2dd40db3ef35bf8ff919",
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "scope": {
     "axiom_reports": 194,
-    "specification_definitions": 57,
     "compared_theorems": 7,
     "supporting": 187,
-    "note": "CubeRoot6Map/Verify.lean runs #print axioms on 194 declarations: the 7 compared theorems and 187 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. After the audit, AI systems corrected the wording of this record. Each new passage was then read by an AI system in a separate session that had not written it."
+    "note": "axiom_reports counts the standalone #print axioms queries in CubeRoot6Map/Verify.lean, not all declarations; Challenge.lean and Solution.lean match under the kernel comparator using standard Lean axioms only. CubeRoot6Map/Verify.lean runs #print axioms on 194 declarations: the 7 library theorems that prove the statements compared in Challenge.lean and 187 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
+  "open_problems": [
+    {
+      "lean_def": "CubeRoot6Map.NoNontrivialCycle",
+      "source_quote": "No nontrivial periodic orbit of `T` exists outside the trivial 2-cycle `{1, 2}` (`IsEmpty NontrivialCycle`); equivalently, every periodic orbit of `T` on the positive integers has minimum element in `{1, 2}`.",
+      "lean_statement_sha256": "403a0d25f0ad548b623b997867830b27d3e7fb155d3e38dc45ff4e3fc7900cda",
+      "open_citation": "Companion paper, version 5 (sources/target.md, Conjecture 9(1) and Proposition 7: \"Whether a nontrivial cycle exists remains open.\") and the informal claim ledger (Open Problem section)."
+    }
+  ],
   "claims": [
     {
       "claim_id": "C1",
-      "id": "C1",
       "is_main": true,
       "informal_statement": "For every odd integer `n ≥ 1`, `n * β` is never a half-integer (`k + 1/2` for any integer `k`), `T(n)` equals `round(n * β)` and is the strictly unique nearest integer to `n * β`, for every `m ≥ 1` we have `T(n) = m` if and only if `(2m - 1)^3 < 48 n^3 < (2m + 1)^3`, and `T(n) = ⌊(⌊(48 n^3)^(1/3)⌋ + 1) / 2⌋ = ⌊(icbrt(48 n^3) + 1) / 2⌋`.",
       "lean_theorem": "CubeRoot6Map.paper_prop1_cube_criterion",
       "lean_statement_sha256": "f05a466d2d016ba35cb7ac15d97b357c2280ada2fbad6723cf629a36528ff333",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "For odd n ≥ 1 the two integer quantifiers cover every possible tie and every competing integer. The distance comparison is strict. Both directions of the strict cube test hold for m ≥ 1. The real radical has nonnegative floor, and natural division gives the outer floor in both formulas. The sanity witness takes n = 1.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "CubeRoot6MapSanity.paper_prop1_cube_criterion_nonvacuous"
+      "nonvacuous_witness": "CubeRoot6MapSanity.paper_prop1_cube_criterion_nonvacuous",
+      "justification": "CubeRoot6Map.paper_prop1_cube_criterion quantifies over every odd natural number n with 1 <= n and proves all five parts verbatim: n * CubeRoot6Map.beta is never k + 1/2 for any k : Int; CubeRoot6Map.T n agrees with round (n * CubeRoot6Map.beta) and is strictly closer to n * CubeRoot6Map.beta than every other integer k; for every m >= 1, CubeRoot6Map.T n = m holds iff (2 * m - 1)^3 < 48 * n^3 < (2 * m + 1)^3 (with no Nat subtraction underflow since 1 <= m); and CubeRoot6Map.T n equals both (Nat.floor ((48 * n^3)^(1/3)) + 1) / 2 and (CubeRoot6Map.icbrt (48 * n^3) + 1) / 2. Outer hypotheses are witnessed by CubeRoot6MapSanity.paper_prop1_cube_criterion_nonvacuous."
     },
     {
       "claim_id": "C2",
-      "id": "C2",
       "is_main": true,
       "informal_statement": "Whenever `n ≥ 1`, `n`, `T(n)`, and `T^[2](n)` are all odd, there exists `d ∈ {-3, -2, -1, 0, 1, 2, 3}` with `T^[3](n) = 6n + d` and `d = β^2 e(n) + β e(T(n)) + e(T^[2](n))`, and when `T^[3](n) = 6n` we have `T^[3](n)` even, `T^[4](n) = 3n`, and `T^[4](n)` odd; moreover, for every odd `n ≥ 1` and `j ≥ 1`, executing `j` consecutive tripling blocks along `T^[4r](n)` is equivalent to `ExecutesTriplingPasses n j` and implies `T^[4r](n) = 3^r n` for `r ≤ j` and `|e(n)| < 1 / (2 · 3^(j - 1))`, while `e(n) ≠ 0`, so no orbit executes infinitely many consecutive tripling passes or stays in the `3n` channel forever.",
       "lean_theorem": "CubeRoot6Map.paper_thm2_hidden_3n",
       "lean_statement_sha256": "8bce7ac1aba6811d26584099443b42f6d0d08889eddbec30e50590c2333144b0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The signed offset and its real error identity use the same d after three odd inputs. Zero offset gives even 6n and odd 3n after halving. For j ≥ 1 the orbit test through r < j is equivalent to testing the starts 3^r n. The value formula includes r = j. The strict error estimate, nonzero error and both exclusions of endless passes are explicit.",
-      "witness_coverage": "inapplicable"
+      "witness_coverage": "inapplicable",
+      "justification": "CubeRoot6Map.paper_thm2_hidden_3n proves both parts with exact quantifiers and definitions: whenever 1 <= n and n, CubeRoot6Map.T n, and CubeRoot6Map.T^[2] n are odd, there exists d in {-3, -2, -1, 0, 1, 2, 3} with CubeRoot6Map.T^[3] n = 6 * n + d and d = CubeRoot6Map.beta^2 * CubeRoot6Map.err n + CubeRoot6Map.beta * CubeRoot6Map.err (CubeRoot6Map.T n) + CubeRoot6Map.err (CubeRoot6Map.T^[2] n), and CubeRoot6Map.T^[3] n = 6 * n implies Even (CubeRoot6Map.T^[3] n), CubeRoot6Map.T^[4] n = 3 * n, and Odd (CubeRoot6Map.T^[4] n); and for every odd n >= 1 and j >= 1, consecutive CubeRoot6Map.IsTriplingBlock passes along CubeRoot6Map.T^[4 * r] n are equivalent to CubeRoot6Map.ExecutesTriplingPasses n j, forcing CubeRoot6Map.T^[4 * r] n = 3^r * n for r <= j and |CubeRoot6Map.err n| < 1 / (2 * 3^(j - 1)) (no underflow since 1 <= j), while CubeRoot6Map.err n != 0 and neither infinite tripling pass predicate holds."
     },
     {
       "claim_id": "C3",
-      "id": "C3",
       "is_main": true,
       "informal_statement": "For every odd integer `n ≥ 3`, if `T(n)` is even then `T^[2](n) < n`, and if `T(n)` is odd and `4 ∣ T^[2](n)` then `T^[4](n) < n`.",
       "lean_theorem": "CubeRoot6Map.paper_prop3_easy_descents",
       "lean_statement_sha256": "d850412ab74a2ed5163debd1a48f9ff5dfe1172b3b181d01ac9d6b54e7aa12c1",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Both implications hold at every odd n ≥ 3. The second retains oddness of T(n) and divisibility of the second iterate by four. The witness n = 3 meets the outer assumptions. The two branches also occur, at n = 9 and n = 5 respectively.",
       "witness_coverage": "required",
-      "nonvacuous_witness": "CubeRoot6MapSanity.paper_prop3_easy_descents_nonvacuous"
+      "nonvacuous_witness": "CubeRoot6MapSanity.paper_prop3_easy_descents_nonvacuous",
+      "justification": "CubeRoot6Map.paper_prop3_easy_descents quantifies over every odd natural number n >= 3 and proves both exact descent implications: Even (CubeRoot6Map.T n) -> CubeRoot6Map.T^[2] n < n, and Odd (CubeRoot6Map.T n) -> 4 | CubeRoot6Map.T^[2] n -> CubeRoot6Map.T^[4] n < n. Outer hypotheses are witnessed by CubeRoot6MapSanity.paper_prop3_easy_descents_nonvacuous (and both inner branches are mathematically non-vacuous, realized by n = 9 and n = 5)."
     },
     {
       "claim_id": "C4",
-      "id": "C4",
       "is_main": true,
       "informal_statement": "Every nontrivial cycle `C` (minimum `m`, period `L`, `a` odd steps, `b` halvings) satisfies `m` odd, `m ≥ 3`, `a ≥ 1`, `b ≥ 1`, `a + b = L`, `a log β ≠ b log 2`, the master bound `m < 1 / (2 β (1 - exp(-|a log β - b log 2| / a)))`, the sweep consequence `S < m` and `|a log β - b log 2| < -a log(1 - 1 / (2 β S))` whenever `S ≥ 1` and all `1 ≤ n ≤ S` reach `1`, and the non-nearest bound `m < a / (β log 2) + 1 / (2 β)` whenever `|a log β - b log 2| ≥ (log 2) / 2` (proved unconditionally for every such cycle; non-vacuity of the hypotheses, that is, existence of a nontrivial cycle, is equivalent to failure of the open cycle-freeness problem `NoNontrivialCycle`).",
       "lean_theorem": "CubeRoot6Map.paper_thm4_cycle_bound",
       "lean_statement_sha256": "df01214bcace73b779f78e685a2b481b3975c9614a9668802e638f69ec6fa3e0",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The sole outer input is a positive periodic orbit at its nontrivial minimum. Counting positions before the return gives a and b even for repeated laps. Lean proves the parity, lower bounds, sum, log inequality and strict master bound for every such input. The reachability consequence uses any S ≥ 1 with full coverage, and the final estimate includes equality at (log 2)/2. The conditional witness equates existence of exactly this input with failure of NoNontrivialCycle.",
       "witness_coverage": "required",
       "nonvacuous_witness": "",
       "nonvacuity_class": "conditional-on-open-problem",
       "conditional_witness": "CubeRoot6MapSanity.paper_thm4_cycle_bound_cond",
-      "open_problem": "CubeRoot6Map.NoNontrivialCycle"
+      "open_problem": "CubeRoot6Map.NoNontrivialCycle",
+      "justification": "CubeRoot6Map.paper_thm4_cycle_bound quantifies over every C : CubeRoot6Map.NontrivialCycle (least element C.m >= 1 with C.m != 1 and C.m != 2, period C.L >= 1 not required minimal, odd-step count C.a, even-step count C.b) and proves all nine exact clauses: Odd C.m, 3 <= C.m, 1 <= C.a, 1 <= C.b, C.a + C.b = C.L, C.a * Real.log CubeRoot6Map.beta != C.b * Real.log 2, the master upper bound on C.m, the sweep consequence for every S >= 1 where all 1 <= n <= S satisfy CubeRoot6Map.ReachesOne n, and the non-nearest upper bound when Real.log 2 / 2 <= |C.a * Real.log CubeRoot6Map.beta - C.b * Real.log 2|. An inhabitant of CubeRoot6Map.NontrivialCycle is literally a counterexample to the open problem CubeRoot6Map.NoNontrivialCycle, as certified by CubeRoot6MapSanity.paper_thm4_cycle_bound_cond."
     },
     {
       "claim_id": "C5",
-      "id": "C5",
       "is_main": true,
       "informal_statement": "We have `oddRunArea 0 = 1` and `oddRunRegion 0 = (-1/2, 1/2)^2`; for every `t : ℕ`, `oddRunArea t > 0`, `oddRunRegion t ⊆ (-1/2, 1/2)^2`, `oddRunArea t` equals the sum over `w : Fin t → OddDigit` of the Lebesgue area of `cellSet w`, the cells `cellSet w` are pairwise disjoint, and each `cellSet w` is open, convex, contained in `(-1/2, 1/2)^2`, and equal to an intersection of three open strips in distinct directions, each bounded by parallel lines (the three linear forms are `p.1`, `p.2`, and `β^2 p.1 + β p.2`); and for every integer `r ≥ 3`, the proportion of the first `N` positive odd starts `2k + 1` having an odd run of length at least `r` converges as `N → ∞` to `oddRunArea (r - 3) / 4` (in particular to `1/4` at `r = 3`).",
       "lean_theorem": "CubeRoot6Map.paper_thm5_odd_run_density",
       "lean_statement_sha256": "9584fa595c140db624871280bb6f16957e2523edcaece97e41c18c64b149e282",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "All words on the four signed odd digits enter the union and area sum. The square and unit area at t = 0, positivity for every t, disjointness, openness, convexity and containment are explicit. The strict bounds use the stated linear forms, with distinct directions since β > 0. Nonempty cells force ordered endpoints. An empty cell can also be represented by a coordinate box and a disjoint oblique strip. The limit counts k < N with odd iterates at every i < r and gives the asserted area divided by four, including r = 3.",
-      "witness_coverage": "inapplicable"
+      "witness_coverage": "inapplicable",
+      "justification": "CubeRoot6Map.paper_thm5_odd_run_density proves CubeRoot6Map.oddRunArea 0 = 1, CubeRoot6Map.oddRunRegion 0 = CubeRoot6Map.openErrSquare, and for every t : Nat: 0 < CubeRoot6Map.oddRunArea t, CubeRoot6Map.oddRunRegion t <= CubeRoot6Map.openErrSquare (ensuring finite volume <= 1 so ENNReal.toReal never hits infinity), area additivity over w : Fin t -> CubeRoot6Map.OddDigit, pairwise disjointness of CubeRoot6Map.cellSet w, openness, convexity, inclusion in CubeRoot6Map.openErrSquare, and the three-strip representation in p.1, p.2, and CubeRoot6Map.beta^2 * p.1 + CubeRoot6Map.beta * p.2 (three distinct directions since CubeRoot6Map.beta > 0). It further proves convergence of the empirical odd-start proportion satisfying CubeRoot6Map.HasOddRun (2 * k + 1) r to CubeRoot6Map.oddRunArea (r - 3) / 4 for all r >= 3 and to 1/4 at r = 3."
     },
     {
       "claim_id": "C6",
-      "id": "C6",
       "is_main": true,
       "informal_statement": "Pure-kernel verification establishes the exact table `T(1..20) = [2, 1, 5, 2, 9, 3, 13, 4, 16, 5, 20, 6, 24, 7, 27, 8, 31, 9, 35, 10]`, the worked orbit of `3` (`7` steps to `1`, stopping time `6`, peak `16`), minimal starts `15` (`d = -1`), `27` (`d = 0`), `51` (`d = +1`), and `93` (double `d = 0` pass), high-precision rational brackets for `log 2`, `log 3`, `log β`, and `β`, all five unimodular cycle-floor bounds (`L ≤ 20`, `L ≤ 400`, `L ≤ 3000`, `L < 88369` / `m > 2000000001`, `L < 266345` / `m > 3621000001`), free-pair exclusion below `266,345` and uniqueness of the critical survivor `(143069, 123276)` with bound in `(10869697130, 10869697132)`, all five negative-mutation controls (`T_floor` fixed point `1` and least-period-24 cycle at `11`, `T_ceil` 2-cycles `{3, 6}` and `{5, 10}`, perturbed `T(3) ≠ 6`, sharp `d = +3` at `4831`, and `(47468, 40901)` bracket in `(2000000001, 3621000001)`), and equivalence of `CubeRoot6Conjecture` with `IsEmpty NontrivialCycle` plus boundedness of every positive orbit.",
       "lean_theorem": "CubeRoot6Map.paper_prop6_kernel_checks",
       "lean_statement_sha256": "90675f6ac53145f585f1c439b2965350ee3b769931b20da3523db091567ef748",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The exact table and prefixes show the first hit, first drop and attained peak at start 3. Smaller odd starts are excluded for each specified block. Lean proves the rational brackets, the five period bounds with their strict or inclusive endpoints, both reverse thresholds and all mutation controls. The free-pair inequalities exclude every smaller sum and every other tie, and the exceptional bound lies strictly in the quoted interval. The final equivalence requires both cycle absence and a bound depending on each positive start.",
-      "witness_coverage": "inapplicable"
+      "witness_coverage": "inapplicable",
+      "justification": "CubeRoot6Map.paper_prop6_kernel_checks proves all 14 pure-kernel conjuncts matching every value, bound, and quantifier: CubeRoot6Map.T on 1..20; the orbit, stopping time 6, peak 16, and CubeRoot6Map.ReachesOne 3; minimal starts 15 (d = -1), 27 (CubeRoot6Map.IsTriplingBlock 27), 51 (d = +1), and 93 (CubeRoot6Map.ExecutesTriplingPasses 93 2); rational enclosures for Real.log 2, Real.log 3, Real.log CubeRoot6Map.beta, and CubeRoot6Map.beta; all five cycle-floor bounds on CubeRoot6Map.NontrivialCycle (L <= 20 with m <= 88, L <= 400, L <= 3000, L < 88369 / m > 2000000001, L < 266345 / m > 3621000001); unconditional free-pair exclusion below 266,345 and uniqueness of (143069, 123276) with bound in (10869697130, 10869697132); all five negative-mutation controls (CubeRoot6Map.T_floor at 1 and least period 24 at 11, CubeRoot6Map.T_ceil 2-cycles {3, 6} and {5, 10}, CubeRoot6Map.T 3 != 6 and cube-bracket failure at m = 6, d = 3 at 4831, and (47468, 40901) bracket in (2000000001, 3621000001)); and the equivalence of CubeRoot6Map.CubeRoot6Conjecture with IsEmpty CubeRoot6Map.NontrivialCycle plus boundedness of every positive orbit."
     },
     {
       "claim_id": "C7",
-      "id": "C7",
       "is_main": true,
       "informal_statement": "Assuming the external compute-scale stopping-time sweep hypothesis `OddSweepUpTo3621000001`, every integer `1 ≤ n ≤ 3,621,000,001` reaches `1`, every nontrivial cycle has period `L ≥ 266,345`, every pair of natural numbers `(a, b)` with `a ≥ 1` satisfying either `a + b < 266,345` or `(a + b = 266,345 ∧ (a, b) ≠ (143069, 123276))` has cycle bound `< 3,620,904,122`, and `(143069, 123276)` satisfies `143069 + 123276 = 266,345` and bound `> 3,621,000,001`.",
       "lean_theorem": "CubeRoot6Map.paper_prop7_committed_sweep",
       "lean_statement_sha256": "d846b0ee44ac81672c725bcfb483bc5f7f42b7a8621b441a10dec28aa3ab9edb",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Lean proves this claim only under CubeRoot6Map.OddSweepUpTo3621000001 (hsweep). This premise asks for a strict drop at some k ≥ 1 for every odd start from 3 through 3,621,000,001 inclusive. Strong induction yields reachability on the full positive interval and the minimum bound forces L ≥ 266,345. Both free-pair cases allow b = 0. The exceptional sum and strict lower bound agree. C6 separately proves the pair facts without the sweep.",
-      "witness_coverage": "inapplicable"
-    }
-  ],
-  "open_problems": [
-    {
-      "lean_def": "CubeRoot6Map.NoNontrivialCycle",
-      "source_quote": "No nontrivial periodic orbit of `T` exists outside the trivial 2-cycle `{1, 2}` (`IsEmpty NontrivialCycle`); equivalently, every periodic orbit of `T` on the positive integers has minimum element in `{1, 2}`.",
-      "lean_statement_sha256": "403a0d25f0ad548b623b997867830b27d3e7fb155d3e38dc45ff4e3fc7900cda",
-      "open_citation": "The informal claim ledger, Open Problem, line 7. The companion statement in sources/target.md, Proposition 7, line 172, says “Whether a nontrivial cycle exists remains open.”"
+      "witness_coverage": "inapplicable",
+      "justification": "Lean proves CubeRoot6Map.paper_prop7_committed_sweep only under the explicit external hypothesis binder hsweep of type CubeRoot6Map.OddSweepUpTo3621000001 (listed in kernel_fidelity.cited_binders and kernel_fidelity.cited_hypotheses in CubeRoot6Map/receipt.json; the sweep itself is external to Lean). Under hsweep : CubeRoot6Map.OddSweepUpTo3621000001, CubeRoot6Map.paper_prop7_committed_sweep establishes all six clauses verbatim: CubeRoot6Map.ReachesOne n for all 1 <= n <= 3,621,000,001; 266,345 <= C.L for every C : CubeRoot6Map.NontrivialCycle; bound < 3,620,904,122 for all a >= 1, b >= 0 with a + b < 266,345 or (a + b = 266,345 and (a, b) != (143069, 123276)); 143069 + 123276 = 266,345; and bound > 3,621,000,001 for (143069, 123276)."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "CubeRoot6Map.NontrivialCycle.evenIndices",
       "kind": "modulo_operator",
-      "justification": "Filtering indices i < L by remainder zero modulo 2 counts precisely the even inputs, once per position, with no extra count at L."
+      "justification": "CubeRoot6Map.NontrivialCycle.evenIndices applies % 2 on Nat to test even parity (CubeRoot6Map.T^[i] C.m % 2 = 0); Nat modulo by 2 has no sign or division-by-zero ambiguity."
     },
     {
       "declaration": "CubeRoot6Map.NontrivialCycle.oddIndices",
       "kind": "modulo_operator",
-      "justification": "Remainder one modulo 2 is equivalent to oddness on ℕ. The range starts at zero and stops before the return at L."
+      "justification": "CubeRoot6Map.NontrivialCycle.oddIndices applies % 2 on Nat to test odd parity (CubeRoot6Map.T^[i] C.m % 2 = 1); Nat modulo by 2 has no sign or division-by-zero ambiguity."
     },
     {
       "declaration": "CubeRoot6Map.T",
       "kind": "division_operator",
-      "justification": "The divisor is 2. On the even branch the natural quotient equals the exact half, including at input zero."
+      "justification": "CubeRoot6Map.T evaluates n / 2 on Nat exclusively in the branch n % 2 = 0, where halving is exact with zero remainder."
     },
     {
       "declaration": "CubeRoot6Map.T",
       "kind": "modulo_operator",
-      "justification": "The test n % 2 = 0 selects precisely even inputs. The other residue selects oddStep."
+      "justification": "CubeRoot6Map.T tests n % 2 = 0 on Nat as an exact parity check; Nat modulo by 2 has no sign ambiguity."
     },
     {
       "declaration": "CubeRoot6Map.T_ceil",
       "kind": "division_operator",
-      "justification": "Natural division by 2 occurs on even inputs, so the ceiling variant preserves exact halving."
+      "justification": "CubeRoot6Map.T_ceil evaluates n / 2 on Nat exclusively in the branch n % 2 = 0, where halving is exact with zero remainder."
     },
     {
       "declaration": "CubeRoot6Map.T_ceil",
       "kind": "modulo_operator",
-      "justification": "Remainder zero modulo 2 selects halving. Only odd inputs take the successor of the integer cube root."
+      "justification": "CubeRoot6Map.T_ceil tests n % 2 = 0 on Nat as an exact parity check; Nat modulo by 2 has no sign ambiguity."
     },
     {
       "declaration": "CubeRoot6Map.T_floor",
       "kind": "division_operator",
-      "justification": "The floor variant divides by 2 on multiples of 2, where there is no remainder to discard."
+      "justification": "CubeRoot6Map.T_floor evaluates n / 2 on Nat exclusively in the branch n % 2 = 0, where halving is exact with zero remainder."
     },
     {
       "declaration": "CubeRoot6Map.T_floor",
       "kind": "modulo_operator",
-      "justification": "Parity uses modulus 2. Its nonzero residue selects the floor of the cube root of 6n³."
+      "justification": "CubeRoot6Map.T_floor tests n % 2 = 0 on Nat as an exact parity check; Nat modulo by 2 has no sign ambiguity."
     },
     {
       "declaration": "CubeRoot6Map.beta",
       "kind": "division_operator",
-      "justification": "The exponent is (1 : ℝ) / 3. Real division gives one third and beta_cube confirms the radical."
+      "justification": "CubeRoot6Map.beta computes (6 : Real) ^ ((1 : Real) / 3); the divisor 3 is a nonzero constant."
     },
     {
       "declaration": "CubeRoot6Map.cellErr",
       "kind": "nat_truncating_sub",
-      "justification": "The zero in wordDigit w 0 is an index. Digit values, errors and products with β are real, so negative differences survive both recursion clauses."
+      "justification": "Static-only finding: subtraction in CubeRoot6Map.cellErr occurs strictly on Real, not Nat, so Nat truncation cannot occur."
     },
     {
       "declaration": "CubeRoot6Map.cellSet",
       "kind": "division_operator",
-      "justification": "The cutoff is the real number 1/2 with strict comparison at each index m < t + 2."
+      "justification": "CubeRoot6Map.cellSet divides 1 / 2 in Real; the divisor 2 is a nonzero constant."
     },
     {
       "declaration": "CubeRoot6Map.decidableHasOddRun",
       "kind": "modulo_operator",
-      "justification": "Nat.odd_iff identifies residue one modulo 2 with Odd. Fin r checks exactly the indices i < r, also when the range is empty."
+      "justification": "CubeRoot6Map.decidableHasOddRun checks CubeRoot6Map.T^[i] n % 2 = 1 on Nat, proved equivalent to Odd via Nat.odd_iff; Nat modulo by 2 is exact."
     },
     {
       "declaration": "CubeRoot6Map.err",
       "kind": "nat_truncating_sub",
-      "justification": "T n is cast to ℝ before subtracting β times the real cast of n. The error retains its sign."
+      "justification": "Static-only finding: subtraction in CubeRoot6Map.err is (CubeRoot6Map.T n : Real) - CubeRoot6Map.beta * (n : Real) on Real, not Nat."
     },
     {
       "declaration": "CubeRoot6Map.icbrtSearch",
       "kind": "division_operator",
-      "justification": "The natural quotient by 2 floors the midpoint. The guard lo + 1 < hi places it strictly inside the search interval."
+      "justification": "CubeRoot6Map.icbrtSearch uses Nat floor division (lo + hi) / 2 intentionally as the binary-search midpoint when lo + 1 < hi; CubeRoot6Map.icbrt_eq_iff verifies exact integer cube-root semantics."
     },
     {
       "declaration": "CubeRoot6Map.icbrtSearch",
       "kind": "nat_truncating_sub",
-      "justification": "hi − lo measures termination. Recursion requires lo + 1 < hi, so the difference is positive and decreases in either branch. Reversed endpoints take the base case."
+      "justification": "CubeRoot6Map.icbrtSearch uses hi - lo strictly in its termination measure under the guard lo + 1 < hi, so hi - lo is strictly positive and never underflows."
     },
     {
       "declaration": "CubeRoot6Map.icbrtSearch.eq_def",
       "kind": "division_operator",
-      "justification": "The equation unfolds the same floored midpoint (lo + hi) / 2. A gap of at least two gives strict progress on each call."
+      "justification": "CubeRoot6Map.icbrtSearch.eq_def is the unfolding equation of CubeRoot6Map.icbrtSearch; its Nat division (lo + hi) / 2 is the intentional binary-search midpoint verified by CubeRoot6Map.icbrt_eq_iff."
     },
     {
       "declaration": "CubeRoot6Map.oddRunArea",
       "kind": "junk_value_api",
-      "justification": "oddRunRegion_subset_openErrSquare bounds the volume by one. The finiteness proof in oddRunArea_pos excludes the infinite input that ENNReal.toReal would send to zero."
+      "justification": "CubeRoot6Map.oddRunArea applies ENNReal.toReal to volume (CubeRoot6Map.oddRunRegion t); since CubeRoot6Map.oddRunRegion_subset_openErrSquare bounds the set inside CubeRoot6Map.openErrSquare of volume 1 < top, ENNReal.toReal never hits the infinity junk value."
     },
     {
       "declaration": "CubeRoot6Map.oddStep",
       "kind": "division_operator",
-      "justification": "Natural division by 2 after adding 1 gives exactly the prescribed outer floor. The cube criterion proves agreement with nearest rounding for positive odd inputs."
+      "justification": "CubeRoot6Map.oddStep uses Nat floor division (CubeRoot6Map.icbrt (48 * n^3) + 1) / 2 intentionally to match floor((icbrt(48 * n^3) + 1) / 2), verified exact by CubeRoot6Map.oddStep_eq_iff_cube."
     },
     {
       "declaration": "CubeRoot6Map.openErrSquare",
       "kind": "division_operator",
-      "justification": "Both open intervals have real endpoints −1/2 and 1/2. Their widths are one and their edges are excluded."
+      "justification": "CubeRoot6Map.openErrSquare divides 1 / 2 in Real; the divisor 2 is a nonzero constant."
     },
     {
       "declaration": "CubeRoot6Map.paper_prop1_cube_criterion",
       "kind": "division_operator",
-      "justification": "The half-integer shift and exponent 1/3 are real. Both final quotients by 2 are natural divisions implementing floor after addition of 1."
+      "justification": "CubeRoot6Map.paper_prop1_cube_criterion uses Real divisions by nonzero constants 2 and 3, and intentional Nat floor division (... + 1) / 2 matching the paper's floor formula."
     },
     {
       "declaration": "CubeRoot6Map.paper_prop1_cube_criterion",
       "kind": "nat_truncating_sub",
-      "justification": "Since m ≥ 1, natural 2m − 1 is at least one. Both distances compare absolute values of real differences after casting."
+      "justification": "In CubeRoot6Map.paper_prop1_cube_criterion, Nat subtraction occurs only in (2 * m - 1)^3 under the explicit hypothesis 1 <= m, so 2 * m >= 2 and truncation never occurs."
     },
     {
       "declaration": "CubeRoot6Map.paper_prop6_kernel_checks",
       "kind": "division_operator",
-      "justification": "All fixed scales are positive. The free pairs have a ≥ 1 and the displayed pairs have positive first entries. By mul_log_beta_ne_mul_log_two the absolute log gap is positive, so the exponential is below one and the full denominator is positive."
+      "justification": "CubeRoot6Map.paper_prop6_kernel_checks divides only by nonzero positive constants (10^21, 3 * 10^21, 10^12, 100, 143069, 47468) and by 2 * CubeRoot6Map.beta * (1 - Real.exp (-|a * Real.log CubeRoot6Map.beta - b * Real.log 2| / a)) with 1 <= a, where CubeRoot6Map.mul_log_beta_ne_mul_log_two ensures a nonzero exponent and strictly positive denominator."
     },
     {
       "declaration": "CubeRoot6Map.paper_prop6_kernel_checks",
       "kind": "junk_value_api",
-      "justification": "The log enclosures use 2, 3 and β. All are positive by arithmetic and beta_pos. Pair bounds likewise take logs of β and 2."
+      "justification": "CubeRoot6Map.paper_prop6_kernel_checks evaluates Real.log only at strictly positive constants 2, 3, and CubeRoot6Map.beta > 1, never triggering the nonpositive-argument junk value."
     },
     {
       "declaration": "CubeRoot6Map.paper_prop6_kernel_checks",
       "kind": "nat_truncating_sub",
-      "justification": "Offsets and wrong-offset tests use ℤ, preserving −1. The natural lower cube for the wrong candidate uses 2·6 − 1 = 11. The exponential and logarithmic differences use ℝ."
+      "justification": "In CubeRoot6Map.paper_prop6_kernel_checks, the only Nat subtraction is the ground constant 2 * 6 - 1 = 11 (other subtractions are on Int or Real), so no underflow occurs."
     },
     {
       "declaration": "CubeRoot6Map.paper_prop7_committed_sweep",
       "kind": "division_operator",
-      "justification": "The pair cases assume a ≥ 1 and the exception uses a = 143069. With β positive, mul_log_beta_ne_mul_log_two makes the exponent strictly negative, so both divisions in the bound have positive divisors."
+      "justification": "CubeRoot6Map.paper_prop7_committed_sweep divides only by (a : Real) >= 1 (or 143069) and by 2 * CubeRoot6Map.beta * (1 - Real.exp (-|a * Real.log CubeRoot6Map.beta - b * Real.log 2| / a)), which is strictly positive by CubeRoot6Map.beta_pos and CubeRoot6Map.mul_log_beta_ne_mul_log_two."
     },
     {
       "declaration": "CubeRoot6Map.paper_prop7_committed_sweep",
       "kind": "junk_value_api",
-      "justification": "The pair expressions evaluate Real.log at β and 2, both strictly positive even for a pair with b = 0."
+      "justification": "CubeRoot6Map.paper_prop7_committed_sweep evaluates Real.log only at 2 > 0 and CubeRoot6Map.beta > 1, never triggering the nonpositive-argument junk value."
     },
     {
       "declaration": "CubeRoot6Map.paper_prop7_committed_sweep",
       "kind": "nat_truncating_sub",
-      "justification": "The products with logs and the subtraction of the exponential from one occur in ℝ. The sum a + b in the range tests uses no subtraction."
+      "justification": "Static-only finding: all subtractions in CubeRoot6Map.paper_prop7_committed_sweep are on Real, not Nat, so Nat truncation cannot occur."
     },
     {
       "declaration": "CubeRoot6Map.paper_thm2_hidden_3n",
       "kind": "division_operator",
-      "justification": "The reciprocal uses real division by 2 times a natural power of the positive real number 3. This denominator stays positive for j = 1."
+      "justification": "CubeRoot6Map.paper_thm2_hidden_3n divides 1 by 2 * (3 : Real)^(j - 1), which is strictly positive for all j : Nat."
     },
     {
       "declaration": "CubeRoot6Map.paper_thm2_hidden_3n",
       "kind": "nat_truncating_sub",
-      "justification": "The exponent j − 1 is taken under j ≥ 1. It is exactly zero at the first pass and never loses a negative value."
+      "justification": "In CubeRoot6Map.paper_thm2_hidden_3n, Nat subtraction occurs only in j - 1 under the explicit hypothesis 1 <= j, so underflow cannot occur."
     },
     {
       "declaration": "CubeRoot6Map.paper_thm4_cycle_bound",
       "kind": "division_operator",
-      "justification": "NontrivialCycle.a_pos and the unequal log products give a positive count and a strictly negative exponent. Thus 1 minus its exponential is positive. Also β > 1, S ≥ 1 and log 2 > 0 ensure all other divisors are positive."
+      "justification": "CubeRoot6Map.paper_thm4_cycle_bound divides by C.a >= 1, 2 * CubeRoot6Map.beta * S (with 1 <= S), CubeRoot6Map.beta * Real.log 2, 2 * CubeRoot6Map.beta, and 2 * CubeRoot6Map.beta * (1 - Real.exp (-|C.a * Real.log CubeRoot6Map.beta - C.b * Real.log 2| / C.a)); every divisor is strictly positive by CubeRoot6Map.NontrivialCycle.a_pos, CubeRoot6Map.beta_pos, and CubeRoot6Map.mul_log_beta_ne_mul_log_two."
     },
     {
       "declaration": "CubeRoot6Map.paper_thm4_cycle_bound",
       "kind": "junk_value_api",
-      "justification": "The constants β and 2 are positive. In the sweep implication 2βS > 1 follows from one_lt_beta and S ≥ 1, giving 1 − 1/(2βS) > 0 as in cycle_diff_lt_of_sweep."
+      "justification": "CubeRoot6Map.paper_thm4_cycle_bound evaluates Real.log only at 2 > 0, CubeRoot6Map.beta > 1, and 1 - 1 / (2 * CubeRoot6Map.beta * S) for 1 <= S (which exceeds 1/2 > 0 since CubeRoot6Map.beta > 1), never triggering the nonpositive-argument junk value."
     },
     {
       "declaration": "CubeRoot6Map.paper_thm4_cycle_bound",
       "kind": "nat_truncating_sub",
-      "justification": "The step counts are cast before forming the signed log difference. Both 1 − exp(…) and 1 − 1/(2βS) are real subtractions."
+      "justification": "Static-only finding: all subtractions in CubeRoot6Map.paper_thm4_cycle_bound are on Real, not Nat, so Nat truncation cannot occur."
     },
     {
       "declaration": "CubeRoot6Map.paper_thm5_odd_run_density",
       "kind": "division_operator",
-      "justification": "Counts and N are cast to ℝ before division. At N = 0 the quotient is zero by totalization, which cannot change the limit at infinity. The area divisor 4 is positive."
+      "justification": "CubeRoot6Map.paper_thm5_odd_run_density divides by nonzero constant 4 and by (N : Real) inside Filter.Tendsto ... Filter.atTop, where the N = 0 term (0 / 0 = 0) does not affect the asymptotic limit."
     },
     {
       "declaration": "CubeRoot6Map.paper_thm5_odd_run_density",
       "kind": "junk_value_api",
-      "justification": "oddRunArea_eq_sum_cells proves finite volume of each cell by containment in the unit square before applying ENNReal.toReal_sum. Infinite measure cannot be converted to a spurious zero here."
+      "justification": "CubeRoot6Map.paper_thm5_odd_run_density applies ENNReal.toReal only to volume (CubeRoot6Map.cellSet w) (and inside CubeRoot6Map.oddRunArea); every cell lies inside CubeRoot6Map.openErrSquare of volume 1 < top, so ENNReal.toReal never hits the infinity junk value."
     },
     {
       "declaration": "CubeRoot6Map.paper_thm5_odd_run_density",
       "kind": "nat_truncating_sub",
-      "justification": "The assumption r ≥ 3 ensures ordinary natural subtraction in r − 3. The endpoint r = 3 uses precisely the area at index zero."
+      "justification": "In CubeRoot6Map.paper_thm5_odd_run_density, Nat subtraction occurs only in r - 3 under the explicit hypothesis 3 <= r, so underflow cannot occur."
     }
   ],
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "external_hypotheses": [
     {
       "citation": "The companion paper reports a C/GMP sweep in which every odd start from 3 through 3,621,000,001 dropped strictly below itself after at least one step. This is external evidence for the explicit premise hsweep of Proposition 7. The paper reports independent reruns through 1,000,000,001 and in 11 windows above 2,000,000,001. Only hashes and summaries of the historical programs and logs are supplied. The supplied Python scripts check ledger consistency, compare six recorded values between the upper chunks and their covering windows, and replay starts from 2 through 100,000 and selected orbits. They do not rerun the full sweep.",
       "class": "external_compute_scale",
       "name": "CubeRoot6Map.OddSweepUpTo3621000001"
     }
-  ],
-  "shipped_source_files": 11
+  ]
 }

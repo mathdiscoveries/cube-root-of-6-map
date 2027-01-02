@@ -720,8 +720,8 @@ def OddSweepUpTo3621000001 : Prop :=
   ∀ n : ℕ, Odd n → 3 ≤ n → n ≤ 3621000001 → ∃ k : ℕ, 1 ≤ k ∧ T^[k] n < n
 
 /-- **Draft 2 Proposition 7 (`prop:committed-sweep`, pure-kernel deduction from atomic external
-odd stopping-time sweep certificate):**
-Given ONLY the atomic external certificate that every odd integer `3 ≤ n ≤ 3,621,000,001` drops
+odd stopping-time sweep hypothesis):**
+Given ONLY the atomic external hypothesis that every odd integer `3 ≤ n ≤ 3,621,000,001` drops
 below itself in finitely many steps, pure-kernel Lean 4 proves by strong induction that every
 positive integer `1 ≤ n ≤ 3,621,000,001` reaches `1` AND every nontrivial cycle of `T` has
 length `L ≥ 266,345`. Independently of the sweep, `B(a, b) < 3,620,904,122` for every pair of

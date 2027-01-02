@@ -952,7 +952,7 @@ theorem cycle_min_lt_of_ratio_ge (C : NontrivialCycle) {u₀ : ℝ}
     one_div_le_one_div_of_le hpos_lhs hmul_le
   linarith
 
-/-! ## Section 6: All Five Exhaustive Cycle-Floor Bounds (Proposition 6(5) & Proposition 7) -/
+/-! ## Section 6: All Five Exhaustive Cycle-Floor Bounds (Proposition 6(2) in Draft 8 & Proposition 7) -/
 
 /-- **Cycle-floor bound for `L ≤ 20`:**
 Every nontrivial cycle of length `L ≤ 20` has least element `m < 88.14` (hence `m ≤ 88`). -/
@@ -1136,7 +1136,7 @@ theorem cycle_length_ge_88369_of_min_gt (C : NontrivialCycle) (hm : 2000000001 <
   have hm' : (2000000001 : ℝ) < (C.m : ℝ) := by exact_mod_cast hm
   linarith
 
-/-- **Cycle-floor bound for `S = 3,621,000,001` (`L ≥ 266,345` — Proposition 6(5) & Proposition 7):**
+/-- **Cycle-floor bound for `S = 3,621,000,001` (`L ≥ 266,345` — Proposition 6(2) in Draft 8 & Proposition 7):**
 Any nontrivial cycle of length `L < 266,345` satisfies `m < 3,620,904,122` (in particular
 `m < 3,621,000,001`). -/
 theorem cycle_min_lt_of_length_lt_266345 (C : NontrivialCycle) (hL : C.L < 266345) :
@@ -1189,8 +1189,8 @@ theorem cycle_length_ge_266345_of_min_gt (C : NontrivialCycle) (hm : 3621000001 
   have hm' : (3621000001 : ℝ) < (C.m : ℝ) := by exact_mod_cast hm
   linarith
 
-/-- **Proposition 7 (Complete Deduction from Atomic Stopping-Time Sweep Certificate):**
-Given ONLY the atomic external compute certificate that every odd integer `3 ≤ n ≤ 3,621,000,001`
+/-- **Proposition 7 (Complete Deduction from Atomic Stopping-Time Sweep Hypothesis):**
+Given ONLY the atomic external hypothesis that every odd integer `3 ≤ n ≤ 3,621,000,001`
 drops below itself in finitely many steps, every `1 ≤ n ≤ 3,621,000,001` reaches `1` AND every
 nontrivial cycle of `T` has length at least `266,345`. -/
 theorem cycle_length_ge_266345_of_sweep
