@@ -37,9 +37,9 @@ Programs supplied with changes:
 
 - `compute.py`: a copy; the opening comment says that the historical sweeps are not repeated; no line of code differs. SHA-256 of the original: `acc109081f2671f86b3753be18ae926ec56ba634c07d354cdc9a74a66d17aa2f`; of this copy: `e505966b1f95f38af701ac68cb5deb47a8df50d8d2dd05871289373fff3f4d7d`.
 
-These files belong to the edition 2027-01-01-v16 of the paper.
+These files belong to the edition 2027-01-02-v17 of the paper.
 <!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
-<!-- edition folder 2027-01-01-v15 -->
+<!-- edition folder 2027-01-02-v16 -->
 
 ## Checksums
 
